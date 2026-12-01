@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-18",
+  "change": "Shared ancestor page arguments and original React Hook Form state bindings",
+  "runtime_llm": false,
+  "human": "scripted GUI",
+  "summary": {
+    "runtime_llm": false,
+    "total_creates": 4,
+    "results": [
+      {
+        "mode": "complete",
+        "status": "passed",
+        "creates": 2
+      },
+      {
+        "mode": "manual",
+        "status": "passed",
+        "creates": 2
+      }
+    ]
+  },
+  "audit": {
+    "source": "independent read-only Gitea SQLite",
+    "records": [
+      {
+        "id": 134,
+        "index": 134,
+        "title": "workflow-33feb58d-f43 repair",
+        "content": "Repair the redirect.\r\nKeep the original destination.",
+        "mode": "complete"
+      },
+      {
+        "id": 135,
+        "index": 135,
+        "title": "workflow-33feb58d-f43 regression",
+        "content": "Check original destination after login.",
+        "mode": "complete"
+      },
+      {
+        "id": 136,
+        "index": 136,
+        "title": "workflow-b42e6196-70b repair",
+        "content": "Repair the redirect.\r\nKeep the original destination.",
+        "mode": "manual"
+      },
+      {
+        "id": 137,
+        "index": 137,
+        "title": "workflow-b42e6196-70b regression",
+        "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+        "mode": "manual"
+      }
+    ],
+    "matches_reported_writes": true
+  }
+}

@@ -1,0 +1,26 @@
+# dsh-host-klein — mount row for the dsh profile patch.
+#
+# This file is the bundle's own layer: `dsh plugin --profile <p> add <this dir>`
+# links the package into the profile and lists it in dsh.profile.bundles, so
+# the row below is applied automatically. Paths are relative to the package
+# root (the directory holding this file and package.json). The row is
+# id-addressed, so the profile's cordis.patch.yml can override config fields
+# without touching this package; a later layer replaces the row's whole
+# `config`, so restate every key you need.
+#
+# `site` selects the directory under plugins/dsh/sites/ whose site.json
+# describes the target system (required; copy sites.example/_template to
+# start one). dshPort needs no setting — the plugin reads the port dsh
+# actually listens on. Everything else has a working default.
+- insert:
+    - id: klein
+      name: './index.js'
+      config:
+        site: my-site                   # directory under plugins/dsh/sites/ (required; template in sites.example/)
+        # engineDir: ''               # where Klein's runtime/ lives; default = two levels above this package
+        # autoLaunch: true            # launch Chrome, log in, pair, dock, press Start
+        # autoSeed: true              # run sites/<site>/seed-demo.mjs at load and before each start
+        # bridgePort: 4319            # first WebSocket port; each session takes the next free one
+        # cdpPort: 9333               # first browser CDP port; each session takes the next free one
+        # idleTimeoutMs: 600000       # tear a session down after this long with no state change
+        # chromePath: ''              # default: auto-detect Google Chrome

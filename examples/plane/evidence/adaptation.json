@@ -1,0 +1,63 @@
+{
+  "schema": "mcp.graph-adaptation/2",
+  "status": "candidate_validated_requires_live_acceptance",
+  "started_at": "2026-11-18T09:25:27.018Z",
+  "model": {
+    "provider": "codex_exec",
+    "model": "gpt-6-astra",
+    "cli_version": "codex-cli 0.169.0-alpha.11.1",
+    "transport": "http",
+    "request_id": "eec0408c-e212-4255-aae8-46d17bf86959",
+    "started_at": "2026-11-18T09:25:27.145Z",
+    "session_id": "01a1edf9-b607-7f32-8331-0cebaf29975b",
+    "usage": {
+      "input_tokens": 19489,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 592,
+      "reasoning_output_tokens": 37
+    },
+    "exit_code": 0,
+    "elapsed_ms": 18642,
+    "timed_out": false,
+    "unexpected_tool": false,
+    "decision": {
+      "run_id": "baec5b73-8968-497a-aa2d-b2e883e0f6b4",
+      "resume_revision": 0,
+      "context_revision": 0,
+      "tool": "propose_bindings",
+      "arguments_json": "{\"bindings\":{\"schema\":\"mcp.bindings/2\",\"identity\":{\"tool\":\"plane.identity\",\"arguments\":{},\"pointers\":[\"/id\"]},\"nodes\":{\"context\":{\"page\":{\"path\":\"/runtime-handoff/projects/\"}},\"project\":{\"page\":{\"path\":\"/runtime-handoff/projects/\",\"open\":\"button[data-ph-element=\\\"create_project_header_button\\\"]\"},\"driver\":\"controlled-react\",\"form\":\"form\",\"form_state\":\"react-hook-form\",\"fields\":{\"name\":{\"selector\":\"#name\",\"codec\":\"string\",\"change\":\"event\"},\"identifier\":{\"selector\":\"#identifier\",\"codec\":\"string\",\"change\":\"event\"},\"description\":{\"selector\":\"#description\",\"codec\":\"string\",\"change\":\"event\"},\"cover_image_url\":{\"state\":\"cover_image_url\",\"codec\":\"json\"},\"logo_props\":{\"state\":\"logo_props\",\"codec\":\"json\"},\"network\":{\"state\":\"network\",\"codec\":\"json\"},\"project_lead\":{\"state\":\"project_lead\",\"codec\":\"json\"}}},\"cycle\":{\"page\":{\"path\":\"/runtime-handoff/projects/{projectId}/cycles/\",\"open\":\"button:has-text(\\\"Add cycle\\\")\"},\"driver\":\"controlled-react\",\"form\":\"form\",\"form_state\":\"react-hook-form\",\"fields\":{\"name\":{\"selector\":\"input[name=\\\"name\\\"]\",\"codec\":\"string\",\"change\":\"event\"},\"description\":{\"selector\":\"textarea[name=\\\"description\\\"]\",\"codec\":\"string\",\"change\":\"event\"},\"start_date\":{\"state\":\"start_date\",\"codec\":\"json\"},\"end_date\":{\"state\":\"end_date\",\"codec\":\"json\"},\"project_id\":{\"state\":\"project_id\",\"codec\":\"json\"}}},\"audit\":{\"page\":{\"path\":\"/runtime-handoff/projects/{projectId}/cycles/{cycleId}/\"}}}},\"evidence_refs\":{\"identity\":[\"network-plane.identity\",\"source-15\",\"source-16\"],\"context\":[\"page-context\",\"network-plane.identity\",\"source-15\"],\"project\":[\"page-project\",\"source-7\",\"source-8\",\"source-9\",\"source-13\",\"network-plane.project.read\"],\"cycle\":[\"page-cycle\",\"source-10\",\"source-11\",\"source-12\",\"source-14\",\"network-plane.cycle.read\"],\"audit\":[\"page-audit\",\"source-14\",\"network-plane.cycle.read\"]}}"
+    }
+  },
+  "build": {
+    "schema": "mcp.graph-build/2",
+    "workflow_id": "plane.project-cycle",
+    "bundle_revision": "5f967612db975467f99099500e0d3febfb0d8b4070f89c63ad0483abfb53f37d",
+    "compiler_sha256": "9ca4b449eafaaa340213e91d0db4cf5c73eb4f99d78ed932a2e2b7e515c0c283",
+    "nodes": [
+      {
+        "id": "context",
+        "type": "read",
+        "tool": "plane.identity"
+      },
+      {
+        "id": "project",
+        "type": "form",
+        "tool": "plane.project.create"
+      },
+      {
+        "id": "cycle",
+        "type": "form",
+        "tool": "plane.cycle.create"
+      },
+      {
+        "id": "audit",
+        "type": "read",
+        "tool": "plane.cycle.read"
+      }
+    ],
+    "validation": "requires_live_acceptance",
+    "bundle": "output\\plane-adaptation-4\\package\\bundle.json"
+  },
+  "finished_at": "2026-11-18T09:25:45.816Z"
+}

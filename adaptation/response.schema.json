@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent adaptation response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "request_sha256", "status", "provenance"],
+  "properties": {
+    "schema": {"const": "mcp.adaptation-response/1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "request_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "status": {"enum": ["propose_bindings", "needs_evidence", "unsupported"]},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "agent", "model", "session_id", "usage"],
+      "properties": {
+        "kind": {"enum": ["agent", "replay", "test"]},
+        "agent": {"type": "string", "minLength": 1},
+        "model": {"type": ["string", "null"], "minLength": 1},
+        "session_id": {"type": ["string", "null"], "minLength": 1},
+        "usage": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "input_tokens": {"type": "integer", "minimum": 0},
+            "output_tokens": {"type": "integer", "minimum": 0},
+            "total_tokens": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bindings", "evidence_refs"],
+      "properties": {
+        "bindings": {"type": "object"},
+        "evidence_refs": {
+          "type": "object",
+          "additionalProperties": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason"],
+      "properties": {
+        "reason": {"type": "string", "minLength": 1},
+        "node_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  },
+  "oneOf": [
+    {"properties": {"status": {"const": "propose_bindings"}}, "required": ["proposal"], "not": {"required": ["details"]}},
+    {"properties": {"status": {"enum": ["needs_evidence", "unsupported"]}}, "required": ["details"], "not": {"required": ["proposal"]}}
+  ]
+}

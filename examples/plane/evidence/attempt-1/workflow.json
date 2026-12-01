@@ -1,0 +1,234 @@
+{
+  "schema": "mcp.workflow/2",
+  "id": "plane.project-cycle",
+  "description": "Create a project with no cover or lead and default visibility, then a draft cycle in that new project. Missing cycle objective requires handoff; supplied objective completes automatically.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "project_name": {
+        "type": "string"
+      },
+      "project_identifier": {
+        "type": "string"
+      },
+      "project_description": {
+        "type": "string"
+      },
+      "cycle_name": {
+        "type": "string"
+      },
+      "cycle_description": {
+        "type": "string"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "context",
+      "type": "read",
+      "tool": "plane.identity",
+      "arguments": {},
+      "output": ""
+    },
+    {
+      "id": "project",
+      "type": "form",
+      "tool": "plane.project.create",
+      "depends_on": [
+        "context"
+      ],
+      "fields": {
+        "name": {
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "intent": "required"
+        },
+        "identifier": {
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "pattern": "^[A-Z0-9]+$"
+          },
+          "intent": "required"
+        },
+        "description": {
+          "schema": {
+            "type": "string"
+          },
+          "intent": "confirm"
+        },
+        "cover_image_url": {
+          "schema": {
+            "type": "null"
+          },
+          "intent": "default",
+          "default": null
+        },
+        "logo_props": {
+          "schema": {
+            "type": "object"
+          },
+          "intent": "derived"
+        },
+        "network": {
+          "schema": {
+            "type": "integer",
+            "enum": [
+              2
+            ]
+          },
+          "intent": "default",
+          "default": 2
+        },
+        "project_lead": {
+          "schema": {
+            "type": "null"
+          },
+          "intent": "default",
+          "default": null
+        }
+      },
+      "input": {
+        "name": {
+          "from": "input",
+          "path": "/project_name"
+        },
+        "identifier": {
+          "from": "input",
+          "path": "/project_identifier"
+        },
+        "description": {
+          "from": "input",
+          "path": "/project_description"
+        }
+      },
+      "arguments": {
+        "body": {
+          "from": "fields",
+          "path": ""
+        }
+      },
+      "verify": {
+        "tool": "plane.project.read",
+        "arguments": {
+          "projectId": {
+            "from": "receipt",
+            "path": "/id"
+          }
+        },
+        "pointer": "",
+        "equals": {
+          "name": "/name",
+          "identifier": "/identifier",
+          "description": "/description",
+          "cover_image_url": "/cover_image_url",
+          "logo_props": "/logo_props",
+          "network": "/network",
+          "project_lead": "/project_lead"
+        }
+      }
+    },
+    {
+      "id": "cycle",
+      "type": "form",
+      "tool": "plane.cycle.create",
+      "depends_on": [
+        "project"
+      ],
+      "fields": {
+        "name": {
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "intent": "required"
+        },
+        "description": {
+          "schema": {
+            "type": "string"
+          },
+          "intent": "confirm"
+        },
+        "start_date": {
+          "schema": {
+            "type": "null"
+          },
+          "intent": "default",
+          "default": null
+        },
+        "end_date": {
+          "schema": {
+            "type": "null"
+          },
+          "intent": "default",
+          "default": null
+        }
+      },
+      "input": {
+        "name": {
+          "from": "input",
+          "path": "/cycle_name"
+        },
+        "description": {
+          "from": "input",
+          "path": "/cycle_description"
+        }
+      },
+      "arguments": {
+        "projectId": {
+          "from": "project",
+          "path": "/id"
+        },
+        "body": {
+          "from": "fields",
+          "path": ""
+        }
+      },
+      "verify": {
+        "tool": "plane.cycle.read",
+        "arguments": {
+          "projectId": {
+            "from": "project",
+            "path": "/id"
+          },
+          "cycleId": {
+            "from": "receipt",
+            "path": "/id"
+          }
+        },
+        "pointer": "",
+        "equals": {
+          "name": "/name",
+          "description": "/description",
+          "start_date": "/start_date",
+          "end_date": "/end_date"
+        }
+      }
+    },
+    {
+      "id": "audit",
+      "type": "read",
+      "tool": "plane.cycle.read",
+      "depends_on": [
+        "cycle"
+      ],
+      "arguments": {
+        "projectId": {
+          "from": "project",
+          "path": "/id"
+        },
+        "cycleId": {
+          "from": "cycle",
+          "path": "/id"
+        }
+      },
+      "output": ""
+    }
+  ]
+}

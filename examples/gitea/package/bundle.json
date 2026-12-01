@@ -1,0 +1,353 @@
+{
+  "schema": "mcp.runtime/2",
+  "revision": "fdcfd025f38b0fb80f118242f6ac0e24a6a487edaa2849432f4ae28572fdf2d4",
+  "content": {
+    "plan": {
+      "schema": "mcp.workflow/2",
+      "id": "gitea.issue-pair",
+      "description": "Create a repair issue and a regression acceptance issue. If either description is missing, preserve completed work and ask for human input at that original form.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "first_title": {
+            "type": "string"
+          },
+          "first_content": {
+            "type": "string"
+          },
+          "second_title": {
+            "type": "string"
+          },
+          "second_content": {
+            "type": "string"
+          }
+        }
+      },
+      "nodes": [
+        {
+          "id": "context",
+          "type": "read",
+          "tool": "gitea.identity",
+          "arguments": {},
+          "output": ""
+        },
+        {
+          "id": "first",
+          "type": "form",
+          "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+          "depends_on": [
+            "context"
+          ],
+          "fields": {
+            "title": {
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "intent": "required"
+            },
+            "content": {
+              "schema": {
+                "type": "string"
+              },
+              "intent": "confirm"
+            }
+          },
+          "input": {
+            "title": {
+              "from": "input",
+              "path": "/first_title"
+            },
+            "content": {
+              "from": "input",
+              "path": "/first_content"
+            }
+          },
+          "arguments": {
+            "title": {
+              "from": "fields",
+              "path": "/title"
+            },
+            "content": {
+              "from": "fields",
+              "path": "/content"
+            }
+          },
+          "verify": {
+            "tool": "gitea.issue.read",
+            "arguments": {
+              "index": {
+                "from": "receipt",
+                "path": "/index"
+              }
+            },
+            "pointer": "",
+            "equals": {
+              "title": "/title",
+              "content": "/content"
+            }
+          },
+          "output": ""
+        },
+        {
+          "id": "second",
+          "type": "form",
+          "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+          "depends_on": [
+            "first"
+          ],
+          "fields": {
+            "title": {
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "intent": "required"
+            },
+            "content": {
+              "schema": {
+                "type": "string"
+              },
+              "intent": "confirm"
+            }
+          },
+          "input": {
+            "title": {
+              "from": "input",
+              "path": "/second_title"
+            },
+            "content": {
+              "from": "input",
+              "path": "/second_content"
+            }
+          },
+          "arguments": {
+            "title": {
+              "from": "fields",
+              "path": "/title"
+            },
+            "content": {
+              "from": "fields",
+              "path": "/content"
+            }
+          },
+          "verify": {
+            "tool": "gitea.issue.read",
+            "arguments": {
+              "index": {
+                "from": "receipt",
+                "path": "/index"
+              }
+            },
+            "pointer": "",
+            "equals": {
+              "title": "/title",
+              "content": "/content"
+            }
+          },
+          "output": ""
+        },
+        {
+          "id": "audit",
+          "type": "read",
+          "tool": "gitea.issue.read",
+          "depends_on": [
+            "second"
+          ],
+          "arguments": {
+            "index": {
+              "from": "first",
+              "path": "/index"
+            }
+          },
+          "output": ""
+        }
+      ]
+    },
+    "catalog": {
+      "tools": [
+        {
+          "name": "gitea.identity",
+          "effect": "read",
+          "request": {
+            "method": "GET",
+            "path": "/runtime-demo/runtime-handoff-evaluation/issues",
+            "response": {
+              "format": "html",
+              "fields": {
+                "username": {
+                  "selector": ".user-menu .header strong",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "gitea.issue.read",
+          "effect": "read",
+          "request": {
+            "method": "GET",
+            "path": "/runtime-demo/runtime-handoff-evaluation/issues/{index}",
+            "response": {
+              "format": "html",
+              "fields": {
+                "index": {
+                  "selector": "#issue-page-info",
+                  "attribute": "data-issue-index",
+                  "type": "integer"
+                },
+                "title": {
+                  "selector": "#issue-title-editor input[name=title]",
+                  "attribute": "value",
+                  "type": "string"
+                },
+                "content": {
+                  "selector": ".first .raw-content",
+                  "type": "string",
+                  "normalize": "lf"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+          "description": "Create an issue through the original native form and live editor; reviewed against Gitea templates and Go handler.",
+          "request": {
+            "method": "POST",
+            "path": "/runtime-demo/runtime-handoff-evaluation/issues/new",
+            "encoding": "form-data",
+            "body": {
+              "title": {
+                "arg": "title"
+              },
+              "content": {
+                "arg": "content"
+              }
+            },
+            "native_fields": {
+              "_csrf": {
+                "opaque": true
+              },
+              "ref": {
+                "literal": ""
+              },
+              "search": {
+                "literal": ""
+              },
+              "label_ids": {
+                "literal": ""
+              },
+              "milestone_id": {
+                "literal": "0"
+              },
+              "project_id": {
+                "literal": "0"
+              },
+              "assignee_ids": {
+                "literal": ""
+              },
+              "redirect_after_creation": {
+                "literal": ""
+              }
+            },
+            "response": {
+              "format": "json",
+              "fields": {
+                "index": {
+                  "pointer": "/redirect",
+                  "pattern": "^/runtime-demo/runtime-handoff-evaluation/issues/([0-9]+)$",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "bindings": {
+      "schema": "mcp.bindings/2",
+      "identity": {
+        "tool": "gitea.identity",
+        "arguments": {},
+        "pointers": [
+          "/username"
+        ]
+      },
+      "nodes": {
+        "context": {
+          "page": {
+            "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+          }
+        },
+        "first": {
+          "page": {
+            "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+          },
+          "driver": "native-form",
+          "form": "#new-issue",
+          "fields": {
+            "title": {
+              "selector": "#issue_title",
+              "codec": "string",
+              "change": "value"
+            },
+            "content": {
+              "selector": "textarea[name=\"content\"]",
+              "codec": "string",
+              "change": "value",
+              "widget": {
+                "path": [
+                  "_giteaComboMarkdownEditor"
+                ],
+                "read": "value",
+                "write": "value",
+                "container": ".combo-markdown-editor"
+              }
+            }
+          },
+          "submitter": "button.ui.primary.button",
+          "navigation": "document"
+        },
+        "second": {
+          "page": {
+            "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+          },
+          "driver": "native-form",
+          "form": "#new-issue",
+          "fields": {
+            "title": {
+              "selector": "#issue_title",
+              "codec": "string",
+              "change": "value"
+            },
+            "content": {
+              "selector": "textarea[name=\"content\"]",
+              "codec": "string",
+              "change": "value",
+              "widget": {
+                "path": [
+                  "_giteaComboMarkdownEditor"
+                ],
+                "read": "value",
+                "write": "value",
+                "container": ".combo-markdown-editor"
+              }
+            }
+          },
+          "submitter": "button.ui.primary.button",
+          "navigation": "document"
+        },
+        "audit": {
+          "page": {
+            "path": "/runtime-demo/runtime-handoff-evaluation/issues/{index}"
+          }
+        }
+      }
+    }
+  }
+}

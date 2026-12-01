@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-21",
+  "code_revision": "522ed3b1ba5a0aec539ef1be30086c1408522f87",
+  "platform": "Windows, Node 24.14.1, Microsoft Edge 157.0.4341.60, Gitea 1.24.6",
+  "capture": {
+    "file": "edge-gitea-handoff-2026-11-21.png",
+    "method": "Direct foreground Edge window capture using Windows CopyFromScreen; no compositing",
+    "width": 2560,
+    "height": 1440
+  },
+  "workflow_id": "gitea.issue-pair",
+  "runtime_llm": false,
+  "input": {
+    "first_title": "[303fc18b] 修复登录后的跳转",
+    "first_content": "保留原目标地址；登录成功后返回原目标页面。",
+    "second_title": "[303fc18b] 回归验收登录跳转"
+  },
+  "operation": "One native mouse click on the actual Side Panel start button; panel scrolled to show handoff and progress",
+  "state_at_capture": "WAITING_USER",
+  "state_version": 5,
+  "current_node": "second",
+  "missing": ["content"],
+  "completed_nodes": ["context", "first"],
+  "write_requests_observed": 1,
+  "first_issue": {
+    "index": 145,
+    "title": "[303fc18b] 修复登录后的跳转",
+    "content": "保留原目标地址；登录成功后返回原目标页面。",
+    "official_readback_verified": true
+  },
+  "second_issue": {
+    "title_prefilled": true,
+    "content_empty": true,
+    "submitted": false
+  },
+  "independent_database_audit": {
+    "method": "examples/gitea/audit.mjs, read-only Gitea SQLite",
+    "marker": "[303fc18b]",
+    "matching_records": 1,
+    "matches_reported_writes": true
+  },
+  "upstream_application_source_modified": false,
+  "runtime_page_injection": "Temporary event listeners, form bindings and an input-blocking overlay; overlay hidden during human control",
+  "scope": "Preview deliberately stops before human takeover; complete return/manual-save acceptance is recorded separately in edge-sidepanel-2026-11-21.json"
+}

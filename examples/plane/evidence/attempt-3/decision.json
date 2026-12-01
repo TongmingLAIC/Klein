@@ -1,0 +1,7 @@
+{
+  "run_id": "3ca72799-3ede-4bd1-a1b4-021c88eec48e",
+  "resume_revision": 0,
+  "context_revision": 0,
+  "tool": "needs_evidence",
+  "arguments_json": "{\"reason\":\"The cycle node's fixed verification compares project_id against /project, but the supplied official cycle readback response_shape exposes /project_id and no /project. Binding cannot preserve that verification with the supplied evidence.\",\"requests\":[{\"node_id\":\"cycle\",\"tool\":\"plane.cycle.read\",\"needed\":\"Official readback evidence establishing /project in the catalog's projected response_shape, or clarification of the conflicting reviewed verification. No calibration write or create-operation network evidence is required.\",\"evidence_refs\":[\"network-plane.cycle.read\",\"source-14\"]}]}"
+}

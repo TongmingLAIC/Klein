@@ -1,0 +1,12 @@
+import {resolve,join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {buildCompilerRuntime} from '../../compiler/build-runtime.mjs';
+import {validateGraphProposal} from '../../adaptation/run.mjs';
+const base=fileURLToPath(new URL('./',import.meta.url)),out=resolve(process.argv[2]);await mkdir(dirname(out),{recursive:true});await mkdir(out,{recursive:false});
+const extraction=spawnSync(process.execPath,[fileURLToPath(new URL('../../compiler/cli.mjs',import.meta.url)),'extract-interfaces','--source',join(base,'source/web_src'),'--out',join(out,'extraction')],{encoding:'utf8',windowsHide:true});if(extraction.status!==0)throw Error(extraction.stderr);console.log(extraction.stdout.trim());
+const json=async name=>JSON.parse(await readFile(join(base,name),'utf8'));
+const plan=await json('workflow.json'),catalog=await json('catalog.json'),proposal=await json('evidence/proposal.json'),evidence=await json('evidence/evidence.json');
+const bindings=validateGraphProposal(proposal,plan,catalog,evidence);await writeFile(join(out,'bindings.json'),JSON.stringify(bindings,null,2)+'\n');
+console.log(JSON.stringify(await buildCompilerRuntime({workflow:join(base,'workflow.json'),catalog:join(base,'catalog.json'),bindings:join(out,'bindings.json'),out:join(out,'package')}),null,2));

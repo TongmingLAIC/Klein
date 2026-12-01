@@ -1,0 +1,47 @@
+{
+  "schema": "mcp.graph-adaptation/2",
+  "status": "needs_evidence",
+  "started_at": "2026-11-18T09:22:48.511Z",
+  "model": {
+    "provider": "codex_exec",
+    "model": "gpt-6-astra",
+    "cli_version": "codex-cli 0.169.0-alpha.11.1",
+    "transport": "http",
+    "request_id": "c3ed7cb7-c581-495f-b704-9e6be4b00eaf",
+    "started_at": "2026-11-18T09:22:48.661Z",
+    "session_id": "01a1edf7-4b2f-7d52-a92a-d6abf8a3ed54",
+    "usage": {
+      "input_tokens": 19497,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 228,
+      "reasoning_output_tokens": 50
+    },
+    "exit_code": 0,
+    "elapsed_ms": 11820,
+    "timed_out": false,
+    "unexpected_tool": false,
+    "decision": {
+      "run_id": "3ca72799-3ede-4bd1-a1b4-021c88eec48e",
+      "resume_revision": 0,
+      "context_revision": 0,
+      "tool": "needs_evidence",
+      "arguments_json": "{\"reason\":\"The cycle node's fixed verification compares project_id against /project, but the supplied official cycle readback response_shape exposes /project_id and no /project. Binding cannot preserve that verification with the supplied evidence.\",\"requests\":[{\"node_id\":\"cycle\",\"tool\":\"plane.cycle.read\",\"needed\":\"Official readback evidence establishing /project in the catalog's projected response_shape, or clarification of the conflicting reviewed verification. No calibration write or create-operation network evidence is required.\",\"evidence_refs\":[\"network-plane.cycle.read\",\"source-14\"]}]}"
+    }
+  },
+  "details": {
+    "reason": "The cycle node's fixed verification compares project_id against /project, but the supplied official cycle readback response_shape exposes /project_id and no /project. Binding cannot preserve that verification with the supplied evidence.",
+    "requests": [
+      {
+        "node_id": "cycle",
+        "tool": "plane.cycle.read",
+        "needed": "Official readback evidence establishing /project in the catalog's projected response_shape, or clarification of the conflicting reviewed verification. No calibration write or create-operation network evidence is required.",
+        "evidence_refs": [
+          "network-plane.cycle.read",
+          "source-14"
+        ]
+      }
+    ]
+  },
+  "finished_at": "2026-11-18T09:23:00.494Z"
+}

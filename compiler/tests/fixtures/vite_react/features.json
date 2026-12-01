@@ -1,0 +1,36 @@
+{
+  "app_name": "project_console",
+  "base_url": "http://127.0.0.1:18771",
+  "features": [
+    {
+      "name": "create_project",
+      "description": "新建项目：填写名称、描述、可见性后提交",
+      "expected_workflow": "workflow_create_project",
+      "queries": [
+        {
+          "id": "project_console.create_project.v1",
+          "text": "创建项目「Apollo 改版」，描述为「2026 Q3 改版」，可见性设为私有。",
+          "params": {
+            "name": "Apollo 改版",
+            "description": "2026 Q3 改版",
+            "visibility": "private"
+          },
+          "expected_outcome": "项目已创建并出现在列表中。"
+        }
+      ]
+    },
+    {
+      "name": "filter_projects",
+      "description": "按状态筛选项目列表",
+      "expected_workflow": "workflow_filter_projects",
+      "queries": [
+        {
+          "id": "project_console.filter_projects.v1",
+          "text": "在项目列表里按状态筛选「归档」。",
+          "params": { "status": "archived" },
+          "expected_outcome": "列表只显示归档项目。"
+        }
+      ]
+    }
+  ]
+}

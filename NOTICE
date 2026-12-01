@@ -1,0 +1,11 @@
+Klein（拓镜）
+Copyright 2026 北京通明湖信息技术应用创新中心
+
+Licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.
+The full text is in LICENSE.
+
+This repository distributes source snapshots of third-party projects under
+examples/*/source/ for analysis only. Those files are separate works: they keep
+their own licenses and copyright notices and are not covered by the License.
+See THIRD_PARTY_NOTICES.md.

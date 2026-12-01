@@ -1,0 +1,397 @@
+{
+  "schema": "mcp.runtime/2",
+  "revision": "5f967612db975467f99099500e0d3febfb0d8b4070f89c63ad0483abfb53f37d",
+  "content": {
+    "plan": {
+      "schema": "mcp.workflow/2",
+      "id": "plane.project-cycle",
+      "description": "Create a project with no cover or lead and default visibility, then a draft cycle in that new project. Missing cycle objective requires handoff; supplied objective completes automatically.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "project_name": {
+            "type": "string"
+          },
+          "project_identifier": {
+            "type": "string"
+          },
+          "project_description": {
+            "type": "string"
+          },
+          "cycle_name": {
+            "type": "string"
+          },
+          "cycle_description": {
+            "type": "string"
+          }
+        }
+      },
+      "nodes": [
+        {
+          "id": "context",
+          "type": "read",
+          "tool": "plane.identity",
+          "arguments": {},
+          "output": ""
+        },
+        {
+          "id": "project",
+          "type": "form",
+          "tool": "plane.project.create",
+          "depends_on": [
+            "context"
+          ],
+          "fields": {
+            "name": {
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "intent": "required"
+            },
+            "identifier": {
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10,
+                "pattern": "^[A-Z0-9]+$"
+              },
+              "intent": "required"
+            },
+            "description": {
+              "schema": {
+                "type": "string"
+              },
+              "intent": "confirm"
+            },
+            "cover_image_url": {
+              "schema": {
+                "type": "null"
+              },
+              "intent": "default",
+              "default": null
+            },
+            "logo_props": {
+              "schema": {
+                "type": "object"
+              },
+              "intent": "derived"
+            },
+            "network": {
+              "schema": {
+                "type": "integer",
+                "enum": [
+                  2
+                ]
+              },
+              "intent": "default",
+              "default": 2
+            },
+            "project_lead": {
+              "schema": {
+                "type": "null"
+              },
+              "intent": "default",
+              "default": null
+            }
+          },
+          "input": {
+            "name": {
+              "from": "input",
+              "path": "/project_name"
+            },
+            "identifier": {
+              "from": "input",
+              "path": "/project_identifier"
+            },
+            "description": {
+              "from": "input",
+              "path": "/project_description"
+            }
+          },
+          "arguments": {
+            "body": {
+              "from": "fields",
+              "path": ""
+            }
+          },
+          "verify": {
+            "tool": "plane.project.read",
+            "arguments": {
+              "projectId": {
+                "from": "receipt",
+                "path": "/id"
+              }
+            },
+            "pointer": "",
+            "equals": {
+              "name": "/name",
+              "identifier": "/identifier",
+              "description": "/description",
+              "cover_image_url": "/cover_image_url",
+              "logo_props": "/logo_props",
+              "network": "/network",
+              "project_lead": "/project_lead"
+            }
+          }
+        },
+        {
+          "id": "cycle",
+          "type": "form",
+          "tool": "plane.cycle.create",
+          "depends_on": [
+            "project"
+          ],
+          "fields": {
+            "name": {
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "intent": "required"
+            },
+            "description": {
+              "schema": {
+                "type": "string"
+              },
+              "intent": "confirm"
+            },
+            "start_date": {
+              "schema": {
+                "type": "null"
+              },
+              "intent": "default",
+              "default": null
+            },
+            "end_date": {
+              "schema": {
+                "type": "null"
+              },
+              "intent": "default",
+              "default": null
+            },
+            "project_id": {
+              "schema": {
+                "type": "string",
+                "minLength": 1
+              },
+              "intent": "required"
+            }
+          },
+          "input": {
+            "name": {
+              "from": "input",
+              "path": "/cycle_name"
+            },
+            "description": {
+              "from": "input",
+              "path": "/cycle_description"
+            },
+            "project_id": {
+              "from": "project",
+              "path": "/id"
+            }
+          },
+          "arguments": {
+            "projectId": {
+              "from": "project",
+              "path": "/id"
+            },
+            "body": {
+              "from": "fields",
+              "path": ""
+            }
+          },
+          "verify": {
+            "tool": "plane.cycle.read",
+            "arguments": {
+              "projectId": {
+                "from": "project",
+                "path": "/id"
+              },
+              "cycleId": {
+                "from": "receipt",
+                "path": "/id"
+              }
+            },
+            "pointer": "",
+            "equals": {
+              "name": "/name",
+              "description": "/description",
+              "start_date": "/start_date",
+              "end_date": "/end_date",
+              "project_id": "/project_id"
+            }
+          }
+        },
+        {
+          "id": "audit",
+          "type": "read",
+          "tool": "plane.cycle.read",
+          "depends_on": [
+            "cycle"
+          ],
+          "arguments": {
+            "projectId": {
+              "from": "project",
+              "path": "/id"
+            },
+            "cycleId": {
+              "from": "cycle",
+              "path": "/id"
+            }
+          },
+          "output": ""
+        }
+      ]
+    },
+    "catalog": {
+      "tools": [
+        {
+          "name": "plane.identity",
+          "effect": "read",
+          "request": {
+            "method": "GET",
+            "path": "/api/users/me/"
+          }
+        },
+        {
+          "name": "plane.project.create",
+          "request": {
+            "method": "POST",
+            "path": "/api/workspaces/runtime-handoff/projects/",
+            "body": {
+              "arg": "body"
+            }
+          }
+        },
+        {
+          "name": "plane.project.read",
+          "effect": "read",
+          "request": {
+            "method": "GET",
+            "path": "/api/workspaces/runtime-handoff/projects/{projectId}/"
+          }
+        },
+        {
+          "name": "plane.cycle.create",
+          "request": {
+            "method": "POST",
+            "path": "/api/workspaces/runtime-handoff/projects/{projectId}/cycles/",
+            "body": {
+              "arg": "body"
+            }
+          }
+        },
+        {
+          "name": "plane.cycle.read",
+          "effect": "read",
+          "request": {
+            "method": "GET",
+            "path": "/api/workspaces/runtime-handoff/projects/{projectId}/cycles/{cycleId}/"
+          }
+        }
+      ]
+    },
+    "bindings": {
+      "schema": "mcp.bindings/2",
+      "identity": {
+        "tool": "plane.identity",
+        "arguments": {},
+        "pointers": [
+          "/id"
+        ]
+      },
+      "nodes": {
+        "context": {
+          "page": {
+            "path": "/runtime-handoff/projects/"
+          }
+        },
+        "project": {
+          "page": {
+            "path": "/runtime-handoff/projects/",
+            "open": "button[data-ph-element=\"create_project_header_button\"]"
+          },
+          "driver": "controlled-react",
+          "form": "form",
+          "form_state": "react-hook-form",
+          "fields": {
+            "name": {
+              "selector": "#name",
+              "codec": "string",
+              "change": "event"
+            },
+            "identifier": {
+              "selector": "#identifier",
+              "codec": "string",
+              "change": "event"
+            },
+            "description": {
+              "selector": "#description",
+              "codec": "string",
+              "change": "event"
+            },
+            "cover_image_url": {
+              "state": "cover_image_url",
+              "codec": "json"
+            },
+            "logo_props": {
+              "state": "logo_props",
+              "codec": "json"
+            },
+            "network": {
+              "state": "network",
+              "codec": "json"
+            },
+            "project_lead": {
+              "state": "project_lead",
+              "codec": "json"
+            }
+          }
+        },
+        "cycle": {
+          "page": {
+            "path": "/runtime-handoff/projects/{projectId}/cycles/",
+            "open": "button:has-text(\"Add cycle\")"
+          },
+          "driver": "controlled-react",
+          "form": "form",
+          "form_state": "react-hook-form",
+          "fields": {
+            "name": {
+              "selector": "input[name=\"name\"]",
+              "codec": "string",
+              "change": "event"
+            },
+            "description": {
+              "selector": "textarea[name=\"description\"]",
+              "codec": "string",
+              "change": "event"
+            },
+            "start_date": {
+              "state": "start_date",
+              "codec": "json"
+            },
+            "end_date": {
+              "state": "end_date",
+              "codec": "json"
+            },
+            "project_id": {
+              "state": "project_id",
+              "codec": "json"
+            }
+          }
+        },
+        "audit": {
+          "page": {
+            "path": "/runtime-handoff/projects/{projectId}/cycles/{cycleId}/"
+          }
+        }
+      }
+    }
+  }
+}

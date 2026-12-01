@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+# Preserve third-party source whitespace; its normalized bytes are manifested.
+examples/docmost/source/** -whitespace
+examples/gitea/source/** -whitespace
+examples/plane/source/** -whitespace

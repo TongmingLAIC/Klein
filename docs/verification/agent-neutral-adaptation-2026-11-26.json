@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-26",
+  "timezone": "Asia/Shanghai",
+  "change": "Validate the prepare / agent response / finalize workflow",
+  "platform": {"os": "Windows", "node": "24.14.1", "browser": "Playwright Chromium 1248"},
+  "checks": {
+    "npm test": {"passed": 89, "failed": 0, "skipped": 0, "adaptation_tests": 43},
+    "npm run test:compiler": {"passed": 204, "failed": 0, "skipped": 0},
+    "npm run check": "passed",
+    "skill_format_validation": "passed",
+    "public_cli": {
+      "path": "empty",
+      "prepare": "awaiting_response",
+      "finalize": "candidate_validated_requires_live_acceptance",
+      "external_response_producer": "test fixture; no provider invocation"
+    },
+    "saved_proposal_replays": [
+      {"task": "docmost", "bundle_equal_to_shipped": true},
+      {"task": "gitea", "bundle_equal_to_shipped": true},
+      {"task": "plane", "bundle_equal_to_shipped": true}
+    ],
+    "negative_cases": [
+      "stale response request ID or hash",
+      "modified workflow, catalog, evidence or response contract in request",
+      "unobserved selector or missing node",
+      "missing provenance, unknown status or extra workflow changes",
+      "malformed or absent response",
+      "needs_evidence and unsupported produce no package and exit nonzero",
+      "duplicate or concurrent finalization cannot overwrite accepted report"
+    ],
+    "runtime_browser_fixtures": "passed as part of npm test, including sidebar bridge and handoff reconciliation"
+  },
+  "environment_issue": "The initial full-suite run could not use the default Chromium cache. It was stopped and rerun with PLAYWRIGHT_BROWSERS_PATH pointing to the installed cache; both suites then passed without skips.",
+  "limits": {
+    "other_coding_agent_product_executed": false,
+    "fresh_llm_proposals_generated": false,
+    "live_third_party_business_writes_retested": false,
+    "new_operating_systems_tested": false,
+    "provenance_trust": "self_reported; unknown model/session/usage remain null"
+  }
+}

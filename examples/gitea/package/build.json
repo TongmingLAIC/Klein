@@ -1,0 +1,29 @@
+{
+  "schema": "mcp.graph-build/2",
+  "workflow_id": "gitea.issue-pair",
+  "bundle_revision": "fdcfd025f38b0fb80f118242f6ac0e24a6a487edaa2849432f4ae28572fdf2d4",
+  "compiler_sha256": "178e5cc1f14bb21e61fbca36630325012f1f9b6774f2af20365d50a15eebadd5",
+  "nodes": [
+    {
+      "id": "context",
+      "type": "read",
+      "tool": "gitea.identity"
+    },
+    {
+      "id": "first",
+      "type": "form",
+      "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180"
+    },
+    {
+      "id": "second",
+      "type": "form",
+      "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180"
+    },
+    {
+      "id": "audit",
+      "type": "read",
+      "tool": "gitea.issue.read"
+    }
+  ],
+  "validation": "requires_live_acceptance"
+}

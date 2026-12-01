@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>Invoice Manager</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="/index.php?module=invoice&amp;action=list">发票</a>
+    <a href="/index.php?module=customer&amp;action=list">客户</a>
+    <a href="/logout.php">退出</a>
+    <a href="#top">回到顶部</a>
+    <a href="mailto:sales@example.test">联系销售</a>
+    <a href="https://status.example.test/incidents">外部状态页</a>
+  </nav>
+
+  <h1>新建发票</h1>
+  <form method="post" action="/index.php?module=invoice&amp;action=save">
+    <label for="customer">客户</label>
+    <select id="customer" name="customer" required>
+      <option value="">请选择</option>
+      <option value="acme">ACME</option>
+      <option value="globex">Globex</option>
+    </select>
+
+    <label for="amount">金额</label>
+    <input id="amount" name="amount" type="number" min="0" step="0.01" required placeholder="0.00">
+
+    <label for="due">到期日</label>
+    <input id="due" name="due_date" type="date">
+
+    <textarea id="note" name="note" rows="4"></textarea>
+    <input type="hidden" name="csrf_token" value="tok_9f2a">
+    <button type="submit">保存</button>
+    <button type="button" onclick="confirmDelete()">删除</button>
+  </form>
+</body>
+</html>

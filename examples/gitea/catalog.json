@@ -1,0 +1,102 @@
+{
+  "tools": [
+    {
+      "name": "gitea.identity",
+      "effect": "read",
+      "request": {
+        "method": "GET",
+        "path": "/runtime-demo/runtime-handoff-evaluation/issues",
+        "response": {
+          "format": "html",
+          "fields": {
+            "username": {
+              "selector": ".user-menu .header strong",
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "gitea.issue.read",
+      "effect": "read",
+      "request": {
+        "method": "GET",
+        "path": "/runtime-demo/runtime-handoff-evaluation/issues/{index}",
+        "response": {
+          "format": "html",
+          "fields": {
+            "index": {
+              "selector": "#issue-page-info",
+              "attribute": "data-issue-index",
+              "type": "integer"
+            },
+            "title": {
+              "selector": "#issue-title-editor input[name=title]",
+              "attribute": "value",
+              "type": "string"
+            },
+            "content": {
+              "selector": ".first .raw-content",
+              "type": "string",
+              "normalize": "lf"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+      "description": "Create an issue through the original native form and live editor; reviewed against Gitea templates and Go handler.",
+      "request": {
+        "method": "POST",
+        "path": "/runtime-demo/runtime-handoff-evaluation/issues/new",
+        "encoding": "form-data",
+        "body": {
+          "title": {
+            "arg": "title"
+          },
+          "content": {
+            "arg": "content"
+          }
+        },
+        "native_fields": {
+          "_csrf": {
+            "opaque": true
+          },
+          "ref": {
+            "literal": ""
+          },
+          "search": {
+            "literal": ""
+          },
+          "label_ids": {
+            "literal": ""
+          },
+          "milestone_id": {
+            "literal": "0"
+          },
+          "project_id": {
+            "literal": "0"
+          },
+          "assignee_ids": {
+            "literal": ""
+          },
+          "redirect_after_creation": {
+            "literal": ""
+          }
+        },
+        "response": {
+          "format": "json",
+          "fields": {
+            "index": {
+              "pointer": "/redirect",
+              "pattern": "^/runtime-demo/runtime-handoff-evaluation/issues/([0-9]+)$",
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

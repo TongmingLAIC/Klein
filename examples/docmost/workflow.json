@@ -1,0 +1,179 @@
+{
+  "schema": "mcp.workflow/2",
+  "id": "docmost.two-spaces",
+  "description": "Read current context, create first space, create second space, read the first again. Missing description on either form requires handoff.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "first_name": {
+        "type": "string"
+      },
+      "first_description": {
+        "type": "string"
+      },
+      "second_name": {
+        "type": "string"
+      },
+      "second_description": {
+        "type": "string"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "context",
+      "type": "read",
+      "tool": "post_api_users_me_e8493c8c81_a8749524",
+      "arguments": {},
+      "output": "/data/workspace/id"
+    },
+    {
+      "id": "first",
+      "type": "form",
+      "tool": "post_api_spaces_create_d436c40ae0_8c134095",
+      "depends_on": [
+        "context"
+      ],
+      "fields": {
+        "name": {
+          "schema": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "intent": "required"
+        },
+        "slug": {
+          "schema": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+          },
+          "intent": "derived"
+        },
+        "description": {
+          "schema": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "intent": "confirm"
+        }
+      },
+      "input": {
+        "name": {
+          "from": "input",
+          "path": "/first_name"
+        },
+        "description": {
+          "from": "input",
+          "path": "/first_description"
+        }
+      },
+      "arguments": {
+        "body": {
+          "from": "fields",
+          "path": ""
+        }
+      },
+      "verify": {
+        "tool": "post_api_spaces_info_9f71ca7e23_6a7c9159",
+        "arguments": {
+          "body_spaceId": {
+            "from": "receipt",
+            "path": "/data/id"
+          }
+        },
+        "pointer": "/data",
+        "equals": {
+          "name": "/name",
+          "slug": "/slug",
+          "description": "/description"
+        }
+      },
+      "output": ""
+    },
+    {
+      "id": "second",
+      "type": "form",
+      "tool": "post_api_spaces_create_d436c40ae0_8c134095",
+      "depends_on": [
+        "first"
+      ],
+      "fields": {
+        "name": {
+          "schema": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "intent": "required"
+        },
+        "slug": {
+          "schema": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+          },
+          "intent": "derived"
+        },
+        "description": {
+          "schema": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "intent": "confirm"
+        }
+      },
+      "input": {
+        "name": {
+          "from": "input",
+          "path": "/second_name"
+        },
+        "description": {
+          "from": "input",
+          "path": "/second_description"
+        }
+      },
+      "arguments": {
+        "body": {
+          "from": "fields",
+          "path": ""
+        }
+      },
+      "verify": {
+        "tool": "post_api_spaces_info_9f71ca7e23_6a7c9159",
+        "arguments": {
+          "body_spaceId": {
+            "from": "receipt",
+            "path": "/data/id"
+          }
+        },
+        "pointer": "/data",
+        "equals": {
+          "name": "/name",
+          "slug": "/slug",
+          "description": "/description"
+        }
+      },
+      "output": ""
+    },
+    {
+      "id": "audit",
+      "type": "read",
+      "tool": "post_api_spaces_info_9f71ca7e23_6a7c9159",
+      "depends_on": [
+        "second"
+      ],
+      "arguments": {
+        "body_spaceId": {
+          "from": "first",
+          "path": "/id"
+        }
+      },
+      "output": "/data"
+    }
+  ]
+}

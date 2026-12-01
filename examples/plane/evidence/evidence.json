@@ -1,0 +1,334 @@
+{
+  "schema": "mcp.graph-evidence/2",
+  "plan_sha256": "27648182e211d7ae81b39880e5016ecb06fc8bb7ee751fe0121f1577b575a231",
+  "writes": 0,
+  "items": [
+    {
+      "id": "page-context",
+      "kind": "page",
+      "node_id": "context",
+      "path": "/runtime-handoff/projects/",
+      "entrances": [],
+      "forms": []
+    },
+    {
+      "id": "page-project",
+      "kind": "page",
+      "node_id": "project",
+      "path": "/runtime-handoff/projects/",
+      "entrances": [
+        "button[data-ph-element=\"create_project_header_button\"]"
+      ],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": true
+          },
+          "fields": [
+            {
+              "selector": "#name",
+              "tag": "input",
+              "type": "text",
+              "label": "",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#identifier",
+              "tag": "input",
+              "type": "text",
+              "label": "",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#description",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            }
+          ],
+          "form_state": "react-hook-form",
+          "state_fields": {
+            "cover_image_url": "string",
+            "logo_props": "object",
+            "network": "number",
+            "project_lead": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-cycle",
+      "kind": "page",
+      "node_id": "cycle",
+      "path": "/runtime-handoff/projects/180068c9-20f2-4329-93b7-205fe5f3c61c/cycles/",
+      "entrances": [
+        "button:has-text(\"Add cycle\")"
+      ],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": true
+          },
+          "fields": [
+            {
+              "selector": "input[name=\"name\"]",
+              "tag": "input",
+              "type": "text",
+              "label": "",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "textarea[name=\"description\"]",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            }
+          ],
+          "form_state": "react-hook-form",
+          "state_fields": {
+            "start_date": "null",
+            "end_date": "null",
+            "project_id": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page-audit",
+      "kind": "page",
+      "node_id": "audit",
+      "path": "/runtime-handoff/projects/180068c9-20f2-4329-93b7-205fe5f3c61c/cycles/5563ce2c-f56c-463b-877c-091f1939bfcb/",
+      "entrances": [],
+      "forms": []
+    },
+    {
+      "id": "network-plane.identity",
+      "kind": "network",
+      "tool": "plane.identity",
+      "method": "GET",
+      "path_template": "/api/users/me/",
+      "response_shape": {
+        "id": "string",
+        "avatar": "string",
+        "cover_image": "null",
+        "avatar_url": "null",
+        "cover_image_url": "null",
+        "date_joined": "string",
+        "display_name": "string",
+        "email": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "is_active": "boolean",
+        "is_bot": "boolean",
+        "is_email_verified": "boolean",
+        "user_timezone": "string",
+        "username": "string",
+        "is_password_autoset": "redacted",
+        "last_login_medium": "string",
+        "last_login_time": "string"
+      }
+    },
+    {
+      "id": "network-plane.project.read",
+      "kind": "network",
+      "tool": "plane.project.read",
+      "method": "GET",
+      "path_template": "/api/workspaces/runtime-handoff/projects/{projectId}/",
+      "response_shape": {
+        "id": "string",
+        "is_favorite": "boolean",
+        "sort_order": "number",
+        "member_role": "number",
+        "anchor": "null",
+        "members": [
+          "string"
+        ],
+        "cover_image_url": "null",
+        "inbox_view": "boolean",
+        "next_work_item_sequence": "number",
+        "created_at": "string",
+        "updated_at": "string",
+        "deleted_at": "null",
+        "name": "string",
+        "description": "string",
+        "description_text": "null",
+        "description_html": "null",
+        "network": "number",
+        "identifier": "string",
+        "emoji": "null",
+        "icon_prop": "null",
+        "module_view": "boolean",
+        "cycle_view": "boolean",
+        "issue_views_view": "boolean",
+        "page_view": "boolean",
+        "intake_view": "boolean",
+        "is_time_tracking_enabled": "boolean",
+        "is_issue_type_enabled": "boolean",
+        "guest_view_all_features": "boolean",
+        "cover_image": "null",
+        "archive_in": "number",
+        "close_in": "number",
+        "logo_props": {
+          "emoji": {
+            "value": "string"
+          },
+          "in_use": "string"
+        },
+        "archived_at": "null",
+        "timezone": "string",
+        "external_source": "null",
+        "external_id": "null",
+        "created_by": "string",
+        "updated_by": "null",
+        "workspace": "string",
+        "default_assignee": "null",
+        "project_lead": "null",
+        "cover_image_asset": "null",
+        "estimate": "null",
+        "default_state": "null"
+      }
+    },
+    {
+      "id": "network-plane.cycle.read",
+      "kind": "network",
+      "tool": "plane.cycle.read",
+      "method": "GET",
+      "path_template": "/api/workspaces/runtime-handoff/projects/{projectId}/cycles/{cycleId}/",
+      "response_shape": {
+        "id": "string",
+        "workspace_id": "string",
+        "project_id": "string",
+        "name": "string",
+        "description": "string",
+        "start_date": "string",
+        "end_date": "string",
+        "owned_by_id": "string",
+        "view_props": {},
+        "sort_order": "number",
+        "external_source": "null",
+        "external_id": "null",
+        "progress_snapshot": {},
+        "sub_issues": "number",
+        "logo_props": {},
+        "version": "number",
+        "is_favorite": "boolean",
+        "total_issues": "number",
+        "completed_issues": "number",
+        "assignee_ids": [],
+        "status": "string",
+        "created_by": "string"
+      }
+    },
+    {
+      "id": "source-7",
+      "kind": "source",
+      "path": "apps/web/core/components/projects/create/root.tsx",
+      "start": 35,
+      "end": 112,
+      "text": "};\n\nexport const CreateProjectForm = observer(function CreateProjectForm(props: TCreateProjectFormProps) {\n  const { setToFavorite, workspaceSlug, data, onClose, handleNextStep, updateCoverImageStatus } = props;\n  // store\n  const { t } = useTranslation();\n  const { addProjectToFavorites, createProject, updateProject } = useProject();\n  // states\n  const [shouldAutoSyncIdentifier, setShouldAutoSyncIdentifier] = useState(true);\n  // form info\n  const methods = useForm<TProject>({\n    defaultValues: { ...getProjectFormValues(), ...data },\n    reValidateMode: \"onChange\",\n  });\n  const { handleSubmit, reset, setValue } = methods;\n  const { isMobile } = usePlatformOS();\n  const handleAddToFavorites = (projectId: string) => {\n    if (!workspaceSlug) return;\n\n    addProjectToFavorites(workspaceSlug.toString(), projectId).catch(() => {\n      setToast({\n        type: TOAST_TYPE.ERROR,\n        title: t(\"toast.error\"),\n        message: t(\"failed_to_remove_project_from_favorites\"),\n      });\n    });\n  };\n\n  const onSubmit = async (formData: Partial<TProject>) => {\n    // Upper case identifier\n    formData.identifier = formData.identifier?.toUpperCase();\n    const coverImage = formData.cover_image_url;\n    let uploadedAssetUrl: string | null = null;\n\n    if (coverImage) {\n      const imageType = getCoverImageType(coverImage);\n\n      if (imageType === \"local_static\") {\n        try {\n          uploadedAssetUrl = await uploadCoverImage(coverImage, {\n            workspaceSlug: workspaceSlug.toString(),\n            entityIdentifier: \"\",\n            entityType: EFileAssetType.PROJECT_COVER,\n            isUserAsset: false,\n          });\n        } catch (error) {\n          console.error(\"Error uploading cover image:\", error);\n          setToast({\n            type: TOAST_TYPE.ERROR,\n            title: t(\"toast.error\"),\n            message: error instanceof Error ? error.message : \"Failed to upload cover image\",\n          });\n          return Promise.reject(error);\n        }\n      } else {\n        formData.cover_image = coverImage;\n        formData.cover_image_asset = null;\n      }\n    }\n\n    return createProject(workspaceSlug.toString(), formData)\n      .then(async (res) => {\n        if (uploadedAssetUrl) {\n          await updateCoverImageStatus(res.id, uploadedAssetUrl);\n          await updateProject(workspaceSlug.toString(), res.id, { cover_image_url: uploadedAssetUrl });\n        } else if (coverImage && coverImage.startsWith(\"http\")) {\n          await updateCoverImageStatus(res.id, coverImage);\n          await updateProject(workspaceSlug.toString(), res.id, { cover_image_url: coverImage });\n        }\n        setToast({\n          type: TOAST_TYPE.SUCCESS,\n          title: t(\"success\"),\n          message: t(\"project_created_successfully\"),\n        });\n\n        if (setToFavorite) {\n          handleAddToFavorites(res.id);\n        }",
+      "sha256": "745d27d12d126dfdbcb30b0cb6b550366b4830193ff91696f0c86689125c25d2"
+    },
+    {
+      "id": "source-8",
+      "kind": "source",
+      "path": "apps/web/core/components/projects/create/utils.ts",
+      "start": 1,
+      "end": 50,
+      "text": "/**\n * Copyright (c) 2023-present Plane Software, Inc. and contributors\n * SPDX-License-Identifier: AGPL-3.0-only\n * See the LICENSE file for details.\n */\n\nimport { RANDOM_EMOJI_CODES } from \"@plane/constants\";\nimport type { IProject } from \"@plane/types\";\nimport { getRandomCoverImage } from \"@/helpers/cover-image.helper\";\n\nexport const getProjectFormValues = (): Partial<IProject> => ({\n  cover_image_url: getRandomCoverImage(),\n  description: \"\",\n  logo_props: {\n    in_use: \"emoji\",\n    emoji: {\n      value: RANDOM_EMOJI_CODES[Math.floor(Math.random() * RANDOM_EMOJI_CODES.length)],\n    },\n  },\n  identifier: \"\",\n  name: \"\",\n  network: 2,\n  project_lead: null,\n});\n",
+      "sha256": "2bb7b12449fc34dd5b3719b9e1fa78d9faf58df1c897ec5ae019540ebb0224d0"
+    },
+    {
+      "id": "source-9",
+      "kind": "source",
+      "path": "apps/web/core/components/project/create/common-attributes.tsx",
+      "start": 35,
+      "end": 165,
+      "text": "  const { getIndex } = getTabIndex(ETabIndices.PROJECT_CREATE, isMobile);\n  const { t } = useTranslation();\n\n  const handleNameChange =\n    (onChange: (event: ChangeEvent<HTMLInputElement>) => void) => (e: ChangeEvent<HTMLInputElement>) => {\n      if (!shouldAutoSyncIdentifier) {\n        onChange(e);\n        return;\n      }\n      if (e.target.value === \"\") setValue(\"identifier\", \"\");\n      else setValue(\"identifier\", projectIdentifierSanitizer(e.target.value).substring(0, 10));\n      onChange(e);\n      handleFormOnChange?.();\n    };\n\n  const handleIdentifierChange = (onChange: (value: string) => void) => (e: ChangeEvent<HTMLInputElement>) => {\n    const { value } = e.target;\n    const alphanumericValue = projectIdentifierSanitizer(value);\n    setShouldAutoSyncIdentifier(false);\n    onChange(alphanumericValue);\n    handleFormOnChange?.();\n  };\n  return (\n    <div className=\"grid grid-cols-1 gap-x-2 gap-y-3 md:grid-cols-4\">\n      <div className=\"md:col-span-3\">\n        <Controller\n          control={control}\n          name=\"name\"\n          rules={{\n            required: t(\"name_is_required\"),\n            maxLength: {\n              value: 255,\n              message: t(\"title_should_be_less_than_255_characters\"),\n            },\n          }}\n          render={({ field: { value, onChange } }) => (\n            <Input\n              id=\"name\"\n              name=\"name\"\n              type=\"text\"\n              value={value}\n              onChange={handleNameChange(onChange)}\n              hasError={Boolean(errors.name)}\n              placeholder={t(\"project_name\")}\n              className=\"focus:border-blue-400 w-full\"\n              tabIndex={getIndex(\"name\")}\n            />\n          )}\n        />\n        <span className=\"text-11 text-danger-primary\">{errors?.name?.message}</span>\n      </div>\n      <div className=\"relative\">\n        <Controller\n          control={control}\n          name=\"identifier\"\n          rules={{\n            required: t(\"project_id_is_required\"),\n            // allow only alphanumeric & non-latin characters\n            validate: (value) =>\n              /^[ÇŞĞIİÖÜA-Z0-9]+$/.test(value.toUpperCase()) || t(\"only_alphanumeric_non_latin_characters_allowed\"),\n            minLength: {\n              value: 1,\n              message: t(\"project_id_min_char\"),\n            },\n            maxLength: {\n              value: 10,\n              message: t(\"project_id_max_char\"),\n            },\n          }}\n          render={({ field: { value, onChange } }) => (\n            <Input\n              id=\"identifier\"\n              name=\"identifier\"\n              type=\"text\"\n              value={value}\n              onChange={handleIdentifierChange(onChange)}\n              hasError={Boolean(errors.identifier)}\n              placeholder={t(\"project_id\")}\n              className={cn(\"focus:border-blue-400 w-full pr-7 text-11\", {\n                uppercase: value,\n              })}\n              tabIndex={getIndex(\"identifier\")}\n            />\n          )}\n        />\n        <Tooltip\n          isMobile={isMobile}\n          tooltipContent={t(\"project_id_tooltip_content\")}\n          className=\"text-13\"\n          position=\"right-start\"\n        >\n          <InfoIcon className=\"absolute top-2.5 right-2 h-3 w-3 text-placeholder\" />\n        </Tooltip>\n        <span className=\"text-11 text-danger-primary\">{errors?.identifier?.message}</span>\n      </div>\n      <div className=\"md:col-span-4\">\n        <Controller\n          name=\"description\"\n          control={control}\n          render={({ field: { value, onChange } }) => (\n            <TextArea\n              id=\"description\"\n              name=\"description\"\n              value={value}\n              placeholder={t(\"description\")}\n              onChange={(e) => {\n                onChange(e);\n                handleFormOnChange?.();\n              }}\n              className=\"focus:border-blue-400 !h-24 text-13\"\n              hasError={Boolean(errors?.description)}\n              tabIndex={getIndex(\"description\")}\n            />\n          )}\n        />\n      </div>\n    </div>\n  );\n}\n\nexport default ProjectCommonAttributes;\n",
+      "sha256": "1109c9149129c4190d8c16b95d7cd731714c8ca6fbff9059c52d2c911924c434"
+    },
+    {
+      "id": "source-10",
+      "kind": "source",
+      "path": "apps/web/core/components/cycles/form.tsx",
+      "start": 27,
+      "end": 190,
+      "text": "  status: boolean;\n  projectId: string;\n  setActiveProject: (projectId: string) => void;\n  data?: ICycle | null;\n  isMobile?: boolean;\n};\n\nconst defaultValues: Partial<ICycle> = {\n  name: \"\",\n  description: \"\",\n  start_date: null,\n  end_date: null,\n};\n\nexport function CycleForm(props: Props) {\n  const { handleFormSubmit, handleClose, status, projectId, setActiveProject, data, isMobile = false } = props;\n  // plane hooks\n  const { t } = useTranslation();\n  // store hooks\n  const { projectsWithCreatePermissions } = useUser();\n  // form data\n  const {\n    formState: { errors, isSubmitting },\n    handleSubmit,\n    control,\n    reset,\n  } = useForm<ICycle>({\n    defaultValues: {\n      project_id: projectId,\n      name: data?.name || \"\",\n      description: data?.description || \"\",\n      start_date: data?.start_date || null,\n      end_date: data?.end_date || null,\n    },\n  });\n\n  const { getIndex } = getTabIndex(ETabIndices.PROJECT_CYCLE, isMobile);\n\n  useEffect(() => {\n    reset({\n      ...defaultValues,\n      ...data,\n    });\n  }, [data, reset]);\n\n  return (\n    <form onSubmit={handleSubmit((formData) => handleFormSubmit(formData))}>\n      <div className=\"space-y-5 p-5\">\n        <div className=\"flex items-center gap-x-3\">\n          {!status && (\n            <Controller\n              control={control}\n              name=\"project_id\"\n              render={({ field: { value, onChange } }) => (\n                <div className=\"h-7\">\n                  <ProjectDropdown\n                    value={value}\n                    onChange={(val) => {\n                      if (!Array.isArray(val)) {\n                        onChange(val);\n                        setActiveProject(val);\n                      }\n                    }}\n                    multiple={false}\n                    buttonVariant=\"border-with-text\"\n                    renderCondition={(projectId) => !!projectsWithCreatePermissions?.[projectId]}\n                    tabIndex={getIndex(\"cover_image\")}\n                  />\n                </div>\n              )}\n            />\n          )}\n          <h3 className=\"text-18 font-medium text-secondary\">\n            {status ? t(\"project_cycles.update_cycle\") : t(\"project_cycles.create_cycle\")}\n          </h3>\n        </div>\n        <div className=\"space-y-3\">\n          <div className=\"space-y-1\">\n            <Controller\n              name=\"name\"\n              control={control}\n              rules={{\n                required: t(\"title_is_required\"),\n                maxLength: {\n                  value: 255,\n                  message: t(\"title_should_be_less_than_255_characters\"),\n                },\n              }}\n              render={({ field: { value, onChange } }) => (\n                <Input\n                  name=\"name\"\n                  type=\"text\"\n                  placeholder={t(\"title\")}\n                  className=\"w-full text-14\"\n                  value={value}\n                  inputSize=\"md\"\n                  onChange={onChange}\n                  hasError={Boolean(errors?.name)}\n                  tabIndex={getIndex(\"description\")}\n                  autoFocus\n                />\n              )}\n            />\n            <span className=\"text-11 text-danger-primary\">{errors?.name?.message}</span>\n          </div>\n          <div>\n            <Controller\n              name=\"description\"\n              control={control}\n              render={({ field: { value, onChange } }) => (\n                <TextArea\n                  name=\"description\"\n                  placeholder={t(\"description\")}\n                  className=\"min-h-24 w-full resize-none text-14\"\n                  hasError={Boolean(errors?.description)}\n                  value={value}\n                  onChange={onChange}\n                  tabIndex={getIndex(\"description\")}\n                />\n              )}\n            />\n          </div>\n          <div className=\"flex flex-wrap items-center gap-2\">\n            <Controller\n              control={control}\n              name=\"start_date\"\n              render={({ field: { value: startDateValue, onChange: onChangeStartDate } }) => (\n                <Controller\n                  control={control}\n                  name=\"end_date\"\n                  render={({ field: { value: endDateValue, onChange: onChangeEndDate } }) => (\n                    <DateRangeDropdown\n                      buttonVariant=\"border-with-text\"\n                      className=\"h-7\"\n                      minDate={new Date()}\n                      value={{\n                        from: getDate(startDateValue),\n                        to: getDate(endDateValue),\n                      }}\n                      onSelect={(val) => {\n                        onChangeStartDate(val?.from ? renderFormattedPayloadDate(val.from) : null);\n                        onChangeEndDate(val?.to ? renderFormattedPayloadDate(val.to) : null);\n                      }}\n                      placeholder={{\n                        from: \"Start date\",\n                        to: \"End date\",\n                      }}\n                      hideIcon={{\n                        to: true,\n                      }}\n                      tabIndex={getIndex(\"date_range\")}\n                    />\n                  )}\n                />\n              )}\n            />\n          </div>\n        </div>\n      </div>\n      <div className=\"flex items-center justify-end gap-2 border-t-[0.5px] border-subtle px-5 py-4\">\n        <Button variant=\"secondary\" size=\"lg\" onClick={handleClose} tabIndex={getIndex(\"cancel\")}>\n          {t(\"common.cancel\")}\n        </Button>\n        <Button variant=\"primary\" size=\"lg\" type=\"submit\" loading={isSubmitting} tabIndex={getIndex(\"submit\")}>",
+      "sha256": "f2f5a4c00171780b3441d4a20cb3106d6a0c78b890e346b71707dffad8168e47"
+    },
+    {
+      "id": "source-11",
+      "kind": "source",
+      "path": "apps/web/core/components/cycles/modal.tsx",
+      "start": 42,
+      "end": 70,
+      "text": "  const { workspaceProjectIds } = useProject();\n  const { createCycle, updateCycleDetails } = useCycle();\n  const { isMobile } = usePlatformOS();\n\n  const { setValue: setCycleTab } = useLocalStorage<TCycleTabOptions>(\"cycle_tab\", \"active\");\n\n  const handleCreateCycle = async (payload: Partial<ICycle>) => {\n    if (!workspaceSlug || !projectId) return;\n\n    const selectedProjectId = payload.project_id ?? projectId.toString();\n    await createCycle(workspaceSlug, selectedProjectId, payload)\n      .then((_res) => {\n        // mutate when the current cycle creation is active\n        if (payload.start_date && payload.end_date) {\n          const currentDate = new Date();\n          const cycleStartDate = new Date(payload.start_date);\n          const cycleEndDate = new Date(payload.end_date);\n          if (currentDate >= cycleStartDate && currentDate <= cycleEndDate) {\n            mutate(`PROJECT_ACTIVE_CYCLE_${selectedProjectId}`);\n          }\n        }\n\n        setToast({\n          type: TOAST_TYPE.SUCCESS,\n          title: \"Success!\",\n          message: \"Cycle created successfully.\",\n        });\n      })\n      .catch((err) => {",
+      "sha256": "7e990323fad63e37f4e8e4d298503d461126caa4b89b1182d34a24ad29a1c098"
+    },
+    {
+      "id": "source-12",
+      "kind": "source",
+      "path": "apps/web/core/components/cycles/modal.tsx",
+      "start": 115,
+      "end": 164,
+      "text": "      start_date: renderFormattedPayloadDate(formData.start_date) ?? null,\n      end_date: renderFormattedPayloadDate(formData.end_date) ?? null,\n    };\n\n    let isDateValid: boolean = true;\n\n    if (payload.start_date && payload.end_date) {\n      if (data?.id) {\n        // Update existing cycle - only check dates if they've changed\n        const originalStartDate = renderFormattedPayloadDate(data.start_date) ?? null;\n        const originalEndDate = renderFormattedPayloadDate(data.end_date) ?? null;\n        const hasDateChanged = payload.start_date !== originalStartDate || payload.end_date !== originalEndDate;\n\n        if (hasDateChanged) {\n          isDateValid = await dateChecker(projectId, {\n            start_date: payload.start_date,\n            end_date: payload.end_date,\n            cycle_id: data.id,\n          });\n        }\n      } else {\n        // Create new cycle - always check dates\n        isDateValid = await dateChecker(projectId, {\n          start_date: payload.start_date,\n          end_date: payload.end_date,\n        });\n      }\n    }\n\n    if (isDateValid) {\n      if (data?.id) await handleUpdateCycle(data.id, payload);\n      else {\n        await handleCreateCycle(payload).then(() => {\n          setCycleTab(\"all\");\n        });\n      }\n      handleClose();\n    } else\n      setToast({\n        type: TOAST_TYPE.ERROR,\n        title: \"Error!\",\n        message: \"You already have a cycle on the given dates, if you want to create a draft cycle, remove the dates.\",\n      });\n  };\n\n  useEffect(() => {\n    // if modal is closed, reset active project to null\n    // and return to avoid activeProject being set to some other project\n    if (!isOpen) {\n      setActiveProject(null);",
+      "sha256": "aba4e32c119ecc19e0b52c137cd3d023a0d2906e8ebf1a0931122ffa64cb9983"
+    },
+    {
+      "id": "source-13",
+      "kind": "source",
+      "path": "apps/web/core/services/project/project.service.ts",
+      "start": 20,
+      "end": 71,
+      "text": "import { APIService } from \"@/services/api.service\";\n\nexport class ProjectService extends APIService {\n  constructor() {\n    super(API_BASE_URL);\n  }\n\n  async createProject(workspaceSlug: string, data: Partial<TProject>): Promise<TProject> {\n    return this.post(`/api/workspaces/${workspaceSlug}/projects/`, data)\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response;\n      });\n  }\n\n  async checkProjectIdentifierAvailability(workspaceSlug: string, data: string): Promise<any> {\n    return this.get(`/api/workspaces/${workspaceSlug}/project-identifiers`, {\n      params: {\n        name: data,\n      },\n    })\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response?.data;\n      });\n  }\n\n  async getProjectsLite(workspaceSlug: string): Promise<TPartialProject[]> {\n    return this.get(`/api/workspaces/${workspaceSlug}/projects/`)\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response?.data;\n      });\n  }\n\n  async getProjects(workspaceSlug: string): Promise<TProject[]> {\n    return this.get(`/api/workspaces/${workspaceSlug}/projects/details/`)\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response?.data;\n      });\n  }\n\n  async getProject(workspaceSlug: string, projectId: string): Promise<TProject> {\n    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/`)\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response;\n      });\n  }\n\n  async getProjectAnalyticsCount(",
+      "sha256": "5813f94746b2f517f267c4124eaf23d3be05fc7f2ea5f44aeffe46bad8a316ae"
+    },
+    {
+      "id": "source-14",
+      "kind": "source",
+      "path": "apps/web/core/services/cycle.service.ts",
+      "start": 90,
+      "end": 116,
+      "text": "    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/cycles/`, data)\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response?.data;\n      });\n  }\n\n  async getCyclesWithParams(workspaceSlug: string, projectId: string, cycleType?: \"current\"): Promise<ICycle[]> {\n    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/cycles/`, {\n      params: {\n        cycle_view: cycleType,\n      },\n    })\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response?.data;\n      });\n  }\n\n  async getCycleDetails(workspaceSlug: string, projectId: string, cycleId: string): Promise<ICycle> {\n    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/cycles/${cycleId}/`)\n      .then((res) => res?.data)\n      .catch((err) => {\n        throw err?.response?.data;\n      });\n  }\n",
+      "sha256": "28f14c0f166fc5fb832fd71122b84988311ebfd59738a590e861949ccf71703a"
+    },
+    {
+      "id": "source-15",
+      "kind": "source",
+      "path": "apps/web/core/services/user.service.ts",
+      "start": 51,
+      "end": 64,
+      "text": "        throw error?.response?.data;\n      });\n  }\n\n  async currentUser(): Promise<IUser> {\n    // Using validateStatus: null to bypass interceptors for unauthorized errors.\n    return this.get(\"/api/users/me/\", { validateStatus: null })\n      .then((response) => response?.data)\n      .catch((error) => {\n        throw error?.response;\n      });\n  }\n\n  async getCurrentUserProfile(): Promise<TUserProfile> {",
+      "sha256": "b7c7cc6b17822005a00ea5ee5b4058e015dc37af6bd686ec348ca69de4123a70"
+    },
+    {
+      "id": "source-16",
+      "kind": "source",
+      "path": "apps/web/core/services/api.service.ts",
+      "start": 1,
+      "end": 75,
+      "text": "/**\n * Copyright (c) 2023-present Plane Software, Inc. and contributors\n * SPDX-License-Identifier: AGPL-3.0-only\n * See the LICENSE file for details.\n */\n\n/* eslint-disable @typescript-eslint/no-explicit-any */\nimport type { AxiosInstance, AxiosRequestConfig } from \"axios\";\nimport { create } from \"axios\";\n\nexport abstract class APIService {\n  protected baseURL: string;\n  private axiosInstance: AxiosInstance;\n\n  constructor(baseURL: string) {\n    this.baseURL = baseURL;\n    this.axiosInstance = create({\n      baseURL,\n      withCredentials: true,\n    });\n\n    this.setupInterceptors();\n  }\n\n  private setupInterceptors() {\n    this.axiosInstance.interceptors.response.use(\n      (response) => response,\n      (error) => {\n        if (error.response && error.response.status === 401) {\n          const currentPath = window.location.pathname;\n          window.location.replace(`/${currentPath ? `?next_path=${currentPath}` : ``}`);\n        }\n        return Promise.reject(error);\n      }\n    );\n  }\n\n  get(url: string, params = {}, config: AxiosRequestConfig = {}) {\n    return this.axiosInstance.get(url, {\n      ...params,\n      ...config,\n    });\n  }\n\n  post(url: string, data = {}, config: AxiosRequestConfig = {}) {\n    return this.axiosInstance.post(url, data, config);\n  }\n\n  put(url: string, data = {}, config: AxiosRequestConfig = {}) {\n    return this.axiosInstance.put(url, data, config);\n  }\n\n  patch(url: string, data = {}, config: AxiosRequestConfig = {}) {\n    return this.axiosInstance.patch(url, data, config);\n  }\n\n  delete(url: string, data?: any, config: AxiosRequestConfig = {}) {\n    return this.axiosInstance.delete(url, { data, ...config });\n  }\n\n  request(config = {}) {\n    return this.axiosInstance(config);\n  }\n}\n",
+      "sha256": "ea96254b5a46261fca066ae77f97b379194278a92eae3be742358e81f21f396e"
+    }
+  ]
+}

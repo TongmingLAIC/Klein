@@ -1,0 +1,165 @@
+{
+  "schema": "mcp.workflow/2",
+  "id": "gitea.issue-pair",
+  "description": "Create a repair issue and a regression acceptance issue. If either description is missing, preserve completed work and ask for human input at that original form.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "first_title": {
+        "type": "string"
+      },
+      "first_content": {
+        "type": "string"
+      },
+      "second_title": {
+        "type": "string"
+      },
+      "second_content": {
+        "type": "string"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "context",
+      "type": "read",
+      "tool": "gitea.identity",
+      "arguments": {},
+      "output": ""
+    },
+    {
+      "id": "first",
+      "type": "form",
+      "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+      "depends_on": [
+        "context"
+      ],
+      "fields": {
+        "title": {
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "intent": "required"
+        },
+        "content": {
+          "schema": {
+            "type": "string"
+          },
+          "intent": "confirm"
+        }
+      },
+      "input": {
+        "title": {
+          "from": "input",
+          "path": "/first_title"
+        },
+        "content": {
+          "from": "input",
+          "path": "/first_content"
+        }
+      },
+      "arguments": {
+        "title": {
+          "from": "fields",
+          "path": "/title"
+        },
+        "content": {
+          "from": "fields",
+          "path": "/content"
+        }
+      },
+      "verify": {
+        "tool": "gitea.issue.read",
+        "arguments": {
+          "index": {
+            "from": "receipt",
+            "path": "/index"
+          }
+        },
+        "pointer": "",
+        "equals": {
+          "title": "/title",
+          "content": "/content"
+        }
+      },
+      "output": ""
+    },
+    {
+      "id": "second",
+      "type": "form",
+      "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+      "depends_on": [
+        "first"
+      ],
+      "fields": {
+        "title": {
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "intent": "required"
+        },
+        "content": {
+          "schema": {
+            "type": "string"
+          },
+          "intent": "confirm"
+        }
+      },
+      "input": {
+        "title": {
+          "from": "input",
+          "path": "/second_title"
+        },
+        "content": {
+          "from": "input",
+          "path": "/second_content"
+        }
+      },
+      "arguments": {
+        "title": {
+          "from": "fields",
+          "path": "/title"
+        },
+        "content": {
+          "from": "fields",
+          "path": "/content"
+        }
+      },
+      "verify": {
+        "tool": "gitea.issue.read",
+        "arguments": {
+          "index": {
+            "from": "receipt",
+            "path": "/index"
+          }
+        },
+        "pointer": "",
+        "equals": {
+          "title": "/title",
+          "content": "/content"
+        }
+      },
+      "output": ""
+    },
+    {
+      "id": "audit",
+      "type": "read",
+      "tool": "gitea.issue.read",
+      "depends_on": [
+        "second"
+      ],
+      "arguments": {
+        "index": {
+          "from": "first",
+          "path": "/index"
+        }
+      },
+      "output": ""
+    }
+  ]
+}

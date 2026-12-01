@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-24",
+  "platform": "Windows, Node 24.14.1, Microsoft Edge 157, Playwright Chromium, existing Gitea 1.24.6",
+  "runtime_llm": false,
+  "upstream_application_source_modified": false,
+  "fixes": [
+    "preserve string punctuation when parsing optional trailing JSON commas",
+    "reject blank/boolean/object numeric coercion; preserve JSON types",
+    "follow node.input mappings and retain constraints",
+    "defer missing completion inputs by default, enforce input_schema startup requirements",
+    "keep takeover available while start RPC is running",
+    "unify extension and bridge; retain manual pairing and native Edge tests",
+    "wait for the observed manual-write event rather than a future version change",
+    "ship a synthetic JSP parser fixture instead of skipping five tests"
+  ],
+  "tests": {
+    "node": 63,
+    "compiler": 204,
+    "compiler_skipped": 0,
+    "plugin": 16,
+    "native_edge": 4,
+    "plugin_build": "passed",
+    "repository_check": "passed"
+  },
+  "gitea": {
+    "summary": {
+      "runtime_llm": false,
+      "total_creates": 4,
+      "results": [
+        {
+          "mode": "return",
+          "status": "passed",
+          "creates": 2
+        },
+        {
+          "mode": "manual",
+          "status": "passed",
+          "creates": 2
+        }
+      ]
+    },
+    "audit": {
+      "source": "independent read-only Gitea SQLite",
+      "records": [
+        {
+          "id": 146,
+          "index": 146,
+          "title": "edge-989a12fe-e16 repair",
+          "content": "Preserve the login destination. Literal ,} and , ] must stay unchanged.",
+          "mode": "return"
+        },
+        {
+          "id": 147,
+          "index": 147,
+          "title": "edge-989a12fe-e16 regression",
+          "content": "Human criteria from Edge side panel.",
+          "mode": "return"
+        },
+        {
+          "id": 148,
+          "index": 148,
+          "title": "edge-ff1df882-091 repair",
+          "content": "Preserve the login destination. Literal ,} and , ] must stay unchanged.",
+          "mode": "manual"
+        },
+        {
+          "id": 149,
+          "index": 149,
+          "title": "edge-ff1df882-091 regression",
+          "content": "Human criteria from Edge side panel.",
+          "mode": "manual"
+        }
+      ],
+      "matches_reported_writes": true
+    },
+    "original_input_punctuation_preserved": true
+  },
+  "failures_and_corrections": [
+    {
+      "stage": "review baseline",
+      "result": "59/60 Node tests; manual-save version wait timed out, isolated rerun passed",
+      "fix": "wait for the actual observed write event"
+    },
+    {
+      "stage": "migrated Edge fixtures",
+      "result": "old human input contained spaces rejected by the new fixture pattern; button click raced state rendering",
+      "fix": "valid fixture values and wait for enabled/visible native side-panel button"
+    },
+    {
+      "stage": "active takeover test timing",
+      "result": "takeover was requested before the first write, so Runtime correctly paused before creating anything",
+      "fix": "test now waits until the first write is in flight before requesting takeover"
+    },
+    {
+      "stage": "Gitea service restart",
+      "result": "missing git in child PATH; no business writes",
+      "fix": "restart existing instance with Git on PATH"
+    },
+    {
+      "stage": "synthetic JSP fixture preparation",
+      "result": "first attempt lacked the explicit jQuery form trigger markers",
+      "fix": "add validate/submit markers to the synthetic fixture, retain all five original contract assertions"
+    }
+  ],
+  "limitations": [
+    "Docmost and Plane services were offline; their real business acceptance was not rerun in this merge. Saved packages pass catalog/binding/hash checks.",
+    "OpenClaw integration was built and tested through A2A/browser fixtures; no live OpenClaw chat session was run.",
+    "Plugin SDK dependencies warn that OpenClaw requires Node >=24.16; tests/build here used Node 24.14.1. Use an OpenClaw-supported Node release for the chat host.",
+    "Single tab, same origin, fixed bridge port 4319; no automatic reconnect or crash replay."
+  ]
+}

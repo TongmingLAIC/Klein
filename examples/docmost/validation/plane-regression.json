@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-18",
+  "change": "Shared ancestor page arguments and original React Hook Form state bindings",
+  "runtime_llm": false,
+  "human": "scripted GUI",
+  "summary": {
+    "runtime_llm": false,
+    "total_creates": 6,
+    "results": [
+      {
+        "mode": "complete",
+        "status": "passed",
+        "creates": 2,
+        "final_state": "COMPLETED"
+      },
+      {
+        "mode": "return",
+        "status": "passed",
+        "creates": 2,
+        "final_state": "COMPLETED"
+      },
+      {
+        "mode": "manual",
+        "status": "passed",
+        "creates": 2,
+        "final_state": "COMPLETED"
+      }
+    ]
+  },
+  "audit": {
+    "source": "independent read-only PostgreSQL",
+    "records": [
+      {
+        "id": "01a1edfb-0e13-7800-abbc-b51cd47cc3e7",
+        "name": "single310fa2ae959ffirst",
+        "slug": "single310fa2ae959ffirst",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1edfb-20ab-7200-90be-de19dfda5753",
+        "name": "single310fa2ae959fsecond",
+        "slug": "single310fa2ae959fsecond",
+        "description": "Human completed description"
+      },
+      {
+        "id": "01a1edfb-3cf3-7f3f-8038-215cdfa52402",
+        "name": "single329989c7726cfirst",
+        "slug": "single329989c7726cfirst",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1edfb-4681-797d-8aca-627466864d70",
+        "name": "single329989c7726csecond",
+        "slug": "single329989c7726csecond",
+        "description": "Human completed description"
+      },
+      {
+        "id": "01a1edfa-e339-7208-81a9-f77bcb4fc404",
+        "name": "singlec8eb240a5274first",
+        "slug": "singlec8eb240a5274first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1edfa-ef35-7c19-b495-be463cc23344",
+        "name": "singlec8eb240a5274second",
+        "slug": "singlec8eb240a5274second",
+        "description": "Known second description"
+      }
+    ],
+    "matches_reported_records": true
+  },
+  "initial_attempt": {
+    "reason": "DOCMOST_CREDENTIALS_FILE omitted by test harness",
+    "writes": 0,
+    "recovered": "Set the existing private configuration path; rerun with new markers"
+  }
+}

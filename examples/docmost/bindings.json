@@ -1,0 +1,75 @@
+{
+  "schema": "mcp.bindings/2",
+  "identity": {
+    "tool": "post_api_users_me_e8493c8c81_a8749524",
+    "arguments": {},
+    "pointers": [
+      "/data/user/id",
+      "/data/workspace/id"
+    ]
+  },
+  "nodes": {
+    "context": {
+      "page": {
+        "path": "/settings/spaces"
+      }
+    },
+    "first": {
+      "page": {
+        "path": "/settings/spaces",
+        "open": "button:has-text(\"Create space\")"
+      },
+      "driver": "controlled-react",
+      "form": "form",
+      "fields": {
+        "name": {
+          "selector": "#name",
+          "codec": "string",
+          "change": "event"
+        },
+        "slug": {
+          "selector": "#slug",
+          "codec": "string",
+          "change": "event"
+        },
+        "description": {
+          "selector": "#description",
+          "codec": "string",
+          "change": "event"
+        }
+      },
+      "navigation": "same-document"
+    },
+    "second": {
+      "page": {
+        "path": "/settings/spaces",
+        "open": "button:has-text(\"Create space\")"
+      },
+      "driver": "controlled-react",
+      "form": "form",
+      "fields": {
+        "name": {
+          "selector": "#name",
+          "codec": "string",
+          "change": "event"
+        },
+        "slug": {
+          "selector": "#slug",
+          "codec": "string",
+          "change": "event"
+        },
+        "description": {
+          "selector": "#description",
+          "codec": "string",
+          "change": "event"
+        }
+      },
+      "navigation": "same-document"
+    },
+    "audit": {
+      "page": {
+        "path": "/settings/spaces"
+      }
+    }
+  }
+}

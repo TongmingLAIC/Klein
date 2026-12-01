@@ -1,0 +1,29 @@
+{
+  "schema": "mcp.graph-build/2",
+  "workflow_id": "plane.project-cycle",
+  "bundle_revision": "5f967612db975467f99099500e0d3febfb0d8b4070f89c63ad0483abfb53f37d",
+  "compiler_sha256": "178e5cc1f14bb21e61fbca36630325012f1f9b6774f2af20365d50a15eebadd5",
+  "nodes": [
+    {
+      "id": "context",
+      "type": "read",
+      "tool": "plane.identity"
+    },
+    {
+      "id": "project",
+      "type": "form",
+      "tool": "plane.project.create"
+    },
+    {
+      "id": "cycle",
+      "type": "form",
+      "tool": "plane.cycle.create"
+    },
+    {
+      "id": "audit",
+      "type": "read",
+      "tool": "plane.cycle.read"
+    }
+  ],
+  "validation": "requires_live_acceptance"
+}

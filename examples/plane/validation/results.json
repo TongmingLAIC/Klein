@@ -1,0 +1,2464 @@
+{
+  "date": "2026-11-18",
+  "platform": "Windows, Node 24.14.1, Chromium, Plane CE 1.4.3 (existing isolated Linux deployment)",
+  "runtime_llm": false,
+  "human": "scripted GUI",
+  "evidence_writes": 0,
+  "static_extraction": {
+    "status": "agent_reviewed_catalog_required",
+    "source_revision": "37a15d99231042b3ff5a4401fed479fdbec9effe",
+    "static_extraction": {
+      "interfaces": 64,
+      "partial": 64,
+      "callable_tools": 0
+    },
+    "reviewed_tools": [
+      {
+        "name": "plane.identity",
+        "request": {
+          "method": "GET",
+          "path": "/api/users/me/"
+        }
+      },
+      {
+        "name": "plane.project.create",
+        "request": {
+          "method": "POST",
+          "path": "/api/workspaces/runtime-handoff/projects/",
+          "body": {
+            "arg": "body"
+          }
+        }
+      },
+      {
+        "name": "plane.project.read",
+        "request": {
+          "method": "GET",
+          "path": "/api/workspaces/runtime-handoff/projects/{projectId}/"
+        }
+      },
+      {
+        "name": "plane.cycle.create",
+        "request": {
+          "method": "POST",
+          "path": "/api/workspaces/runtime-handoff/projects/{projectId}/cycles/",
+          "body": {
+            "arg": "body"
+          }
+        }
+      },
+      {
+        "name": "plane.cycle.read",
+        "request": {
+          "method": "GET",
+          "path": "/api/workspaces/runtime-handoff/projects/{projectId}/cycles/{cycleId}/"
+        }
+      }
+    ],
+    "review": "Selected inherited APIService calls reviewed against original project/cycle/user services. No claim that zero-tool static extraction generated this catalog.",
+    "policies": "No cover upload, no lead, unchanged default visibility and random original logo; draft cycle dates are null. Description is confirm, not silently optional.",
+    "evidence_writes": 0
+  },
+  "models": [
+    {
+      "attempt": 1,
+      "status": "candidate_validated_requires_live_acceptance",
+      "model": "gpt-6-astra",
+      "elapsed_ms": 15772,
+      "usage": {
+        "input_tokens": 19465,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 581,
+        "reasoning_output_tokens": 30
+      },
+      "proposal_edited": false
+    },
+    {
+      "attempt": 2,
+      "status": "candidate_validated_requires_live_acceptance",
+      "model": "gpt-6-astra",
+      "elapsed_ms": 15544,
+      "usage": {
+        "input_tokens": 19452,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 580,
+        "reasoning_output_tokens": 43
+      },
+      "proposal_edited": false
+    },
+    {
+      "attempt": 3,
+      "status": "needs_evidence",
+      "model": "gpt-6-astra",
+      "elapsed_ms": 11820,
+      "usage": {
+        "input_tokens": 19497,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 228,
+        "reasoning_output_tokens": 50
+      },
+      "proposal_edited": false,
+      "details": {
+        "reason": "The cycle node's fixed verification compares project_id against /project, but the supplied official cycle readback response_shape exposes /project_id and no /project. Binding cannot preserve that verification with the supplied evidence.",
+        "requests": [
+          {
+            "node_id": "cycle",
+            "tool": "plane.cycle.read",
+            "needed": "Official readback evidence establishing /project in the catalog's projected response_shape, or clarification of the conflicting reviewed verification. No calibration write or create-operation network evidence is required.",
+            "evidence_refs": [
+              "network-plane.cycle.read",
+              "source-14"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 4,
+      "status": "candidate_validated_requires_live_acceptance",
+      "model": "gpt-6-astra",
+      "elapsed_ms": 18642,
+      "usage": {
+        "input_tokens": 19489,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 592,
+        "reasoning_output_tokens": 37
+      },
+      "proposal_edited": false
+    }
+  ],
+  "total_writes": 15,
+  "projects": 8,
+  "cycles": 7,
+  "runs": [
+    {
+      "run": "plane-live-1",
+      "summary": {
+        "runtime_llm": false,
+        "total_writes": 0,
+        "results": [
+          {
+            "mode": "complete",
+            "status": "failed",
+            "writes": 0,
+            "error": "locator.click: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[aria-label=\"Main sidebar\"] button[data-ph-element=\"sidebar_create_project_button\"]')\u001b[22m\n"
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only PostgreSQL",
+        "projects": [],
+        "cycles": [],
+        "matches_all_observed_writes": true
+      },
+      "cases": [
+        {
+          "mode": "complete",
+          "marker": "P92887B8C",
+          "status": "failed",
+          "error": "locator.click: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[aria-label=\"Main sidebar\"] button[data-ph-element=\"sidebar_create_project_button\"]')\u001b[22m\n",
+          "checks": [],
+          "writes": [],
+          "extra_writes": [],
+          "stopped_node": "project",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "run": "plane-live-2",
+      "summary": {
+        "runtime_llm": false,
+        "total_writes": 2,
+        "results": [
+          {
+            "mode": "complete",
+            "status": "failed",
+            "writes": 2,
+            "error": "WRITE_ARGUMENTS_MISMATCH"
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only PostgreSQL",
+        "projects": [
+          {
+            "id": "3451ba5a-5827-4d65-8672-6be1f1460c21",
+            "name": "PE59E250E Login recovery",
+            "identifier": "PE59E250E",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "128076"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          }
+        ],
+        "cycles": [
+          {
+            "id": "fa2c8687-0a3d-4109-93f1-7bca5f439918",
+            "project_id": "3451ba5a-5827-4d65-8672-6be1f1460c21",
+            "name": "PE59E250E First delivery",
+            "description": "Test sign-in and return to a deep link.",
+            "start_date": null,
+            "end_date": null
+          }
+        ],
+        "matches_all_observed_writes": true
+      },
+      "cases": [
+        {
+          "mode": "complete",
+          "marker": "PE59E250E",
+          "status": "failed",
+          "error": "WRITE_ARGUMENTS_MISMATCH",
+          "checks": [],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "128076"
+                  }
+                },
+                "identifier": "PE59E250E",
+                "name": "PE59E250E Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            },
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/3451ba5a-5827-4d65-8672-6be1f1460c21/cycles/",
+              "body": {
+                "name": "PE59E250E First delivery",
+                "description": "Test sign-in and return to a deep link.",
+                "start_date": null,
+                "end_date": null,
+                "project_id": "3451ba5a-5827-4d65-8672-6be1f1460c21"
+              }
+            }
+          ],
+          "extra_writes": [],
+          "stopped_node": "cycle",
+          "outputs": {
+            "project": {
+              "id": "3451ba5a-5827-4d65-8672-6be1f1460c21",
+              "name": "PE59E250E Login recovery",
+              "identifier": "PE59E250E",
+              "description": "Preserve the original destination after login.",
+              "cover_image_url": null,
+              "project_lead": null,
+              "logo_props": {
+                "emoji": {
+                  "value": "128076"
+                },
+                "in_use": "emoji"
+              },
+              "network": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "plane-live-4",
+      "summary": {
+        "runtime_llm": false,
+        "total_writes": 4,
+        "results": [
+          {
+            "mode": "complete",
+            "status": "passed",
+            "writes": 2
+          },
+          {
+            "mode": "return",
+            "status": "passed",
+            "writes": 2
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only PostgreSQL",
+        "projects": [
+          {
+            "id": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+            "name": "P385E391B Login recovery",
+            "identifier": "P385E391B",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "128077"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          },
+          {
+            "id": "00f351f3-8164-4838-be7d-dbd64725ab63",
+            "name": "P8EFE5A93 Login recovery",
+            "identifier": "P8EFE5A93",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "128076"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          }
+        ],
+        "cycles": [
+          {
+            "id": "8bbab43c-8c5e-493f-812f-68a4d261437f",
+            "project_id": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+            "name": "P385E391B First delivery",
+            "description": "Test sign-in and return to a deep link.",
+            "start_date": null,
+            "end_date": null
+          },
+          {
+            "id": "e0bc42aa-c7e4-430f-99ed-a471f7d33409",
+            "project_id": "00f351f3-8164-4838-be7d-dbd64725ab63",
+            "name": "P8EFE5A93 First delivery",
+            "description": "Human objective: verify the saved destination after login.",
+            "start_date": null,
+            "end_date": null
+          }
+        ],
+        "matches_all_observed_writes": true
+      },
+      "cases": [
+        {
+          "mode": "complete",
+          "marker": "P385E391B",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "checks": [
+            "four nodes, exactly one project and one child cycle; official readback and parent relationship match"
+          ],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "128077"
+                  }
+                },
+                "identifier": "P385E391B",
+                "name": "P385E391B Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            },
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/3d9d609e-c410-4a4b-a019-3510113eaa76/cycles/",
+              "body": {
+                "name": "P385E391B First delivery",
+                "description": "Test sign-in and return to a deep link.",
+                "start_date": null,
+                "end_date": null,
+                "project_id": "3d9d609e-c410-4a4b-a019-3510113eaa76"
+              }
+            }
+          ],
+          "extra_writes": [],
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T09:26:19.488Z",
+              "type": "mcp.read",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T09:26:21.603Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T09:26:22.134Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T09:26:22.135Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T09:26:22.833Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T09:26:23.806Z",
+              "type": "page.bound",
+              "node": "project",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T09:26:24.015Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T09:26:24.722Z",
+              "type": "mcp.form",
+              "node": "project",
+              "tool": "plane.project.create",
+              "arguments": {
+                "body": {
+                  "name": "P385E391B Login recovery",
+                  "identifier": "P385E391B",
+                  "description": "Preserve the original destination after login.",
+                  "cover_image_url": null,
+                  "logo_props": {
+                    "in_use": "emoji",
+                    "emoji": {
+                      "value": "128077"
+                    }
+                  },
+                  "network": 2,
+                  "project_lead": null
+                }
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T09:26:24.729Z",
+              "type": "write.observed",
+              "node": "project",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T09:26:27.089Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T09:26:27.542Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.project.read",
+              "arguments": {
+                "projectId": "3d9d609e-c410-4a4b-a019-3510113eaa76"
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T09:26:29.097Z",
+              "type": "node.verified",
+              "node": "project",
+              "tool": "plane.project.create",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T09:26:29.104Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T09:26:42.569Z",
+              "type": "page.bound",
+              "node": "cycle",
+              "path": "/runtime-handoff/projects/3d9d609e-c410-4a4b-a019-3510113eaa76/cycles/"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T09:26:42.748Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T09:26:49.512Z",
+              "type": "mcp.form",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "arguments": {
+                "projectId": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+                "body": {
+                  "name": "P385E391B First delivery",
+                  "description": "Test sign-in and return to a deep link.",
+                  "start_date": null,
+                  "end_date": null,
+                  "project_id": "3d9d609e-c410-4a4b-a019-3510113eaa76"
+                }
+              }
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T09:26:49.517Z",
+              "type": "write.observed",
+              "node": "cycle",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T09:26:53.590Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T09:26:54.168Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+                "cycleId": "8bbab43c-8c5e-493f-812f-68a4d261437f"
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T09:26:56.177Z",
+              "type": "node.verified",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T09:26:56.184Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T09:26:56.878Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-handoff/projects/3d9d609e-c410-4a4b-a019-3510113eaa76/cycles/8bbab43c-8c5e-493f-812f-68a4d261437f/"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T09:26:56.879Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+                "cycleId": "8bbab43c-8c5e-493f-812f-68a4d261437f"
+              }
+            }
+          ],
+          "outputs": {
+            "project": {
+              "id": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+              "name": "P385E391B Login recovery",
+              "identifier": "P385E391B",
+              "description": "Preserve the original destination after login.",
+              "cover_image_url": null,
+              "project_lead": null,
+              "logo_props": {
+                "emoji": {
+                  "value": "128077"
+                },
+                "in_use": "emoji"
+              },
+              "network": 2
+            },
+            "cycle": {
+              "id": "8bbab43c-8c5e-493f-812f-68a4d261437f",
+              "project_id": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+              "name": "P385E391B First delivery",
+              "description": "Test sign-in and return to a deep link.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            },
+            "audit": {
+              "id": "8bbab43c-8c5e-493f-812f-68a4d261437f",
+              "project_id": "3d9d609e-c410-4a4b-a019-3510113eaa76",
+              "name": "P385E391B First delivery",
+              "description": "Test sign-in and return to a deep link.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            }
+          }
+        },
+        {
+          "mode": "return",
+          "marker": "P8EFE5A93",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "checks": [
+            "completed parent preserved; known values filled; missing node has zero writes",
+            "duplicate return does not replay writes",
+            "four nodes, exactly one project and one child cycle; official readback and parent relationship match"
+          ],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "128076"
+                  }
+                },
+                "identifier": "P8EFE5A93",
+                "name": "P8EFE5A93 Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            },
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/00f351f3-8164-4838-be7d-dbd64725ab63/cycles/",
+              "body": {
+                "name": "P8EFE5A93 First delivery",
+                "description": "Human objective: verify the saved destination after login.",
+                "start_date": null,
+                "end_date": null,
+                "project_id": "00f351f3-8164-4838-be7d-dbd64725ab63"
+              }
+            }
+          ],
+          "extra_writes": [],
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T09:27:18.108Z",
+              "type": "mcp.read",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T09:27:20.980Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T09:27:21.737Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T09:27:21.738Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T09:27:22.336Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T09:27:23.272Z",
+              "type": "page.bound",
+              "node": "project",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T09:27:23.478Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T09:27:24.381Z",
+              "type": "mcp.form",
+              "node": "project",
+              "tool": "plane.project.create",
+              "arguments": {
+                "body": {
+                  "name": "P8EFE5A93 Login recovery",
+                  "identifier": "P8EFE5A93",
+                  "description": "Preserve the original destination after login.",
+                  "cover_image_url": null,
+                  "logo_props": {
+                    "in_use": "emoji",
+                    "emoji": {
+                      "value": "128076"
+                    }
+                  },
+                  "network": 2,
+                  "project_lead": null
+                }
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T09:27:24.388Z",
+              "type": "write.observed",
+              "node": "project",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T09:27:26.707Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T09:27:27.214Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.project.read",
+              "arguments": {
+                "projectId": "00f351f3-8164-4838-be7d-dbd64725ab63"
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T09:27:28.859Z",
+              "type": "node.verified",
+              "node": "project",
+              "tool": "plane.project.create",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T09:27:28.865Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T09:27:39.529Z",
+              "type": "page.bound",
+              "node": "cycle",
+              "path": "/runtime-handoff/projects/00f351f3-8164-4838-be7d-dbd64725ab63/cycles/"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T09:27:39.672Z",
+              "type": "handoff.required",
+              "id": "a2f59763-20cd-4698-a55b-bb4c8e54ff27",
+              "node": "cycle",
+              "missing": [
+                "description"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T09:27:39.803Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T09:27:42.384Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T09:27:43.391Z",
+              "type": "mcp.form",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "arguments": {
+                "projectId": "00f351f3-8164-4838-be7d-dbd64725ab63",
+                "body": {
+                  "name": "P8EFE5A93 First delivery",
+                  "description": "Human objective: verify the saved destination after login.",
+                  "start_date": null,
+                  "end_date": null,
+                  "project_id": "00f351f3-8164-4838-be7d-dbd64725ab63"
+                }
+              }
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T09:27:43.395Z",
+              "type": "write.observed",
+              "node": "cycle",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T09:27:44.913Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T09:27:45.526Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "00f351f3-8164-4838-be7d-dbd64725ab63",
+                "cycleId": "e0bc42aa-c7e4-430f-99ed-a471f7d33409"
+              }
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T09:27:47.177Z",
+              "type": "node.verified",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "request_count": 1
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T09:27:47.184Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 24,
+              "at": "2026-11-18T09:27:47.880Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-handoff/projects/00f351f3-8164-4838-be7d-dbd64725ab63/cycles/e0bc42aa-c7e4-430f-99ed-a471f7d33409/"
+            },
+            {
+              "seq": 25,
+              "at": "2026-11-18T09:27:47.881Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "00f351f3-8164-4838-be7d-dbd64725ab63",
+                "cycleId": "e0bc42aa-c7e4-430f-99ed-a471f7d33409"
+              }
+            }
+          ],
+          "outputs": {
+            "project": {
+              "id": "00f351f3-8164-4838-be7d-dbd64725ab63",
+              "name": "P8EFE5A93 Login recovery",
+              "identifier": "P8EFE5A93",
+              "description": "Preserve the original destination after login.",
+              "cover_image_url": null,
+              "project_lead": null,
+              "logo_props": {
+                "emoji": {
+                  "value": "128076"
+                },
+                "in_use": "emoji"
+              },
+              "network": 2
+            },
+            "cycle": {
+              "id": "e0bc42aa-c7e4-430f-99ed-a471f7d33409",
+              "project_id": "00f351f3-8164-4838-be7d-dbd64725ab63",
+              "name": "P8EFE5A93 First delivery",
+              "description": "Human objective: verify the saved destination after login.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            },
+            "audit": {
+              "id": "e0bc42aa-c7e4-430f-99ed-a471f7d33409",
+              "project_id": "00f351f3-8164-4838-be7d-dbd64725ab63",
+              "name": "P8EFE5A93 First delivery",
+              "description": "Human objective: verify the saved destination after login.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "plane-live-5",
+      "summary": {
+        "runtime_llm": false,
+        "total_writes": 9,
+        "results": [
+          {
+            "mode": "manual",
+            "status": "passed",
+            "writes": 2
+          },
+          {
+            "mode": "gap",
+            "status": "passed",
+            "writes": 2
+          },
+          {
+            "mode": "early",
+            "status": "passed",
+            "writes": 2
+          },
+          {
+            "mode": "unknown",
+            "status": "passed",
+            "writes": 1
+          },
+          {
+            "mode": "console",
+            "status": "passed",
+            "writes": 2
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only PostgreSQL",
+        "projects": [
+          {
+            "id": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05",
+            "name": "P42839DB0 Login recovery",
+            "identifier": "P42839DB0",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "128578"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          },
+          {
+            "id": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+            "name": "PAC02AC9D Login recovery",
+            "identifier": "PAC02AC9D",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "8986"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          },
+          {
+            "id": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+            "name": "PF2017F12 Login recovery",
+            "identifier": "PF2017F12",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "8986"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          },
+          {
+            "id": "6087f2df-53bc-43d6-8bbf-b6055ce5b600",
+            "name": "PB7480F3E Login recovery",
+            "identifier": "PB7480F3E",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "128522"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          },
+          {
+            "id": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+            "name": "PA83B0C4A Login recovery",
+            "identifier": "PA83B0C4A",
+            "description": "Preserve the original destination after login.",
+            "logo_props": {
+              "emoji": {
+                "value": "128188"
+              },
+              "in_use": "emoji"
+            },
+            "network": 2,
+            "project_lead": null,
+            "cover_image": null,
+            "cover_image_asset_id": null
+          }
+        ],
+        "cycles": [
+          {
+            "id": "c455c5b0-748c-42bf-b5a2-70189278390f",
+            "project_id": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05",
+            "name": "P42839DB0 First delivery",
+            "description": "Human objective: verify the saved destination after login.",
+            "start_date": null,
+            "end_date": null
+          },
+          {
+            "id": "4684ed42-40cc-4be4-9687-b798669ef0f3",
+            "project_id": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+            "name": "PAC02AC9D First delivery",
+            "description": "",
+            "start_date": null,
+            "end_date": null
+          },
+          {
+            "id": "b551fc38-8f70-4d5d-9abf-dda2b680d12b",
+            "project_id": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+            "name": "PF2017F12 First delivery",
+            "description": "Test sign-in and return to a deep link.",
+            "start_date": null,
+            "end_date": null
+          },
+          {
+            "id": "8cf4c2ce-9937-41ea-84ca-6794dd4cd8ed",
+            "project_id": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+            "name": "PA83B0C4A First delivery",
+            "description": "Test sign-in and return to a deep link.",
+            "start_date": null,
+            "end_date": null
+          }
+        ],
+        "matches_all_observed_writes": true
+      },
+      "cases": [
+        {
+          "mode": "manual",
+          "marker": "P42839DB0",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "checks": [
+            "completed parent preserved; known values filled; missing node has zero writes",
+            "duplicate return does not replay writes",
+            "four nodes, exactly one project and one child cycle; official readback and parent relationship match"
+          ],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "128578"
+                  }
+                },
+                "identifier": "P42839DB0",
+                "name": "P42839DB0 Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            },
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/7d5fcf1d-fe62-4da6-ae08-6930904c2a05/cycles/",
+              "body": {
+                "name": "P42839DB0 First delivery",
+                "description": "Human objective: verify the saved destination after login.",
+                "start_date": null,
+                "end_date": null,
+                "project_id": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05"
+              }
+            }
+          ],
+          "extra_writes": [],
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T09:28:44.587Z",
+              "type": "mcp.read",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T09:28:49.192Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T09:28:50.017Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T09:28:50.018Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T09:28:50.935Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T09:28:52.015Z",
+              "type": "page.bound",
+              "node": "project",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T09:28:52.227Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T09:28:53.071Z",
+              "type": "mcp.form",
+              "node": "project",
+              "tool": "plane.project.create",
+              "arguments": {
+                "body": {
+                  "name": "P42839DB0 Login recovery",
+                  "identifier": "P42839DB0",
+                  "description": "Preserve the original destination after login.",
+                  "cover_image_url": null,
+                  "logo_props": {
+                    "in_use": "emoji",
+                    "emoji": {
+                      "value": "128578"
+                    }
+                  },
+                  "network": 2,
+                  "project_lead": null
+                }
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T09:28:53.078Z",
+              "type": "write.observed",
+              "node": "project",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T09:28:55.748Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T09:28:56.511Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.project.read",
+              "arguments": {
+                "projectId": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05"
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T09:28:58.131Z",
+              "type": "node.verified",
+              "node": "project",
+              "tool": "plane.project.create",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T09:28:58.140Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T09:29:10.862Z",
+              "type": "page.bound",
+              "node": "cycle",
+              "path": "/runtime-handoff/projects/7d5fcf1d-fe62-4da6-ae08-6930904c2a05/cycles/"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T09:29:11.001Z",
+              "type": "handoff.required",
+              "id": "7a7a2daa-8aaf-4362-be1c-2a8713c85fca",
+              "node": "cycle",
+              "missing": [
+                "description"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T09:29:11.171Z",
+              "type": "write.observed",
+              "node": "cycle",
+              "request_count": 1,
+              "owner": "HUMAN_ACTIVE"
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T09:29:20.871Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T09:29:21.465Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T09:29:22.027Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05",
+                "cycleId": "c455c5b0-748c-42bf-b5a2-70189278390f"
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T09:29:23.576Z",
+              "type": "node.verified",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T09:29:23.585Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T09:29:24.282Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-handoff/projects/7d5fcf1d-fe62-4da6-ae08-6930904c2a05/cycles/c455c5b0-748c-42bf-b5a2-70189278390f/"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T09:29:24.283Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05",
+                "cycleId": "c455c5b0-748c-42bf-b5a2-70189278390f"
+              }
+            }
+          ],
+          "outputs": {
+            "project": {
+              "id": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05",
+              "name": "P42839DB0 Login recovery",
+              "identifier": "P42839DB0",
+              "description": "Preserve the original destination after login.",
+              "cover_image_url": null,
+              "project_lead": null,
+              "logo_props": {
+                "emoji": {
+                  "value": "128578"
+                },
+                "in_use": "emoji"
+              },
+              "network": 2
+            },
+            "cycle": {
+              "id": "c455c5b0-748c-42bf-b5a2-70189278390f",
+              "project_id": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05",
+              "name": "P42839DB0 First delivery",
+              "description": "Human objective: verify the saved destination after login.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            },
+            "audit": {
+              "id": "c455c5b0-748c-42bf-b5a2-70189278390f",
+              "project_id": "7d5fcf1d-fe62-4da6-ae08-6930904c2a05",
+              "name": "P42839DB0 First delivery",
+              "description": "Human objective: verify the saved destination after login.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            }
+          }
+        },
+        {
+          "mode": "gap",
+          "marker": "PAC02AC9D",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "checks": [
+            "completed parent preserved; known values filled; missing node has zero writes",
+            "unchanged missing description waits; explicit empty accepted",
+            "duplicate return does not replay writes",
+            "four nodes, exactly one project and one child cycle; official readback and parent relationship match"
+          ],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "8986"
+                  }
+                },
+                "identifier": "PAC02AC9D",
+                "name": "PAC02AC9D Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            },
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/09eca4da-fa26-41d0-9f66-acd4140028a6/cycles/",
+              "body": {
+                "name": "PAC02AC9D First delivery",
+                "description": "",
+                "start_date": null,
+                "end_date": null,
+                "project_id": "09eca4da-fa26-41d0-9f66-acd4140028a6"
+              }
+            }
+          ],
+          "extra_writes": [],
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T09:29:42.259Z",
+              "type": "mcp.read",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T09:29:44.404Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T09:29:45.386Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T09:29:45.387Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T09:29:46.137Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T09:29:47.577Z",
+              "type": "page.bound",
+              "node": "project",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T09:29:47.791Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T09:29:48.954Z",
+              "type": "mcp.form",
+              "node": "project",
+              "tool": "plane.project.create",
+              "arguments": {
+                "body": {
+                  "name": "PAC02AC9D Login recovery",
+                  "identifier": "PAC02AC9D",
+                  "description": "Preserve the original destination after login.",
+                  "cover_image_url": null,
+                  "logo_props": {
+                    "in_use": "emoji",
+                    "emoji": {
+                      "value": "8986"
+                    }
+                  },
+                  "network": 2,
+                  "project_lead": null
+                }
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T09:29:48.961Z",
+              "type": "write.observed",
+              "node": "project",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T09:29:52.664Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T09:29:53.394Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.project.read",
+              "arguments": {
+                "projectId": "09eca4da-fa26-41d0-9f66-acd4140028a6"
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T09:29:55.477Z",
+              "type": "node.verified",
+              "node": "project",
+              "tool": "plane.project.create",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T09:29:55.485Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T09:30:08.066Z",
+              "type": "page.bound",
+              "node": "cycle",
+              "path": "/runtime-handoff/projects/09eca4da-fa26-41d0-9f66-acd4140028a6/cycles/"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T09:30:08.198Z",
+              "type": "handoff.required",
+              "id": "71b83821-33ce-4e08-b7cb-31d4a5814be4",
+              "node": "cycle",
+              "missing": [
+                "description"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T09:30:08.297Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T09:30:11.921Z",
+              "type": "handoff.required",
+              "id": "f876e220-cd41-4a50-97d5-0dac0fbd4f15",
+              "node": "cycle",
+              "missing": [
+                "description"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T09:30:11.954Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T09:30:12.542Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T09:30:13.101Z",
+              "type": "mcp.form",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "arguments": {
+                "projectId": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+                "body": {
+                  "name": "PAC02AC9D First delivery",
+                  "description": "",
+                  "start_date": null,
+                  "end_date": null,
+                  "project_id": "09eca4da-fa26-41d0-9f66-acd4140028a6"
+                }
+              }
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T09:30:13.106Z",
+              "type": "write.observed",
+              "node": "cycle",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T09:30:14.628Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T09:30:15.125Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+                "cycleId": "4684ed42-40cc-4be4-9687-b798669ef0f3"
+              }
+            },
+            {
+              "seq": 24,
+              "at": "2026-11-18T09:30:16.998Z",
+              "type": "node.verified",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "request_count": 1
+            },
+            {
+              "seq": 25,
+              "at": "2026-11-18T09:30:17.008Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 26,
+              "at": "2026-11-18T09:30:17.686Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-handoff/projects/09eca4da-fa26-41d0-9f66-acd4140028a6/cycles/4684ed42-40cc-4be4-9687-b798669ef0f3/"
+            },
+            {
+              "seq": 27,
+              "at": "2026-11-18T09:30:17.687Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+                "cycleId": "4684ed42-40cc-4be4-9687-b798669ef0f3"
+              }
+            }
+          ],
+          "outputs": {
+            "project": {
+              "id": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+              "name": "PAC02AC9D Login recovery",
+              "identifier": "PAC02AC9D",
+              "description": "Preserve the original destination after login.",
+              "cover_image_url": null,
+              "project_lead": null,
+              "logo_props": {
+                "emoji": {
+                  "value": "8986"
+                },
+                "in_use": "emoji"
+              },
+              "network": 2
+            },
+            "cycle": {
+              "id": "4684ed42-40cc-4be4-9687-b798669ef0f3",
+              "project_id": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+              "name": "PAC02AC9D First delivery",
+              "description": "",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            },
+            "audit": {
+              "id": "4684ed42-40cc-4be4-9687-b798669ef0f3",
+              "project_id": "09eca4da-fa26-41d0-9f66-acd4140028a6",
+              "name": "PAC02AC9D First delivery",
+              "description": "",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            }
+          }
+        },
+        {
+          "mode": "early",
+          "marker": "PF2017F12",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "checks": [
+            "completed parent preserved; known values filled; missing node has zero writes",
+            "duplicate return does not replay writes",
+            "four nodes, exactly one project and one child cycle; official readback and parent relationship match"
+          ],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "8986"
+                  }
+                },
+                "identifier": "PF2017F12",
+                "name": "PF2017F12 Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            },
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/e18d456f-3d7a-451e-a89e-fa1426183ebb/cycles/",
+              "body": {
+                "name": "PF2017F12 First delivery",
+                "description": "Test sign-in and return to a deep link.",
+                "start_date": null,
+                "end_date": null,
+                "project_id": "e18d456f-3d7a-451e-a89e-fa1426183ebb"
+              }
+            }
+          ],
+          "extra_writes": [],
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T09:30:37.372Z",
+              "type": "mcp.read",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T09:30:38.897Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T09:30:39.693Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T09:30:39.694Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T09:30:40.336Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T09:30:41.722Z",
+              "type": "page.bound",
+              "node": "project",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T09:30:41.897Z",
+              "type": "handoff.required",
+              "id": "67f66480-238c-44a4-b8dd-e350b9f15be8",
+              "node": "project",
+              "missing": [
+                "name"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T09:30:41.952Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T09:30:42.768Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T09:30:43.329Z",
+              "type": "mcp.form",
+              "node": "project",
+              "tool": "plane.project.create",
+              "arguments": {
+                "body": {
+                  "name": "PF2017F12 Login recovery",
+                  "identifier": "PF2017F12",
+                  "description": "Preserve the original destination after login.",
+                  "cover_image_url": null,
+                  "logo_props": {
+                    "in_use": "emoji",
+                    "emoji": {
+                      "value": "8986"
+                    }
+                  },
+                  "network": 2,
+                  "project_lead": null
+                }
+              }
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T09:30:43.336Z",
+              "type": "write.observed",
+              "node": "project",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T09:30:45.879Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T09:30:46.399Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.project.read",
+              "arguments": {
+                "projectId": "e18d456f-3d7a-451e-a89e-fa1426183ebb"
+              }
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T09:30:48.231Z",
+              "type": "node.verified",
+              "node": "project",
+              "tool": "plane.project.create",
+              "request_count": 1
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T09:30:48.237Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T09:31:02.547Z",
+              "type": "page.bound",
+              "node": "cycle",
+              "path": "/runtime-handoff/projects/e18d456f-3d7a-451e-a89e-fa1426183ebb/cycles/"
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T09:31:02.722Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T09:31:06.421Z",
+              "type": "mcp.form",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "arguments": {
+                "projectId": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+                "body": {
+                  "name": "PF2017F12 First delivery",
+                  "description": "Test sign-in and return to a deep link.",
+                  "start_date": null,
+                  "end_date": null,
+                  "project_id": "e18d456f-3d7a-451e-a89e-fa1426183ebb"
+                }
+              }
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T09:31:06.426Z",
+              "type": "write.observed",
+              "node": "cycle",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T09:31:11.443Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T09:31:12.159Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+                "cycleId": "b551fc38-8f70-4d5d-9abf-dda2b680d12b"
+              }
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T09:31:13.863Z",
+              "type": "node.verified",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "request_count": 1
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T09:31:13.870Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 24,
+              "at": "2026-11-18T09:31:14.486Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-handoff/projects/e18d456f-3d7a-451e-a89e-fa1426183ebb/cycles/b551fc38-8f70-4d5d-9abf-dda2b680d12b/"
+            },
+            {
+              "seq": 25,
+              "at": "2026-11-18T09:31:14.487Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+                "cycleId": "b551fc38-8f70-4d5d-9abf-dda2b680d12b"
+              }
+            }
+          ],
+          "outputs": {
+            "project": {
+              "id": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+              "name": "PF2017F12 Login recovery",
+              "identifier": "PF2017F12",
+              "description": "Preserve the original destination after login.",
+              "cover_image_url": null,
+              "project_lead": null,
+              "logo_props": {
+                "emoji": {
+                  "value": "8986"
+                },
+                "in_use": "emoji"
+              },
+              "network": 2
+            },
+            "cycle": {
+              "id": "b551fc38-8f70-4d5d-9abf-dda2b680d12b",
+              "project_id": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+              "name": "PF2017F12 First delivery",
+              "description": "Test sign-in and return to a deep link.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            },
+            "audit": {
+              "id": "b551fc38-8f70-4d5d-9abf-dda2b680d12b",
+              "project_id": "e18d456f-3d7a-451e-a89e-fa1426183ebb",
+              "name": "PF2017F12 First delivery",
+              "description": "Test sign-in and return to a deep link.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            }
+          }
+        },
+        {
+          "mode": "unknown",
+          "marker": "PB7480F3E",
+          "status": "passed",
+          "final_state": "RECOVERY_REQUIRED",
+          "checks": [
+            "unknown write stops and is not replayed"
+          ],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "128522"
+                  }
+                },
+                "identifier": "PB7480F3E",
+                "name": "PB7480F3E Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            }
+          ],
+          "extra_writes": [],
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T09:31:32.321Z",
+              "type": "mcp.read",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T09:31:34.020Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T09:31:34.809Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T09:31:34.810Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T09:31:35.573Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T09:31:36.503Z",
+              "type": "page.bound",
+              "node": "project",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T09:31:36.720Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T09:31:37.918Z",
+              "type": "mcp.form",
+              "node": "project",
+              "tool": "plane.project.create",
+              "arguments": {
+                "body": {
+                  "name": "PB7480F3E Login recovery",
+                  "identifier": "PB7480F3E",
+                  "description": "Preserve the original destination after login.",
+                  "cover_image_url": null,
+                  "logo_props": {
+                    "in_use": "emoji",
+                    "emoji": {
+                      "value": "128522"
+                    }
+                  },
+                  "network": 2,
+                  "project_lead": null
+                }
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T09:31:37.927Z",
+              "type": "write.observed",
+              "node": "project",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T09:32:37.940Z",
+              "type": "runtime.stopped",
+              "message": "WRITE_OUTCOME_UNKNOWN"
+            }
+          ],
+          "outputs": {}
+        },
+        {
+          "mode": "console",
+          "marker": "PA83B0C4A",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "checks": [
+            "four nodes, exactly one project and one child cycle; official readback and parent relationship match"
+          ],
+          "writes": [
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/",
+              "body": {
+                "cover_image_url": null,
+                "description": "Preserve the original destination after login.",
+                "logo_props": {
+                  "in_use": "emoji",
+                  "emoji": {
+                    "value": "128188"
+                  }
+                },
+                "identifier": "PA83B0C4A",
+                "name": "PA83B0C4A Login recovery",
+                "network": 2,
+                "project_lead": null
+              }
+            },
+            {
+              "path": "/api/workspaces/runtime-handoff/projects/b80437ca-4b14-448d-9981-8b0f94eef87e/cycles/",
+              "body": {
+                "name": "PA83B0C4A First delivery",
+                "description": "Test sign-in and return to a deep link.",
+                "start_date": null,
+                "end_date": null,
+                "project_id": "b80437ca-4b14-448d-9981-8b0f94eef87e"
+              }
+            }
+          ],
+          "extra_writes": [],
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T09:32:51.290Z",
+              "type": "mcp.read",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T09:32:54.189Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T09:32:54.776Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T09:32:54.777Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T09:32:55.579Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T09:32:56.427Z",
+              "type": "page.bound",
+              "node": "project",
+              "path": "/runtime-handoff/projects/"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T09:32:56.851Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T09:32:57.432Z",
+              "type": "mcp.form",
+              "node": "project",
+              "tool": "plane.project.create",
+              "arguments": {
+                "body": {
+                  "name": "PA83B0C4A Login recovery",
+                  "identifier": "PA83B0C4A",
+                  "description": "Preserve the original destination after login.",
+                  "cover_image_url": null,
+                  "logo_props": {
+                    "in_use": "emoji",
+                    "emoji": {
+                      "value": "128188"
+                    }
+                  },
+                  "network": 2,
+                  "project_lead": null
+                }
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T09:32:57.440Z",
+              "type": "write.observed",
+              "node": "project",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T09:32:59.880Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T09:33:00.291Z",
+              "type": "mcp.read",
+              "node": "project",
+              "tool": "plane.project.read",
+              "arguments": {
+                "projectId": "b80437ca-4b14-448d-9981-8b0f94eef87e"
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T09:33:01.946Z",
+              "type": "node.verified",
+              "node": "project",
+              "tool": "plane.project.create",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T09:33:01.953Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T09:33:17.400Z",
+              "type": "page.bound",
+              "node": "cycle",
+              "path": "/runtime-handoff/projects/b80437ca-4b14-448d-9981-8b0f94eef87e/cycles/"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T09:33:17.581Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T09:33:20.709Z",
+              "type": "mcp.form",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "arguments": {
+                "projectId": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+                "body": {
+                  "name": "PA83B0C4A First delivery",
+                  "description": "Test sign-in and return to a deep link.",
+                  "start_date": null,
+                  "end_date": null,
+                  "project_id": "b80437ca-4b14-448d-9981-8b0f94eef87e"
+                }
+              }
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T09:33:20.714Z",
+              "type": "write.observed",
+              "node": "cycle",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T09:33:22.903Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T09:33:23.351Z",
+              "type": "mcp.read",
+              "node": "cycle",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+                "cycleId": "8cf4c2ce-9937-41ea-84ca-6794dd4cd8ed"
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T09:33:24.989Z",
+              "type": "node.verified",
+              "node": "cycle",
+              "tool": "plane.cycle.create",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T09:33:24.997Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T09:33:25.747Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-handoff/projects/b80437ca-4b14-448d-9981-8b0f94eef87e/cycles/8cf4c2ce-9937-41ea-84ca-6794dd4cd8ed/"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T09:33:25.748Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "plane.cycle.read",
+              "arguments": {
+                "projectId": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+                "cycleId": "8cf4c2ce-9937-41ea-84ca-6794dd4cd8ed"
+              }
+            }
+          ],
+          "outputs": {
+            "project": {
+              "id": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+              "name": "PA83B0C4A Login recovery",
+              "identifier": "PA83B0C4A",
+              "description": "Preserve the original destination after login.",
+              "cover_image_url": null,
+              "project_lead": null,
+              "logo_props": {
+                "emoji": {
+                  "value": "128188"
+                },
+                "in_use": "emoji"
+              },
+              "network": 2
+            },
+            "cycle": {
+              "id": "8cf4c2ce-9937-41ea-84ca-6794dd4cd8ed",
+              "project_id": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+              "name": "PA83B0C4A First delivery",
+              "description": "Test sign-in and return to a deep link.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            },
+            "audit": {
+              "id": "8cf4c2ce-9937-41ea-84ca-6794dd4cd8ed",
+              "project_id": "b80437ca-4b14-448d-9981-8b0f94eef87e",
+              "name": "PA83B0C4A First delivery",
+              "description": "Test sign-in and return to a deep link.",
+              "logo_props": {},
+              "start_date": null,
+              "end_date": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Static inherited APIService calls remain partial: Agent-reviewed catalog required.",
+    "Full frontend extraction exceeded the default approximately 4 GB Node heap; scoped source was used.",
+    "Deployment from empty database, other operating systems, date scheduling and uploads not accepted."
+  ],
+  "failures": [
+    {
+      "attempt": "plane-live-1",
+      "reason": "Transient empty-project sidebar button disappeared after project data loaded.",
+      "writes": 0,
+      "fix": "Collect stable project-header entrance and regenerate with gpt-6-astra."
+    },
+    {
+      "attempt": "plane-live-2",
+      "reason": "Reviewed contract omitted original cycle project_id. Strict wire comparison stopped after the two creates.",
+      "writes": 2,
+      "fix": "Add actual original form-state field and readback; independent DB audit, no replay."
+    },
+    {
+      "attempt": "plane-adaptation-3",
+      "reason": "Model returned needs_evidence for wrong /project verification pointer; observed API uses /project_id.",
+      "writes": 0,
+      "fix": "Correct reviewed task pointer and regenerate proposal."
+    }
+  ],
+  "repository_checks": {
+    "node_tests": 49,
+    "compiler_tests": 150,
+    "source_files": 25,
+    "rebuild_revision_unchanged": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "fcompiler-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Frontend AST analyzer for the interface compiler",
+  "main": "src/frontend_contracts.mjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.25.0",
+    "@babel/traverse": "7.29.12",
+    "@vue/compiler-dom": "3.5.44",
+    "@vue/compiler-sfc": "3.5.44"
+  },
+  "devDependencies": {
+    "jquery": "3.7.1",
+    "puppeteer-core": "^22.15.0"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-18",
+  "application": "Docmost 0.97.0",
+  "runtime_llm": false,
+  "model_calls_this_revision": 0,
+  "human": "scripted GUI",
+  "entrypoint": "examples/docmost/launch.mjs",
+  "runtime": "restricted child; runtime/server.mjs",
+  "checks": {
+    "node_tests": 39,
+    "compiler_tests": 149,
+    "source_extraction_tools": 163,
+    "capture_writes": 0
+  },
+  "total_creates": 13,
+  "results": [
+    {
+      "mode": "complete",
+      "marker": "single158cb056b209",
+      "status": "passed",
+      "creates": 2,
+      "final_state": "COMPLETED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "four nodes completed; exactly two creates; official readbacks matched"
+      ]
+    },
+    {
+      "mode": "return",
+      "marker": "single2c8cc99a3b71",
+      "status": "passed",
+      "creates": 2,
+      "final_state": "COMPLETED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "first saved; second partially filled with zero second writes",
+        "duplicate return does not replay completed writes",
+        "four nodes completed; exactly two creates; official readbacks matched"
+      ]
+    },
+    {
+      "mode": "manual",
+      "marker": "single6af31cefb1c5",
+      "status": "passed",
+      "creates": 2,
+      "final_state": "COMPLETED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "first saved; second partially filled with zero second writes",
+        "duplicate return does not replay completed writes",
+        "four nodes completed; exactly two creates; official readbacks matched"
+      ]
+    },
+    {
+      "mode": "gap",
+      "marker": "single61661c6cfb4a",
+      "status": "passed",
+      "creates": 2,
+      "final_state": "COMPLETED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "first saved; second partially filled with zero second writes",
+        "unchanged missing content still waits",
+        "duplicate return does not replay completed writes",
+        "four nodes completed; exactly two creates; official readbacks matched"
+      ]
+    },
+    {
+      "mode": "tamper",
+      "marker": "singlef332a56d4827",
+      "status": "passed",
+      "creates": 1,
+      "final_state": "RECOVERY_REQUIRED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "first saved; second partially filled with zero second writes",
+        "recovery blocks further writes"
+      ]
+    },
+    {
+      "mode": "principal",
+      "marker": "singleb801c6f3c626",
+      "status": "passed",
+      "creates": 1,
+      "final_state": "RECOVERY_REQUIRED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "first saved; second partially filled with zero second writes",
+        "recovery blocks further writes"
+      ]
+    },
+    {
+      "mode": "unknown",
+      "marker": "single92ad22b78976",
+      "status": "passed",
+      "creates": 1,
+      "final_state": "RECOVERY_REQUIRED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "recovery blocks further writes"
+      ]
+    },
+    {
+      "mode": "restricted",
+      "marker": "singlec15d7fb22a5d",
+      "status": "passed",
+      "creates": 2,
+      "final_state": "COMPLETED",
+      "checks": [
+        "official launcher uses a restricted Runtime child",
+        "console start; invalid input rejected without writes",
+        "four nodes completed; exactly two creates; official readbacks matched"
+      ]
+    }
+  ],
+  "database_audit": {
+    "source": "independent read-only PostgreSQL",
+    "records": [
+      {
+        "id": "01a1ed6b-eef0-7c4e-974a-d189d319dcb4",
+        "name": "single158cb056b209first",
+        "slug": "single158cb056b209first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1ed6b-fd51-71c3-8e15-7ecdcfc7330d",
+        "name": "single158cb056b209second",
+        "slug": "single158cb056b209second",
+        "description": "Known second description"
+      },
+      {
+        "id": "01a1ed6c-1da7-7e6a-8d5f-88c4df86c6c7",
+        "name": "single2c8cc99a3b71first",
+        "slug": "single2c8cc99a3b71first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1ed6c-2b42-7d37-9f9f-acf474dd4b62",
+        "name": "single2c8cc99a3b71second",
+        "slug": "single2c8cc99a3b71second",
+        "description": "Human completed description"
+      },
+      {
+        "id": "01a1ed6c-71a6-700c-8602-73ebf7074c76",
+        "name": "single61661c6cfb4afirst",
+        "slug": "single61661c6cfb4afirst",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1ed6c-7c45-7f75-8ca5-2b1f56fe6d9f",
+        "name": "single61661c6cfb4asecond",
+        "slug": "single61661c6cfb4asecond",
+        "description": ""
+      },
+      {
+        "id": "01a1ed6c-458a-7a7b-ba7f-c34f4358e429",
+        "name": "single6af31cefb1c5first",
+        "slug": "single6af31cefb1c5first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1ed6c-5234-7fd3-b3ad-7479854bf6b4",
+        "name": "single6af31cefb1c5second",
+        "slug": "single6af31cefb1c5second",
+        "description": "Human completed description"
+      },
+      {
+        "id": "01a1ed6c-c8af-782d-bf06-56a5433dd863",
+        "name": "single92ad22b78976first",
+        "slug": "single92ad22b78976first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1ed6c-b0a2-718d-bd05-92393f478c36",
+        "name": "singleb801c6f3c626first",
+        "slug": "singleb801c6f3c626first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1ed6f-7a7c-78a8-9958-24e087526fb4",
+        "name": "singlec15d7fb22a5dfirst",
+        "slug": "singlec15d7fb22a5dfirst",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1ed6f-8850-74c1-9abe-83871142d05b",
+        "name": "singlec15d7fb22a5dsecond",
+        "slug": "singlec15d7fb22a5dsecond",
+        "description": "Known second description"
+      },
+      {
+        "id": "01a1ed6c-95ae-7ce5-8044-5c9f356df7ec",
+        "name": "singlef332a56d4827first",
+        "slug": "singlef332a56d4827first",
+        "description": "Known first description"
+      }
+    ],
+    "matches_reported_records": true
+  },
+  "failures": [
+    {
+      "stage": "page evidence",
+      "error": "form.name was shadowed by a named input",
+      "writes": 0,
+      "fix": "Use DOM attributes instead of named form properties."
+    },
+    {
+      "stage": "model attempt 1",
+      "status": "needs_evidence",
+      "writes": 0,
+      "fix": "Clarify that network evidence is required for official reads; no calibration writes required."
+    },
+    {
+      "stage": "live attempt 1",
+      "modes": [
+        "complete",
+        "return",
+        "manual"
+      ],
+      "error": "Plain change payload was not a DOM Event; the application rejected it and unmounted the form.",
+      "writes": 0,
+      "fix": "Construct an original Event with target/currentTarget for event-style callbacks."
+    },
+    {
+      "stage": "official console launcher",
+      "attempts": 2,
+      "writes": 0,
+      "error": "CDP-created console was outside the launch connection incognito context mapping; waiting alone did not expose it.",
+      "fix": "Use a per-run persistent default context, share targets between parent/child and wait for the console tab."
+    }
+  ]
+}

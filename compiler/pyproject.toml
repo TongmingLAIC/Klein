@@ -1,0 +1,20 @@
+[project]
+name = "mcp-compiler"
+version = "0.1.0"
+description = "Extract frontend interfaces into single-request MCP tools"
+requires-python = ">=3.11"
+dependencies = []
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+
+[project.scripts]
+fcompile = "fcompiler.cli:main"
+mcp-compile = "fcompiler.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fcompiler*"]
+
+[tool.setuptools.package-data]
+fcompiler = ["runtime_js/*.js"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

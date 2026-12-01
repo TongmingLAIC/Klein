@@ -1,0 +1,387 @@
+{
+  "schema": "mcp.graph-evidence/2",
+  "plan_sha256": "db613521d25dd0da031a10d945756c366c9451b84d256f3b66b57be7485e9a7c",
+  "writes": 0,
+  "items": [
+    {
+      "id": "page-first",
+      "kind": "page",
+      "node_id": "first",
+      "path": "/runtime-demo/runtime-handoff-evaluation/issues/new",
+      "entrances": [],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "#new-issue",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": [
+            {
+              "selector": "#issue_title",
+              "tag": "input",
+              "type": "text",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              }
+            },
+            {
+              "selector": "textarea[name=\"content\"]",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              },
+              "widget": {
+                "path": [
+                  "_giteaComboMarkdownEditor"
+                ],
+                "read": "value",
+                "write": "value",
+                "container": ".combo-markdown-editor"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-second",
+      "kind": "page",
+      "node_id": "second",
+      "path": "/runtime-demo/runtime-handoff-evaluation/issues/new",
+      "entrances": [],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "#new-issue",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": [
+            {
+              "selector": "#issue_title",
+              "tag": "input",
+              "type": "text",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              }
+            },
+            {
+              "selector": "textarea[name=\"content\"]",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              },
+              "widget": {
+                "path": [
+                  "_giteaComboMarkdownEditor"
+                ],
+                "read": "value",
+                "write": "value",
+                "container": ".combo-markdown-editor"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-context",
+      "kind": "page",
+      "node_id": "context",
+      "path": "/runtime-demo/runtime-handoff-evaluation/issues",
+      "entrances": [],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": [
+            {
+              "selector": "input[name=\"q\"]",
+              "tag": "input",
+              "type": "search",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-audit",
+      "kind": "page",
+      "node_id": "audit",
+      "path": "/runtime-demo/runtime-handoff-evaluation/issues/116",
+      "entrances": [],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "#comment-form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": [
+            {
+              "selector": "#_combo_markdown_editor_1",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              }
+            }
+          ]
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": [
+            {
+              "selector": "input[name=\"deadline\"]",
+              "tag": "input",
+              "type": "date",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              }
+            }
+          ]
+        },
+        {
+          "selector": "#addDependencyForm",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": [
+            {
+              "selector": "input",
+              "tag": "input",
+              "type": "text",
+              "label": "",
+              "callbacks": {
+                "change": false,
+                "submit": false
+              }
+            }
+          ]
+        },
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": false
+          },
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "network-gitea.identity",
+      "kind": "network",
+      "tool": "gitea.identity",
+      "method": "GET",
+      "path_template": "/runtime-demo/runtime-handoff-evaluation/issues",
+      "response_shape": {
+        "username": "string"
+      },
+      "response_projection": {
+        "format": "html",
+        "fields": {
+          "username": {
+            "selector": ".user-menu .header strong",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "network-gitea.issue.read",
+      "kind": "network",
+      "tool": "gitea.issue.read",
+      "method": "GET",
+      "path_template": "/runtime-demo/runtime-handoff-evaluation/issues/{index}",
+      "response_shape": {
+        "index": "number",
+        "title": "string",
+        "content": "string"
+      },
+      "response_projection": {
+        "format": "html",
+        "fields": {
+          "index": {
+            "selector": "#issue-page-info",
+            "attribute": "data-issue-index",
+            "type": "integer"
+          },
+          "title": {
+            "selector": "#issue-title-editor input[name=title]",
+            "attribute": "value",
+            "type": "string"
+          },
+          "content": {
+            "selector": ".first .raw-content",
+            "type": "string",
+            "normalize": "lf"
+          }
+        }
+      }
+    },
+    {
+      "id": "source-6",
+      "kind": "source",
+      "path": "templates/repo/issue/new_form.tmpl",
+      "start": 1,
+      "end": 90,
+      "text": "{{template \"base/alert\" .}}\n<form class=\"issue-content ui comment form form-fetch-action\" id=\"new-issue\" action=\"{{.Link}}\" method=\"post\">\n\t{{.CsrfTokenHtml}}\n\t<div class=\"issue-content-left\">\n\t\t<div class=\"ui comments\">\n\t\t\t<div class=\"comment\">\n\t\t\t\t{{ctx.AvatarUtils.Avatar .SignedUser 40}}\n\t\t\t\t<div class=\"ui segment content tw-my-0\">\n\t\t\t\t\t<div class=\"field\">\n\t\t\t\t\t\t<input name=\"title\" data-global-init=\"initInputAutoFocusEnd\" id=\"issue_title\" required maxlength=\"255\" autocomplete=\"off\"\n\t\t\t\t\t\t\t\tplaceholder=\"{{ctx.Locale.Tr \"repo.milestones.title\"}}\"\n\t\t\t\t\t\t\t\tvalue=\"{{if .TitleQuery}}{{.TitleQuery}}{{else if .IssueTemplateTitle}}{{.IssueTemplateTitle}}{{else}}{{.title}}{{end}}\"\n\t\t\t\t\t\t>\n\t\t\t\t\t\t{{if .PageIsComparePull}}\n\t\t\t\t\t\t\t<div class=\"title_wip_desc\" data-wip-prefixes=\"{{JsonUtils.EncodeToString .PullRequestWorkInProgressPrefixes}}\">{{ctx.Locale.Tr \"repo.pulls.title_wip_desc\" (index .PullRequestWorkInProgressPrefixes 0)}}</div>\n\t\t\t\t\t\t{{end}}\n\t\t\t\t\t</div>\n\t\t\t\t\t{{if .Fields}}\n\t\t\t\t\t\t<input type=\"hidden\" name=\"template-file\" value=\"{{.TemplateFile}}\">\n\t\t\t\t\t\t{{range .Fields}}\n\t\t\t\t\t\t\t{{if eq .Type \"input\"}}\n\t\t\t\t\t\t\t\t{{template \"repo/issue/fields/input\" dict \"item\" .}}\n\t\t\t\t\t\t\t{{else if eq .Type \"markdown\"}}\n\t\t\t\t\t\t\t\t{{template \"repo/issue/fields/markdown\" dict \"item\" .}}\n\t\t\t\t\t\t\t{{else if eq .Type \"textarea\"}}\n\t\t\t\t\t\t\t\t{{template \"repo/issue/fields/textarea\" dict \"item\" . \"root\" $}}\n\t\t\t\t\t\t\t{{else if eq .Type \"dropdown\"}}\n\t\t\t\t\t\t\t\t{{template \"repo/issue/fields/dropdown\" dict \"item\" .}}\n\t\t\t\t\t\t\t{{else if eq .Type \"checkboxes\"}}\n\t\t\t\t\t\t\t\t{{template \"repo/issue/fields/checkboxes\" dict \"item\" .}}\n\t\t\t\t\t\t\t{{end}}\n\t\t\t\t\t\t{{end}}\n\t\t\t\t\t{{else}}\n\t\t\t\t\t\t{{template \"repo/issue/comment_tab\" .}}\n\t\t\t\t\t{{end}}\n\t\t\t\t\t<div class=\"flex-text-block tw-justify-end\">\n\t\t\t\t\t\t<button class=\"ui primary button\">\n\t\t\t\t\t\t\t{{if .PageIsComparePull}}\n\t\t\t\t\t\t\t\t{{ctx.Locale.Tr \"repo.pulls.create\"}}\n\t\t\t\t\t\t\t{{else}}\n\t\t\t\t\t\t\t\t{{ctx.Locale.Tr \"repo.issues.create\"}}\n\t\t\t\t\t\t\t{{end}}\n\t\t\t\t\t\t</button>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\n\t<div class=\"issue-content-right ui segment\">\n\t\t{{template \"repo/issue/branch_selector_field\" $}}{{/* TODO: RemoveIssueRef: template \"repo/issue/branch_selector_field\" $*/}}\n\n\t\t{{if .PageIsComparePull}}\n\t\t\t{{template \"repo/issue/sidebar/reviewer_list\" $.IssuePageMetaData}}\n\t\t\t<div class=\"divider\"></div>\n\t\t{{end}}\n\n\t\t{{template \"repo/issue/sidebar/label_list\" $.IssuePageMetaData}}\n\t\t{{template \"repo/issue/sidebar/milestone_list\" $.IssuePageMetaData}}\n\t\t{{if .IsProjectsEnabled}}\n\t\t\t{{template \"repo/issue/sidebar/project_list\" $.IssuePageMetaData}}\n\t\t{{end}}\n\t\t{{template \"repo/issue/sidebar/assignee_list\" $.IssuePageMetaData}}\n\n\t\t{{if and .PageIsComparePull (not (eq .HeadRepo.FullName .BaseCompareRepo.FullName)) .CanWriteToHeadRepo}}\n\t\t\t<div class=\"divider\"></div>\n\t\t\t<div class=\"ui checkbox\">\n\t\t\t\t<label data-tooltip-content=\"{{ctx.Locale.Tr \"repo.pulls.allow_edits_from_maintainers_desc\"}}\"><strong>{{ctx.Locale.Tr \"repo.pulls.allow_edits_from_maintainers\"}}</strong></label>\n\t\t\t\t<input name=\"allow_maintainer_edit\" type=\"checkbox\" {{if .AllowMaintainerEdit}}checked{{end}}>\n\t\t\t</div>\n\t\t{{end}}\n\t</div>\n\t<input type=\"hidden\" name=\"redirect_after_creation\" value=\"{{.redirect_after_creation}}\">\n</form>\n",
+      "sha256": "20c7b5efee7ad299e37ad21b8e7d1ee823fd9317362f6a1e472c6ab053be81e9"
+    },
+    {
+      "id": "source-7",
+      "kind": "source",
+      "path": "templates/repo/issue/view_title.tmpl",
+      "start": 1,
+      "end": 42,
+      "text": "{{if .Flash}}\n\t<div class=\"sixteen wide column tw-mb-2\">\n\t\t{{template \"base/alert\" .}}\n\t</div>\n{{end}}\n<div class=\"tw-hidden\" id=\"issue-page-info\"\n\tdata-issue-index=\"{{$.Issue.Index}}\"\n\tdata-issue-dependency-search-type=\"{{$.IssueDependencySearchType}}\"\n\tdata-issue-repo-link=\"{{$.RepoLink}}\"\n\tdata-issue-repo-id=\"{{$.Repository.ID}}\"\n></div>\n<div class=\"issue-title-header\">\n\t{{$canEditIssueTitle := and (or .HasIssuesOrPullsWritePermission .IsIssuePoster) (not .Repository.IsArchived)}}\n\t<div class=\"issue-title\" id=\"issue-title-display\">\n\t\t<h1 class=\"tw-break-anywhere\">\n\t\t\t{{ctx.RenderUtils.RenderIssueTitle .Issue.Title $.Repository}}\n\t\t\t<span class=\"index\">#{{.Issue.Index}}</span>\n\t\t</h1>\n\t\t<div class=\"issue-title-buttons\">\n\t\t\t{{if $canEditIssueTitle}}\n\t\t\t<button id=\"issue-title-edit-show\" class=\"ui small basic button\">{{ctx.Locale.Tr \"repo.issues.edit\"}}</button>\n\t\t\t{{end}}\n\t\t\t{{if not .Issue.IsPull}}\n\t\t\t<a role=\"button\" class=\"ui small primary button\" href=\"{{.RepoLink}}/issues/new{{if .NewIssueChooseTemplate}}/choose{{end}}\">{{ctx.Locale.Tr \"repo.issues.new\"}}</a>\n\t\t\t{{end}}\n\t\t</div>\n\t</div>\n\t{{if $canEditIssueTitle}}\n\t<form class=\"ui form issue-title tw-hidden\" id=\"issue-title-editor\">\n\t\t<div class=\"ui input tw-flex-1\">\n\t\t\t<input name=\"title\" value=\"{{.Issue.Title}}\" data-old-title=\"{{.Issue.Title}}\" maxlength=\"255\" autocomplete=\"off\">\n\t\t</div>\n\t\t<div class=\"issue-title-buttons\">\n\t\t\t<button type=\"button\" class=\"ui small basic cancel button\">{{ctx.Locale.Tr \"repo.issues.cancel\"}}</button>\n\t\t\t<button type=\"submit\" class=\"ui small primary button\" data-update-url=\"{{$.RepoLink}}/issues/{{.Issue.Index}}/title\">\n\t\t\t\t{{ctx.Locale.Tr \"repo.issues.save\"}}\n\t\t\t</button>\n\t\t</div>\n\t</form>\n\t{{end}}\n\t<div class=\"issue-title-meta\">\n\t\t{{if .HasMerged}}",
+      "sha256": "70f9251f0d4364e06975aab70deedde6fb10d0ad3f2ba474877b9144c92e6edf"
+    },
+    {
+      "id": "source-8",
+      "kind": "source",
+      "path": "templates/repo/issue/view_content.tmpl",
+      "start": 40,
+      "end": 58,
+      "text": "\t\t\t\t\t\t\t{{template \"repo/issue/view_content/show_role\" dict \"ShowRole\" .Issue.ShowRole \"IgnorePoster\" true}}\n\t\t\t\t\t\t\t{{if not $.Repository.IsArchived}}\n\t\t\t\t\t\t\t\t{{template \"repo/issue/view_content/add_reaction\" dict \"ActionURL\" (printf \"%s/issues/%d/reactions\" $.RepoLink .Issue.Index)}}\n\t\t\t\t\t\t\t{{end}}\n\t\t\t\t\t\t\t{{template \"repo/issue/view_content/context_menu\" dict \"item\" .Issue \"delete\" false \"issue\" true \"diff\" false \"IsCommentPoster\" $.IsIssuePoster}}\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"ui attached segment comment-body\" role=\"article\">\n\t\t\t\t\t\t<div class=\"render-content markup\" {{if or $.Permission.IsAdmin $.HasIssuesOrPullsWritePermission $.IsIssuePoster}}data-can-edit=\"true\"{{end}}>\n\t\t\t\t\t\t\t{{if .Issue.RenderedContent}}\n\t\t\t\t\t\t\t\t{{.Issue.RenderedContent}}\n\t\t\t\t\t\t\t{{else}}\n\t\t\t\t\t\t\t\t<span class=\"no-content\">{{ctx.Locale.Tr \"repo.issues.no_content\"}}</span>\n\t\t\t\t\t\t\t{{end}}\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div id=\"issue-{{.Issue.ID}}-raw\" class=\"raw-content tw-hidden\">{{.Issue.Content}}</div>\n\t\t\t\t\t\t<div class=\"edit-content-zone tw-hidden\" data-update-url=\"{{$.RepoLink}}/issues/{{.Issue.Index}}/content\" data-content-version=\"{{.Issue.ContentVersion}}\" data-context=\"{{.RepoLink}}\" data-attachment-url=\"{{$.RepoLink}}/issues/{{.Issue.Index}}/attachments\" data-view-attachment-url=\"{{$.RepoLink}}/issues/{{.Issue.Index}}/view-attachments\"></div>\n\t\t\t\t\t\t{{if .Issue.Attachments}}\n\t\t\t\t\t\t\t{{template \"repo/issue/view_content/attachments\" dict \"Attachments\" .Issue.Attachments \"RenderedContent\" .Issue.RenderedContent}}",
+      "sha256": "ed0260d4b48b0bad793ed8097c7cd39bdff4f22cd4b771f460dba4dd21911bc7"
+    },
+    {
+      "id": "source-9",
+      "kind": "source",
+      "path": "templates/base/head_navbar.tmpl",
+      "start": 125,
+      "end": 147,
+      "text": "\t\t\t</div><!-- end dropdown menu create new -->\n\n\t\t\t<div class=\"ui dropdown jump item\" data-tooltip-content=\"{{ctx.Locale.Tr \"user_profile_and_more\"}}\">\n\t\t\t\t<span class=\"text\">\n\t\t\t\t\t{{ctx.AvatarUtils.Avatar .SignedUser 24 \"tw-mr-1\"}}\n\t\t\t\t\t<span class=\"only-mobile\">{{.SignedUser.Name}}</span>\n\t\t\t\t\t<span class=\"not-mobile\">{{svg \"octicon-triangle-down\"}}</span>\n\t\t\t\t</span>\n\t\t\t\t{{/* do not localize it, here it needs the fixed length (width) to make UI comfortable */}}\n\t\t\t\t{{if .IsAdmin}}<span class=\"navbar-profile-admin\">admin</span>{{end}}\n\t\t\t\t<div class=\"menu user-menu\">\n\t\t\t\t\t<div class=\"header\">\n\t\t\t\t\t\t{{ctx.Locale.Tr \"signed_in_as\"}} <strong>{{.SignedUser.Name}}</strong>\n\t\t\t\t\t</div>\n\n\t\t\t\t\t<div class=\"divider\"></div>\n\t\t\t\t\t<a class=\"item\" href=\"{{.SignedUser.HomeLink}}\">\n\t\t\t\t\t\t{{svg \"octicon-person\"}}\n\t\t\t\t\t\t{{ctx.Locale.Tr \"your_profile\"}}\n\t\t\t\t\t</a>\n\t\t\t\t\t{{if not .DisableStars}}\n\t\t\t\t\t\t<a class=\"item\" href=\"{{.SignedUser.HomeLink}}?tab=stars\">\n\t\t\t\t\t\t\t{{svg \"octicon-star\"}}",
+      "sha256": "bf68eed3d4b9ca0d85c368f77c86ba853f97d9fc2cbb71a17275e7610287583c"
+    },
+    {
+      "id": "source-10",
+      "kind": "source",
+      "path": "web_src/js/features/common-fetch-action.ts",
+      "start": 1,
+      "end": 100,
+      "text": "import {request} from '../modules/fetch.ts';\nimport {showErrorToast} from '../modules/toast.ts';\nimport {addDelegatedEventListener, submitEventSubmitter} from '../utils/dom.ts';\nimport {confirmModal} from './comp/ConfirmModal.ts';\nimport type {RequestOpts} from '../types.ts';\nimport {ignoreAreYouSure} from '../vendor/jquery.are-you-sure.ts';\n\nconst {appSubUrl, i18n} = window.config;\n\n// fetchActionDoRedirect does real redirection to bypass the browser's limitations of \"location\"\n// more details are in the backend's fetch-redirect handler\nfunction fetchActionDoRedirect(redirect: string) {\n  const form = document.createElement('form');\n  const input = document.createElement('input');\n  form.method = 'post';\n  form.action = `${appSubUrl}/-/fetch-redirect`;\n  input.type = 'hidden';\n  input.name = 'redirect';\n  input.value = redirect;\n  form.append(input);\n  document.body.append(form);\n  form.submit();\n}\n\nasync function fetchActionDoRequest(actionElem: HTMLElement, url: string, opt: RequestOpts) {\n  try {\n    const resp = await request(url, opt);\n    if (resp.status === 200) {\n      let {redirect} = await resp.json();\n      redirect = redirect || actionElem.getAttribute('data-redirect');\n      ignoreAreYouSure(actionElem); // ignore the areYouSure check before reloading\n      if (redirect) {\n        fetchActionDoRedirect(redirect);\n      } else {\n        window.location.reload();\n      }\n      return;\n    } else if (resp.status >= 400 && resp.status < 500) {\n      const data = await resp.json();\n      // the code was quite messy, sometimes the backend uses \"err\", sometimes it uses \"error\", and even \"user_error\"\n      // but at the moment, as a new approach, we only use \"errorMessage\" here, backend can use JSONError() to respond.\n      if (data.errorMessage) {\n        showErrorToast(data.errorMessage, {useHtmlBody: data.renderFormat === 'html'});\n      } else {\n        showErrorToast(`server error: ${resp.status}`);\n      }\n    } else {\n      showErrorToast(`server error: ${resp.status}`);\n    }\n  } catch (e) {\n    if (e.name !== 'AbortError') {\n      console.error('error when doRequest', e);\n      showErrorToast(`${i18n.network_error} ${e}`);\n    }\n  }\n  actionElem.classList.remove('is-loading', 'loading-icon-2px');\n}\n\nasync function formFetchAction(formEl: HTMLFormElement, e: SubmitEvent) {\n  e.preventDefault();\n  if (formEl.classList.contains('is-loading')) return;\n\n  formEl.classList.add('is-loading');\n  if (formEl.clientHeight < 50) {\n    formEl.classList.add('loading-icon-2px');\n  }\n\n  const formMethod = formEl.getAttribute('method') || 'get';\n  const formActionUrl = formEl.getAttribute('action');\n  const formData = new FormData(formEl);\n  const formSubmitter = submitEventSubmitter(e);\n  const [submitterName, submitterValue] = [formSubmitter?.getAttribute('name'), formSubmitter?.getAttribute('value')];\n  if (submitterName) {\n    formData.append(submitterName, submitterValue || '');\n  }\n\n  let reqUrl = formActionUrl;\n  const reqOpt = {\n    method: formMethod.toUpperCase(),\n    body: null as FormData | null,\n  };\n  if (formMethod.toLowerCase() === 'get') {\n    const params = new URLSearchParams();\n    for (const [key, value] of formData) {\n      params.append(key, value.toString());\n    }\n    const pos = reqUrl.indexOf('?');\n    if (pos !== -1) {\n      reqUrl = reqUrl.slice(0, pos);\n    }\n    reqUrl += `?${params.toString()}`;\n  } else {\n    reqOpt.body = formData;\n  }\n\n  await fetchActionDoRequest(formEl, reqUrl, reqOpt);\n}\n\nasync function linkAction(el: HTMLElement, e: Event) {\n  // A \"link-action\" can post AJAX request to its \"data-url\"",
+      "sha256": "75d2563bad061ac9fe427f5bab12d1d39431abc040875a46fc93100aaf7d4f82"
+    },
+    {
+      "id": "source-11",
+      "kind": "source",
+      "path": "web_src/js/features/comp/ComboMarkdownEditor.ts",
+      "start": 120,
+      "end": 132,
+      "text": "    this.previewUrl = this.container.getAttribute('data-preview-url');\n    this.previewContext = this.container.getAttribute('data-preview-context');\n    initTextExpander(this.container.querySelector('text-expander'));\n  }\n\n  setupTextarea() {\n    this.textarea = this.container.querySelector('.markdown-text-editor');\n    this.textarea._giteaComboMarkdownEditor = this;\n    this.textarea.id = `_combo_markdown_editor_${String(elementIdCounter++)}`;\n    this.textarea.addEventListener('input', () => triggerEditorContentChanged(this.container));\n    this.applyEditorHeights(this.textarea, this.options.editorHeights);\n\n    if (this.textarea.getAttribute('data-disable-autosize') !== 'true') {",
+      "sha256": "24c9aaab8f8c8eaa4093d88fd951adf0331b98f5dbcbbcab785014d172ca6527"
+    },
+    {
+      "id": "source-12",
+      "kind": "source",
+      "path": "web_src/js/features/comp/ComboMarkdownEditor.ts",
+      "start": 373,
+      "end": 388,
+      "text": "  value(v: any = undefined) {\n    if (v === undefined) {\n      if (this.easyMDE) {\n        return this.easyMDE.value();\n      }\n      return this.textarea.value;\n    }\n\n    if (this.easyMDE) {\n      this.easyMDE.value(v);\n    } else {\n      this.textarea.value = v;\n    }\n    this.textareaAutosize?.resizeToFit();\n  }\n",
+      "sha256": "eba4895762d6decd8c0dff01649aaa55e5422fc5ce00a582cc3ba5bff2037115"
+    }
+  ]
+}

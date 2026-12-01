@@ -1,0 +1,14 @@
+import {resolve,join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {buildCompilerRuntime} from '../../compiler/build-runtime.mjs';
+import {validateGraphProposal} from '../../adaptation/run.mjs';
+import {extractPlane} from './extract.mjs';
+if(!process.argv[2])throw Error('Usage: node examples/plane/rebuild.mjs <new-output-dir>');
+const base=fileURLToPath(new URL('./',import.meta.url)),out=resolve(process.argv[2]);await mkdir(dirname(out),{recursive:true});await mkdir(out,{recursive:false});
+const extraction=await extractPlane(join(out,'extraction'));console.log(JSON.stringify({static_extraction:extraction,catalog_origin:'Agent-reviewed source; not the zero-tool extraction'}));
+const json=async name=>JSON.parse(await readFile(join(base,name),'utf8'));
+const plan=await json('workflow.json'),catalog=await json('catalog.json');
+const bindings=validateGraphProposal(await json('evidence/proposal.json'),plan,catalog,await json('evidence/evidence.json'));
+await writeFile(join(out,'bindings.json'),JSON.stringify(bindings,null,2)+'\n');
+console.log(JSON.stringify(await buildCompilerRuntime({workflow:join(base,'workflow.json'),catalog:join(base,'catalog.json'),bindings:join(out,'bindings.json'),out:join(out,'package')}),null,2));

@@ -1,0 +1,2513 @@
+{
+  "date": "2026-11-18",
+  "platform": "Windows, Node 24.14.1, Chromium, Gitea 1.24.6",
+  "runtime_llm": false,
+  "model": "gpt-6-astra",
+  "unique_scenarios": 7,
+  "total_creates": 17,
+  "evidence_writes": 0,
+  "runs": [
+    {
+      "run": "gitea-live-1",
+      "summary": {
+        "runtime_llm": false,
+        "total_creates": 2,
+        "results": [
+          {
+            "mode": "complete",
+            "status": "passed",
+            "creates": 2
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only Gitea SQLite",
+        "records": [
+          {
+            "id": 117,
+            "index": 117,
+            "title": "workflow-3b24461d-095 repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "complete"
+          },
+          {
+            "id": 118,
+            "index": 118,
+            "title": "workflow-3b24461d-095 regression",
+            "content": "Check original destination after login.",
+            "mode": "complete"
+          }
+        ],
+        "matches_reported_writes": true
+      },
+      "details": [
+        {
+          "mode": "complete",
+          "marker": "workflow-3b24461d-095",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-3b24461d-095 repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-3b24461d-095 regression",
+              "content": "Check original destination after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 117,
+              "title": "workflow-3b24461d-095 repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            },
+            "second": {
+              "index": 118,
+              "title": "workflow-3b24461d-095 regression",
+              "content": "Check original destination after login."
+            },
+            "audit": {
+              "index": 117,
+              "title": "workflow-3b24461d-095 repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:41:23.306Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:41:23.475Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:41:23.812Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:41:23.813Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:41:23.974Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:41:24.366Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:41:24.434Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:41:24.593Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-3b24461d-095 repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:41:24.601Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:41:24.993Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:41:25.162Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 117
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:41:25.320Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:41:25.325Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:41:25.726Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:41:25.802Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:41:25.964Z",
+              "type": "mcp.form",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-3b24461d-095 regression",
+                "content": "Check original destination after login."
+              }
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:41:25.970Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:41:26.314Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:41:26.470Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 118
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:41:26.678Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:41:26.683Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:41:27.092Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/117"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:41:27.093Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 117
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "gitea-live-2",
+      "summary": {
+        "runtime_llm": false,
+        "total_creates": 11,
+        "results": [
+          {
+            "mode": "return",
+            "status": "passed",
+            "creates": 2
+          },
+          {
+            "mode": "manual",
+            "status": "passed",
+            "creates": 2
+          },
+          {
+            "mode": "gap",
+            "status": "passed",
+            "creates": 2
+          },
+          {
+            "mode": "missing-first",
+            "status": "passed",
+            "creates": 2
+          },
+          {
+            "mode": "unknown",
+            "status": "passed",
+            "creates": 1
+          },
+          {
+            "mode": "restricted",
+            "status": "passed",
+            "creates": 2
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only Gitea SQLite",
+        "records": [
+          {
+            "id": 119,
+            "index": 119,
+            "title": "workflow-41318e97-62e repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "return"
+          },
+          {
+            "id": 120,
+            "index": 120,
+            "title": "workflow-41318e97-62e regression",
+            "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+            "mode": "return"
+          },
+          {
+            "id": 121,
+            "index": 121,
+            "title": "workflow-9c0c5b07-18e repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "manual"
+          },
+          {
+            "id": 122,
+            "index": 122,
+            "title": "workflow-9c0c5b07-18e regression",
+            "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+            "mode": "manual"
+          },
+          {
+            "id": 123,
+            "index": 123,
+            "title": "workflow-3b48df3e-515 repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "gap"
+          },
+          {
+            "id": 124,
+            "index": 124,
+            "title": "workflow-3b48df3e-515 regression",
+            "content": "",
+            "mode": "gap"
+          },
+          {
+            "id": 125,
+            "index": 125,
+            "title": "workflow-b646a933-f58 repair",
+            "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+            "mode": "missing-first"
+          },
+          {
+            "id": 126,
+            "index": 126,
+            "title": "workflow-b646a933-f58 regression",
+            "content": "Check original destination after login.",
+            "mode": "missing-first"
+          },
+          {
+            "id": 127,
+            "index": 127,
+            "title": "workflow-10433088-04b repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "unknown"
+          },
+          {
+            "id": 128,
+            "index": 128,
+            "title": "workflow-32227563-041 repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "restricted"
+          },
+          {
+            "id": 129,
+            "index": 129,
+            "title": "workflow-32227563-041 regression",
+            "content": "Check original destination after login.",
+            "mode": "restricted"
+          }
+        ],
+        "matches_reported_writes": true
+      },
+      "details": [
+        {
+          "mode": "return",
+          "marker": "workflow-41318e97-62e",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-41318e97-62e repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-41318e97-62e regression",
+              "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "missing description preserves known title and performs zero writes on that node",
+            "duplicate return does not replay writes",
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 119,
+              "title": "workflow-41318e97-62e repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            },
+            "second": {
+              "index": 120,
+              "title": "workflow-41318e97-62e regression",
+              "content": "Human acceptance criteria.\nTest a deep link after login."
+            },
+            "audit": {
+              "index": 119,
+              "title": "workflow-41318e97-62e repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:41:45.765Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:41:45.919Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:41:46.264Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:41:46.265Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:41:46.429Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:41:46.816Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:41:46.892Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:41:47.057Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-41318e97-62e repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:41:47.063Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:41:47.403Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:41:47.557Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 119
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:41:47.727Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:41:47.731Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:41:48.145Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:41:48.180Z",
+              "type": "handoff.required",
+              "id": "73c44780-395e-437b-b9c6-5340200ba6e0",
+              "node": "second",
+              "missing": [
+                "content"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:41:48.245Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:41:48.419Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:41:48.585Z",
+              "type": "mcp.form",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-41318e97-62e regression",
+                "content": "Human acceptance criteria.\nTest a deep link after login."
+              }
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:41:48.592Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:41:48.962Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:41:49.126Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 120
+              }
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:41:49.278Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:41:49.282Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 24,
+              "at": "2026-11-18T08:41:49.630Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/119"
+            },
+            {
+              "seq": 25,
+              "at": "2026-11-18T08:41:49.630Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 119
+              }
+            }
+          ]
+        },
+        {
+          "mode": "manual",
+          "marker": "workflow-9c0c5b07-18e",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-9c0c5b07-18e repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-9c0c5b07-18e regression",
+              "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "missing description preserves known title and performs zero writes on that node",
+            "duplicate return does not replay writes",
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 121,
+              "title": "workflow-9c0c5b07-18e repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            },
+            "second": {
+              "index": 122,
+              "title": "workflow-9c0c5b07-18e regression",
+              "content": "Human acceptance criteria.\nTest a deep link after login."
+            },
+            "audit": {
+              "index": 121,
+              "title": "workflow-9c0c5b07-18e repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:41:51.236Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:41:51.393Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:41:51.756Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:41:51.757Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:41:51.920Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:41:52.284Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:41:52.354Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:41:52.508Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-9c0c5b07-18e repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:41:52.514Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:41:52.854Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:41:53.005Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 121
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:41:53.156Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:41:53.161Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:41:53.533Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:41:53.561Z",
+              "type": "handoff.required",
+              "id": "1ee390f8-7783-465f-aec7-c26cc941cfe2",
+              "node": "second",
+              "missing": [
+                "content"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:41:53.656Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "HUMAN_ACTIVE"
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:41:54.054Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:41:54.227Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:41:54.392Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 122
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:41:54.549Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:41:54.554Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:41:54.951Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/121"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:41:54.952Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 121
+              }
+            }
+          ]
+        },
+        {
+          "mode": "gap",
+          "marker": "workflow-3b48df3e-515",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-3b48df3e-515 repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-3b48df3e-515 regression",
+              "content": "",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "missing description preserves known title and performs zero writes on that node",
+            "unchanged missing description waits again; explicit empty then accepted",
+            "duplicate return does not replay writes",
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 123,
+              "title": "workflow-3b48df3e-515 repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            },
+            "second": {
+              "index": 124,
+              "title": "workflow-3b48df3e-515 regression",
+              "content": ""
+            },
+            "audit": {
+              "index": 123,
+              "title": "workflow-3b48df3e-515 repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:41:56.531Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:41:56.695Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:41:57.069Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:41:57.070Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:41:57.230Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:41:57.600Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:41:57.671Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:41:57.823Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-3b48df3e-515 repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:41:57.829Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:41:58.191Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:41:58.339Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 123
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:41:58.491Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:41:58.495Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:41:58.876Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:41:58.912Z",
+              "type": "handoff.required",
+              "id": "7375dad4-c305-48fc-8a3f-df0cd55684bb",
+              "node": "second",
+              "missing": [
+                "content"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:41:58.950Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:41:59.105Z",
+              "type": "handoff.required",
+              "id": "60509a73-abef-43e2-9842-3a88b5be8463",
+              "node": "second",
+              "missing": [
+                "content"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:41:59.128Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:41:59.282Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:41:59.435Z",
+              "type": "mcp.form",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-3b48df3e-515 regression",
+                "content": ""
+              }
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:41:59.441Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:41:59.788Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:41:59.939Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 124
+              }
+            },
+            {
+              "seq": 24,
+              "at": "2026-11-18T08:42:00.131Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 25,
+              "at": "2026-11-18T08:42:00.137Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 26,
+              "at": "2026-11-18T08:42:00.527Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/123"
+            },
+            {
+              "seq": 27,
+              "at": "2026-11-18T08:42:00.528Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 123
+              }
+            }
+          ]
+        },
+        {
+          "mode": "missing-first",
+          "marker": "workflow-b646a933-f58",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-b646a933-f58 repair",
+              "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-b646a933-f58 regression",
+              "content": "Check original destination after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "missing description preserves known title and performs zero writes on that node",
+            "duplicate return does not replay writes",
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 125,
+              "title": "workflow-b646a933-f58 repair",
+              "content": "Human acceptance criteria.\nTest a deep link after login."
+            },
+            "second": {
+              "index": 126,
+              "title": "workflow-b646a933-f58 regression",
+              "content": "Check original destination after login."
+            },
+            "audit": {
+              "index": 125,
+              "title": "workflow-b646a933-f58 repair",
+              "content": "Human acceptance criteria.\nTest a deep link after login."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:42:02.239Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:42:02.379Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:42:02.689Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:42:02.690Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:42:02.839Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:42:03.251Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:42:03.279Z",
+              "type": "handoff.required",
+              "id": "44619e66-9faf-46b7-9ea2-8121038ef7eb",
+              "node": "first",
+              "missing": [
+                "content"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:42:03.342Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:42:03.555Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:42:03.729Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-b646a933-f58 repair",
+                "content": "Human acceptance criteria.\nTest a deep link after login."
+              }
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:42:03.741Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:42:04.109Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:42:04.259Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 125
+              }
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:42:04.418Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:42:04.422Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:42:04.807Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:42:04.882Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:42:05.057Z",
+              "type": "mcp.form",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-b646a933-f58 regression",
+                "content": "Check original destination after login."
+              }
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:42:05.065Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:42:05.551Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:42:05.724Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 126
+              }
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:42:05.900Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:42:05.907Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 24,
+              "at": "2026-11-18T08:42:06.321Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/125"
+            },
+            {
+              "seq": 25,
+              "at": "2026-11-18T08:42:06.322Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 125
+              }
+            }
+          ]
+        },
+        {
+          "mode": "unknown",
+          "marker": "workflow-10433088-04b",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-10433088-04b repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "unknown write stops before second issue; no retry"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "correlated_receipt": {
+            "redirect": "/runtime-demo/runtime-handoff-evaluation/issues/127"
+          },
+          "final_state": "RECOVERY_REQUIRED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:42:07.958Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:42:08.123Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:42:08.466Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:42:08.467Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:42:08.603Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:42:08.973Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:42:09.057Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:42:09.199Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-10433088-04b repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:42:09.206Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:42:24.219Z",
+              "type": "runtime.stopped",
+              "message": "WRITE_OUTCOME_UNKNOWN"
+            }
+          ]
+        },
+        {
+          "mode": "restricted",
+          "marker": "workflow-32227563-041",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-32227563-041 repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-32227563-041 regression",
+              "content": "Check original destination after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 128,
+              "title": "workflow-32227563-041 repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            },
+            "second": {
+              "index": 129,
+              "title": "workflow-32227563-041 regression",
+              "content": "Check original destination after login."
+            },
+            "audit": {
+              "index": 128,
+              "title": "workflow-32227563-041 repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:42:25.852Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:42:26.016Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:42:26.357Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:42:26.358Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:42:26.511Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:42:26.878Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:42:26.948Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:42:27.089Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-32227563-041 repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:42:27.094Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:42:27.432Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:42:27.585Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 128
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:42:27.742Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:42:27.745Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:42:28.133Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:42:28.197Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:42:28.347Z",
+              "type": "mcp.form",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-32227563-041 regression",
+                "content": "Check original destination after login."
+              }
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:42:28.354Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:42:28.678Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:42:28.813Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 129
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:42:28.955Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:42:28.959Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:42:29.300Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/128"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:42:29.301Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 128
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "gitea-live-preflight",
+      "summary": {
+        "runtime_llm": false,
+        "total_creates": 4,
+        "results": [
+          {
+            "mode": "complete",
+            "status": "passed",
+            "creates": 2
+          },
+          {
+            "mode": "manual",
+            "status": "passed",
+            "creates": 2
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only Gitea SQLite",
+        "records": [
+          {
+            "id": 130,
+            "index": 130,
+            "title": "workflow-c3885dd4-6ac repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "complete"
+          },
+          {
+            "id": 131,
+            "index": 131,
+            "title": "workflow-c3885dd4-6ac regression",
+            "content": "Check original destination after login.",
+            "mode": "complete"
+          },
+          {
+            "id": 132,
+            "index": 132,
+            "title": "workflow-5d262921-4ab repair",
+            "content": "Repair the redirect.\r\nKeep the original destination.",
+            "mode": "manual"
+          },
+          {
+            "id": 133,
+            "index": 133,
+            "title": "workflow-5d262921-4ab regression",
+            "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+            "mode": "manual"
+          }
+        ],
+        "matches_reported_writes": true
+      },
+      "details": [
+        {
+          "mode": "complete",
+          "marker": "workflow-c3885dd4-6ac",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-c3885dd4-6ac repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-c3885dd4-6ac regression",
+              "content": "Check original destination after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 130,
+              "title": "workflow-c3885dd4-6ac repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            },
+            "second": {
+              "index": 131,
+              "title": "workflow-c3885dd4-6ac regression",
+              "content": "Check original destination after login."
+            },
+            "audit": {
+              "index": 130,
+              "title": "workflow-c3885dd4-6ac repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:43:56.722Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:43:56.918Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:43:57.351Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:43:57.352Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:43:57.590Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:43:58.107Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:43:58.179Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:43:58.450Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-c3885dd4-6ac repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:43:58.462Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:43:58.935Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:43:59.130Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 130
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:43:59.313Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:43:59.323Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:43:59.867Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:43:59.954Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:44:00.189Z",
+              "type": "mcp.form",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-c3885dd4-6ac regression",
+                "content": "Check original destination after login."
+              }
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:44:00.201Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:44:00.666Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:44:00.864Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 131
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:44:01.056Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:44:01.064Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:44:01.545Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/130"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:44:01.546Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 130
+              }
+            }
+          ]
+        },
+        {
+          "mode": "manual",
+          "marker": "workflow-5d262921-4ab",
+          "status": "passed",
+          "writes": [
+            {
+              "title": "workflow-5d262921-4ab repair",
+              "content": "Repair the redirect.\r\nKeep the original destination.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            },
+            {
+              "title": "workflow-5d262921-4ab regression",
+              "content": "Human acceptance criteria.\r\nTest a deep link after login.",
+              "field_names": [
+                "_csrf",
+                "title",
+                "content",
+                "ref",
+                "search",
+                "label_ids",
+                "milestone_id",
+                "project_id",
+                "assignee_ids",
+                "redirect_after_creation"
+              ]
+            }
+          ],
+          "checks": [
+            "missing description preserves known title and performs zero writes on that node",
+            "duplicate return does not replay writes",
+            "four nodes, two native creates, official HTML readback matches exact title/body"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false,
+          "final_state": "COMPLETED",
+          "outputs": {
+            "context": {
+              "username": "runtime-demo"
+            },
+            "first": {
+              "index": 132,
+              "title": "workflow-5d262921-4ab repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            },
+            "second": {
+              "index": 133,
+              "title": "workflow-5d262921-4ab regression",
+              "content": "Human acceptance criteria.\nTest a deep link after login."
+            },
+            "audit": {
+              "index": 132,
+              "title": "workflow-5d262921-4ab repair",
+              "content": "Repair the redirect.\nKeep the original destination."
+            }
+          },
+          "events": [
+            {
+              "seq": 1,
+              "at": "2026-11-18T08:44:03.546Z",
+              "type": "mcp.read",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 2,
+              "at": "2026-11-18T08:44:03.681Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 3,
+              "at": "2026-11-18T08:44:04.035Z",
+              "type": "page.bound",
+              "node": "context",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues"
+            },
+            {
+              "seq": 4,
+              "at": "2026-11-18T08:44:04.036Z",
+              "type": "mcp.read",
+              "node": "context",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 5,
+              "at": "2026-11-18T08:44:04.188Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 6,
+              "at": "2026-11-18T08:44:04.531Z",
+              "type": "page.bound",
+              "node": "first",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 7,
+              "at": "2026-11-18T08:44:04.601Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 8,
+              "at": "2026-11-18T08:44:04.762Z",
+              "type": "mcp.form",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "arguments": {
+                "title": "workflow-5d262921-4ab repair",
+                "content": "Repair the redirect.\nKeep the original destination."
+              }
+            },
+            {
+              "seq": 9,
+              "at": "2026-11-18T08:44:04.769Z",
+              "type": "write.observed",
+              "node": "first",
+              "request_count": 1,
+              "owner": "RUNNING"
+            },
+            {
+              "seq": 10,
+              "at": "2026-11-18T08:44:05.132Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 11,
+              "at": "2026-11-18T08:44:05.301Z",
+              "type": "mcp.read",
+              "node": "first",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 132
+              }
+            },
+            {
+              "seq": 12,
+              "at": "2026-11-18T08:44:05.471Z",
+              "type": "node.verified",
+              "node": "first",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 13,
+              "at": "2026-11-18T08:44:05.475Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 14,
+              "at": "2026-11-18T08:44:05.886Z",
+              "type": "page.bound",
+              "node": "second",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/new"
+            },
+            {
+              "seq": 15,
+              "at": "2026-11-18T08:44:05.925Z",
+              "type": "handoff.required",
+              "id": "63c7173a-de22-4761-ab96-ef2e53578d63",
+              "node": "second",
+              "missing": [
+                "content"
+              ],
+              "reason": "missing_input"
+            },
+            {
+              "seq": 16,
+              "at": "2026-11-18T08:44:06.020Z",
+              "type": "write.observed",
+              "node": "second",
+              "request_count": 1,
+              "owner": "HUMAN_ACTIVE"
+            },
+            {
+              "seq": 17,
+              "at": "2026-11-18T08:44:06.425Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 18,
+              "at": "2026-11-18T08:44:06.602Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 19,
+              "at": "2026-11-18T08:44:06.761Z",
+              "type": "mcp.read",
+              "node": "second",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 133
+              }
+            },
+            {
+              "seq": 20,
+              "at": "2026-11-18T08:44:06.926Z",
+              "type": "node.verified",
+              "node": "second",
+              "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+              "request_count": 1
+            },
+            {
+              "seq": 21,
+              "at": "2026-11-18T08:44:06.931Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.identity",
+              "arguments": {}
+            },
+            {
+              "seq": 22,
+              "at": "2026-11-18T08:44:07.315Z",
+              "type": "page.bound",
+              "node": "audit",
+              "path": "/runtime-demo/runtime-handoff-evaluation/issues/132"
+            },
+            {
+              "seq": 23,
+              "at": "2026-11-18T08:44:07.315Z",
+              "type": "mcp.read",
+              "node": "audit",
+              "tool": "gitea.issue.read",
+              "arguments": {
+                "index": 132
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_failures": [
+    {
+      "stage": "compiler",
+      "error": "TypeError: Cannot set properties of undefined (setting '_giteaComboMarkdownEditor')",
+      "writes": 0,
+      "fix": "Conservatively diagnose unresolved nested instance writes instead of crashing."
+    },
+    {
+      "stage": "source extraction",
+      "tools": 1,
+      "partial_interfaces": 70,
+      "limitation": "Go templates and dynamic generic request wrappers require rendered structural form evidence plus Agent review."
+    },
+    {
+      "stage": "environment",
+      "error": "Existing Gitea process lacked git on PATH; corrected startup environment. Login submit selector corrected before any business write.",
+      "writes": 0
+    }
+  ]
+}

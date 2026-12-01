@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workflow Runtime</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body><header><div class="brand">R <span>Runtime</span></div><span class="tag">浏览器侧栏</span></header><main>
+<section class="intro"><h1>和 Agent 一起<br>完成当前网页的任务</h1><p>网页留在左侧。你随时可以接管，修改后再交还。</p><button id="open-sidebar" class="secondary" hidden>在侧边栏打开</button></section>
+<section id="setup" class="card"><h2>连接当前网页</h2><p>先打开需要协作的网页标签页，并启动 Runtime 启动器。</p><label for="token">本次配对码</label><input id="token" type="password" autocomplete="off" placeholder="从启动器窗口复制"><button id="connect" class="primary">连接当前标签页</button><p class="hint">仅连接你选中的标签页。浏览器会显示“正在调试”的提示条。</p></section>
+<section id="session" hidden><div class="target"><span class="dot"></span><button id="focus" title="回到正在协作的网页"></button></div>
+<section class="card"><div class="heading"><h2>当前任务</h2><span id="status" role="status"></span></div>
+<p id="task-desc"></p><ul id="params"></ul>
+<details id="advanced"><summary>编辑任务参数（JSON）</summary><label for="input">任务参数（JSON）</label><textarea id="input" aria-label="任务参数" spellcheck="false">{}</textarea></details>
+<button id="start" class="primary">开始</button>
+<p id="message" aria-live="polite"></p>
+<button id="takeover" class="takeover" hidden>请求 / 接受接管</button><button id="back" class="primary" hidden>交还继续</button><button id="confirm" class="secondary" hidden>按当前内容继续</button></section>
+<section class="card"><h2>执行进展</h2><div id="nodes"></div><pre id="detail"></pre></section>
+<button id="disconnect" class="text-button">结束连接，保留当前网页</button></section>
+<p id="error" role="alert" hidden></p>
+<footer>任务使用已登录的原网页。缺信息时接管补充，再交还继续。</footer></main><script src="sidepanel.js" type="module"></script></body></html>

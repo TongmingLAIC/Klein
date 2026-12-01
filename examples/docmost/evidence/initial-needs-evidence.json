@@ -1,0 +1,48 @@
+{
+  "schema": "mcp.graph-adaptation/2",
+  "status": "needs_evidence",
+  "started_at": "2026-11-18T05:59:19.091Z",
+  "model": {
+    "provider": "codex_exec",
+    "model": "gpt-6-astra",
+    "cli_version": "codex-cli 0.169.0-alpha.11.1",
+    "transport": "http",
+    "request_id": "45d5226a-5344-49a9-addd-3aae0a0437c0",
+    "started_at": "2026-11-18T05:59:19.218Z",
+    "session_id": "01a1ed3c-fcd1-70b2-a4ab-4f39993c6f17",
+    "usage": {
+      "input_tokens": 16049,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 173,
+      "reasoning_output_tokens": 21
+    },
+    "exit_code": 0,
+    "elapsed_ms": 7449,
+    "timed_out": false,
+    "unexpected_tool": false,
+    "decision": {
+      "run_id": "7f1b5a89-8f5f-473d-9ab5-8a6803a1a0d4",
+      "resume_revision": 0,
+      "context_revision": 0,
+      "tool": "needs_evidence",
+      "arguments_json": "{\"node_ids\":[\"first\",\"second\"],\"missing_evidence\":[{\"kind\":\"network\",\"tool\":\"post_api_spaces_create_d436c40ae0_8c134095\",\"method\":\"POST\",\"path_template\":\"/api/spaces/create\",\"reason\":\"Both form nodes require network evidence for their create operation. Supplied network evidence covers only /api/users/me and /api/spaces/info.\"}]}"
+    }
+  },
+  "details": {
+    "node_ids": [
+      "first",
+      "second"
+    ],
+    "missing_evidence": [
+      {
+        "kind": "network",
+        "tool": "post_api_spaces_create_d436c40ae0_8c134095",
+        "method": "POST",
+        "path_template": "/api/spaces/create",
+        "reason": "Both form nodes require network evidence for their create operation. Supplied network evidence covers only /api/users/me and /api/spaces/info."
+      }
+    ]
+  },
+  "finished_at": "2026-11-18T05:59:26.674Z"
+}

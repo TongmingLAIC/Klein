@@ -1,0 +1,62 @@
+{
+  "schema": "mcp.graph-adaptation/2",
+  "status": "candidate_validated_requires_live_acceptance",
+  "started_at": "2026-11-18T05:59:41.632Z",
+  "model": {
+    "provider": "codex_exec",
+    "model": "gpt-6-astra",
+    "cli_version": "codex-cli 0.169.0-alpha.11.1",
+    "transport": "http",
+    "request_id": "80cff0f2-d9a8-4f73-aaf3-b2e340736438",
+    "started_at": "2026-11-18T05:59:41.721Z",
+    "session_id": "01a1ed3d-54b1-78c0-b762-a1024942ee41",
+    "usage": {
+      "input_tokens": 16119,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 558,
+      "reasoning_output_tokens": 41
+    },
+    "exit_code": 0,
+    "elapsed_ms": 15069,
+    "timed_out": false,
+    "unexpected_tool": false,
+    "decision": {
+      "run_id": "0fbeb11e-a9f2-4b5b-b6c8-fe64967e3d49",
+      "resume_revision": 0,
+      "context_revision": 0,
+      "tool": "propose_bindings",
+      "arguments_json": "{\"bindings\":{\"schema\":\"mcp.bindings/2\",\"identity\":{\"tool\":\"post_api_users_me_e8493c8c81_a8749524\",\"arguments\":{},\"pointers\":[\"/data/user/id\",\"/data/workspace/id\"]},\"nodes\":{\"context\":{\"page\":{\"path\":\"/settings/spaces\"}},\"first\":{\"page\":{\"path\":\"/settings/spaces\",\"open\":\"button:has-text(\\\"Create space\\\")\"},\"driver\":\"controlled-react\",\"form\":\"form\",\"fields\":{\"name\":{\"selector\":\"#name\",\"codec\":\"string\",\"change\":\"event\"},\"slug\":{\"selector\":\"#slug\",\"codec\":\"string\",\"change\":\"event\"},\"description\":{\"selector\":\"#description\",\"codec\":\"string\",\"change\":\"event\"}},\"navigation\":\"same-document\"},\"second\":{\"page\":{\"path\":\"/settings/spaces\",\"open\":\"button:has-text(\\\"Create space\\\")\"},\"driver\":\"controlled-react\",\"form\":\"form\",\"fields\":{\"name\":{\"selector\":\"#name\",\"codec\":\"string\",\"change\":\"event\"},\"slug\":{\"selector\":\"#slug\",\"codec\":\"string\",\"change\":\"event\"},\"description\":{\"selector\":\"#description\",\"codec\":\"string\",\"change\":\"event\"}},\"navigation\":\"same-document\"},\"audit\":{\"page\":{\"path\":\"/settings/spaces\"}}}},\"evidence_refs\":{\"identity\":[\"source-7\",\"network-post_api_users_me_e8493c8c81_a8749524\"],\"context\":[\"page-context\",\"source-7\",\"network-post_api_users_me_e8493c8c81_a8749524\"],\"first\":[\"page-first\",\"source-4\",\"source-5\",\"source-6\",\"network-post_api_spaces_info_9f71ca7e23_6a7c9159\"],\"second\":[\"page-second\",\"source-4\",\"source-5\",\"source-6\",\"network-post_api_spaces_info_9f71ca7e23_6a7c9159\"],\"audit\":[\"page-audit\",\"source-6\",\"network-post_api_spaces_info_9f71ca7e23_6a7c9159\"]}}"
+    }
+  },
+  "build": {
+    "schema": "mcp.graph-build/2",
+    "workflow_id": "docmost.two-spaces",
+    "bundle_revision": "7e397f14833eb771917a35c92eaaea8605f603080b13293070e1f30376f0390a",
+    "compiler_sha256": "2a7004a0349354712112e33294c2d9bf35161f17d47d758c15dbcee004903bbc",
+    "nodes": [
+      {
+        "id": "context",
+        "type": "read",
+        "tool": "post_api_users_me_e8493c8c81_a8749524"
+      },
+      {
+        "id": "first",
+        "type": "form",
+        "tool": "post_api_spaces_create_d436c40ae0_8c134095"
+      },
+      {
+        "id": "second",
+        "type": "form",
+        "tool": "post_api_spaces_create_d436c40ae0_8c134095"
+      },
+      {
+        "id": "audit",
+        "type": "read",
+        "tool": "post_api_spaces_info_9f71ca7e23_6a7c9159"
+      }
+    ],
+    "validation": "requires_live_acceptance"
+  },
+  "finished_at": "2026-11-18T05:59:56.812Z"
+}

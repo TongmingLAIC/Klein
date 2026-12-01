@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-18",
+  "summary": {
+    "runtime_llm": false,
+    "total_creates": 7,
+    "results": [
+      {
+        "mode": "complete",
+        "status": "passed",
+        "creates": 2,
+        "final_state": "COMPLETED"
+      },
+      {
+        "mode": "return",
+        "status": "passed",
+        "creates": 2,
+        "final_state": "COMPLETED"
+      },
+      {
+        "mode": "manual",
+        "status": "passed",
+        "creates": 2,
+        "final_state": "COMPLETED"
+      },
+      {
+        "mode": "unknown",
+        "status": "passed",
+        "creates": 1,
+        "final_state": "RECOVERY_REQUIRED"
+      }
+    ]
+  },
+  "audit": {
+    "source": "independent read-only PostgreSQL",
+    "records": [
+      {
+        "id": "01a1edd3-bbc2-79ae-b7ba-0892b701a16e",
+        "name": "single567fd7111f84first",
+        "slug": "single567fd7111f84first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1edd3-67bf-7e4e-ae75-091d0f79ee45",
+        "name": "singlea0e4d41e8f0dfirst",
+        "slug": "singlea0e4d41e8f0dfirst",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1edd3-74b0-7e25-bcec-401c606ecaaf",
+        "name": "singlea0e4d41e8f0dsecond",
+        "slug": "singlea0e4d41e8f0dsecond",
+        "description": "Human completed description"
+      },
+      {
+        "id": "01a1edd3-8df0-7ce9-86da-edd39f8a2344",
+        "name": "singleafe58a38f7f4first",
+        "slug": "singleafe58a38f7f4first",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1edd3-9733-79a2-8643-019806b8035d",
+        "name": "singleafe58a38f7f4second",
+        "slug": "singleafe58a38f7f4second",
+        "description": "Human completed description"
+      },
+      {
+        "id": "01a1edd3-407c-7f44-8730-9e5eab5da14c",
+        "name": "singlee8a10a9c1c6afirst",
+        "slug": "singlee8a10a9c1c6afirst",
+        "description": "Known first description"
+      },
+      {
+        "id": "01a1edd3-4bfd-7a87-aeb6-fedc9eb7be0c",
+        "name": "singlee8a10a9c1c6asecond",
+        "slug": "singlee8a10a9c1c6asecond",
+        "description": "Known second description"
+      }
+    ],
+    "matches_reported_records": true
+  }
+}

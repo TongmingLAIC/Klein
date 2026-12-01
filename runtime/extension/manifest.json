@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Workflow Runtime · 网页接力",
+  "version": "0.1.0",
+  "description": "在浏览器侧边栏与 Runtime 协作：开始任务、请求接管、交还继续。",
+  "minimum_chrome_version": "125",
+  "permissions": ["sidePanel", "debugger", "activeTab", "storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "打开 Workflow Runtime 侧边栏"},
+  "side_panel": {"default_path": "sidepanel.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:*"}
+}

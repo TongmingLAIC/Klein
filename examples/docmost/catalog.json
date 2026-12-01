@@ -1,0 +1,207 @@
+{
+  "tools": [
+    {
+      "name": "post_api_spaces_create_d436c40ae0_8c134095",
+      "description": "POST /api/spaces/create. One HTTP request extracted from apps/client/src/features/space/services/space-service.ts:26. Supply wire-ready values; source transformations are recorded in the dependency graph, not executed. Returns the raw JSON/text body in data; HTTP success does not prove business success. Source functions: createSpace",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "logo": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "isPersonal": {
+                "type": "boolean"
+              },
+              "hostname": {
+                "type": "string"
+              },
+              "creatorId": {
+                "type": "string"
+              },
+              "createdAt": {},
+              "updatedAt": {},
+              "memberCount": {
+                "type": "number"
+              },
+              "isPublished": {
+                "type": "boolean"
+              },
+              "spaceId": {
+                "type": "string"
+              },
+              "membership": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string"
+                  },
+                  "role": {},
+                  "permissions": {}
+                },
+                "required": [
+                  "userId",
+                  "role"
+                ],
+                "additionalProperties": true
+              },
+              "settings": {
+                "type": "object",
+                "properties": {
+                  "sharing": {},
+                  "comments": {}
+                },
+                "required": [],
+                "additionalProperties": true
+              },
+              "disablePublicSharing": {
+                "type": "boolean"
+              },
+              "allowViewerComments": {
+                "type": "boolean"
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {}
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "request": {
+        "method": "POST",
+        "path": "/api/spaces/create",
+        "body": {
+          "arg": "body"
+        }
+      },
+      "response": {
+        "fields": {
+          "data": ""
+        },
+        "mode": "auto"
+      },
+      "evidence": [
+        {
+          "path": "apps/client/src/features/space/services/space-service.ts",
+          "start": 26,
+          "end": 26,
+          "sha256": "a3f5abe7c168868127539aabb3150b2c24b4e14687f758adce1127caa0ce804e"
+        }
+      ]
+    },
+    {
+      "name": "post_api_spaces_info_9f71ca7e23_6a7c9159",
+      "description": "POST /api/spaces/info. One HTTP request extracted from apps/client/src/features/space/services/space-service.ts:21. Supply wire-ready values; source transformations are recorded in the dependency graph, not executed. Returns the raw JSON/text body in data; HTTP success does not prove business success. Source functions: useSpaceQuery, anonymous, getSpaceById",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body_spaceId": {}
+        },
+        "required": [
+          "body_spaceId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {}
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "request": {
+        "method": "POST",
+        "path": "/api/spaces/info",
+        "body": {
+          "spaceId": {
+            "arg": "body_spaceId"
+          }
+        }
+      },
+      "response": {
+        "fields": {
+          "data": ""
+        },
+        "mode": "auto"
+      },
+      "evidence": [
+        {
+          "path": "apps/client/src/features/space/services/space-service.ts",
+          "start": 21,
+          "end": 21,
+          "sha256": "a3f5abe7c168868127539aabb3150b2c24b4e14687f758adce1127caa0ce804e"
+        }
+      ],
+      "effect": "read"
+    },
+    {
+      "name": "post_api_users_me_e8493c8c81_a8749524",
+      "description": "POST /api/users/me. One HTTP request extracted from apps/client/src/features/user/services/user-service.ts:5. Supply wire-ready values; source transformations are recorded in the dependency graph, not executed. Returns the raw JSON/text body in data; HTTP success does not prove business success. Source functions: ForgotPasswordForm, useRedirectIfAuthenticated, useCurrentUser, anonymous, getMyInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {}
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "request": {
+        "method": "POST",
+        "path": "/api/users/me"
+      },
+      "response": {
+        "fields": {
+          "data": ""
+        },
+        "mode": "auto"
+      },
+      "evidence": [
+        {
+          "path": "apps/client/src/features/user/services/user-service.ts",
+          "start": 5,
+          "end": 5,
+          "sha256": "05976ffea9cd5b4146b31c3185acf6e8640eb50b79572c9fba4ad989dd712b05"
+        }
+      ],
+      "effect": "read"
+    }
+  ]
+}

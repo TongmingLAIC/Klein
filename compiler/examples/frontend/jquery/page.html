@@ -1,0 +1,17 @@
+<form id="assign">
+  <input id="assetId" required />
+  <input id="userId" required />
+  <button type="submit">Assign asset</button>
+</form>
+<script>
+$(document).on('submit', '#assign', function (event) {
+  event.preventDefault();
+  $.ajax({
+    method: 'POST',
+    url: `/api/assets/${encodeURIComponent($('#assetId').val())}/assign`,
+    contentType: 'application/json',
+    data: JSON.stringify({ user_id: $('#userId').val() }),
+    success: function (result) { console.log(result.assignment_id); }
+  });
+});
+</script>

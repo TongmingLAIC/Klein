@@ -1,0 +1,11 @@
+{
+  "source_extraction": "Full frontend contains unresolved generic fetch wrappers and server templates. Sanitized rendered HTML is additional Compiler input, not a source-only success.",
+  "candidate_tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180",
+  "reviewed_additions": [
+    "multipart/native hidden-field constraints",
+    "JSON redirect receipt projection",
+    "official HTML identity and issue readback",
+    "field missing-information policy"
+  ],
+  "evidence_writes": 0
+}

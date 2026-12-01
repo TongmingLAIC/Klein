@@ -1,0 +1,55 @@
+{
+  "status": "agent_reviewed_catalog_required",
+  "source_revision": "37a15d99231042b3ff5a4401fed479fdbec9effe",
+  "static_extraction": {
+    "interfaces": 64,
+    "partial": 64,
+    "callable_tools": 0
+  },
+  "reviewed_tools": [
+    {
+      "name": "plane.identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/users/me/"
+      }
+    },
+    {
+      "name": "plane.project.create",
+      "request": {
+        "method": "POST",
+        "path": "/api/workspaces/runtime-handoff/projects/",
+        "body": {
+          "arg": "body"
+        }
+      }
+    },
+    {
+      "name": "plane.project.read",
+      "request": {
+        "method": "GET",
+        "path": "/api/workspaces/runtime-handoff/projects/{projectId}/"
+      }
+    },
+    {
+      "name": "plane.cycle.create",
+      "request": {
+        "method": "POST",
+        "path": "/api/workspaces/runtime-handoff/projects/{projectId}/cycles/",
+        "body": {
+          "arg": "body"
+        }
+      }
+    },
+    {
+      "name": "plane.cycle.read",
+      "request": {
+        "method": "GET",
+        "path": "/api/workspaces/runtime-handoff/projects/{projectId}/cycles/{cycleId}/"
+      }
+    }
+  ],
+  "review": "Selected inherited APIService calls reviewed against original project/cycle/user services. No claim that zero-tool static extraction generated this catalog.",
+  "policies": "No cover upload, no lead, unchanged default visibility and random original logo; draft cycle dates are null. Description is confirm, not silently optional.",
+  "evidence_writes": 0
+}

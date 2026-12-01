@@ -1,0 +1,227 @@
+{
+  "date": "2026-11-21",
+  "platform": "Windows, Node 24.14.1, Microsoft Edge 157.0.4341.60, existing Gitea 1.24.6",
+  "runtime_llm": false,
+  "transport": "Actual MV3 Side Panel target -> extension chrome.debugger -> loopback CDP bridge -> restricted current Runtime",
+  "tests": {
+    "node": 51,
+    "compiler": 150,
+    "edge": 3
+  },
+  "total_business_writes": 7,
+  "runs": [
+    {
+      "name": "edge-gitea-20261121",
+      "summary": {
+        "runtime_llm": false,
+        "total_creates": 3,
+        "results": [
+          {
+            "mode": "return",
+            "status": "passed",
+            "creates": 2
+          },
+          {
+            "mode": "manual",
+            "status": "failed",
+            "creates": 1,
+            "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '[402605d7] 回归验收登录跳转'\n- 'edge-7d364808-a22 regression'\n"
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only Gitea SQLite",
+        "records": [
+          {
+            "id": 138,
+            "index": 138,
+            "title": "edge-4e992710-bf1 repair",
+            "content": "Preserve the login destination.",
+            "mode": "return"
+          },
+          {
+            "id": 139,
+            "index": 139,
+            "title": "edge-4e992710-bf1 regression",
+            "content": "Human criteria from Edge side panel.",
+            "mode": "return"
+          },
+          {
+            "id": 140,
+            "index": 140,
+            "title": "[402605d7] 修复登录后的跳转",
+            "content": "保留原目标地址；登录成功后返回原目标页面。",
+            "mode": "manual"
+          }
+        ],
+        "matches_reported_writes": true
+      },
+      "cases": [
+        {
+          "mode": "return",
+          "marker": "edge-4e992710-bf1",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "writes": [
+            {
+              "title": "edge-4e992710-bf1 repair",
+              "content": "Preserve the login destination."
+            },
+            {
+              "title": "edge-4e992710-bf1 regression",
+              "content": "Human criteria from Edge side panel."
+            }
+          ],
+          "checks": [
+            "first saved, second title preserved, missing body has zero writes",
+            "native original-page submit, official HTML readback, exactly two issues",
+            "finished session releases page input"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false
+        },
+        {
+          "mode": "manual",
+          "marker": "edge-7d364808-a22",
+          "status": "failed",
+          "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '[402605d7] 回归验收登录跳转'\n- 'edge-7d364808-a22 regression'\n",
+          "writes": [
+            {
+              "title": "[402605d7] 修复登录后的跳转",
+              "content": "保留原目标地址；登录成功后返回原目标页面。"
+            }
+          ],
+          "checks": [],
+          "human": "scripted GUI",
+          "runtime_llm": false
+        }
+      ]
+    },
+    {
+      "name": "edge-gitea-20261121-2",
+      "summary": {
+        "runtime_llm": false,
+        "total_creates": 4,
+        "results": [
+          {
+            "mode": "return",
+            "status": "passed",
+            "creates": 2
+          },
+          {
+            "mode": "manual",
+            "status": "passed",
+            "creates": 2
+          }
+        ]
+      },
+      "audit": {
+        "source": "independent read-only Gitea SQLite",
+        "records": [
+          {
+            "id": 141,
+            "index": 141,
+            "title": "edge-986cad43-c1e repair",
+            "content": "Preserve the login destination.",
+            "mode": "return"
+          },
+          {
+            "id": 142,
+            "index": 142,
+            "title": "edge-986cad43-c1e regression",
+            "content": "Human criteria from Edge side panel.",
+            "mode": "return"
+          },
+          {
+            "id": 143,
+            "index": 143,
+            "title": "edge-a2d153a9-175 repair",
+            "content": "Preserve the login destination.",
+            "mode": "manual"
+          },
+          {
+            "id": 144,
+            "index": 144,
+            "title": "edge-a2d153a9-175 regression",
+            "content": "Human criteria from Edge side panel.",
+            "mode": "manual"
+          }
+        ],
+        "matches_reported_writes": true
+      },
+      "cases": [
+        {
+          "mode": "return",
+          "marker": "edge-986cad43-c1e",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "writes": [
+            {
+              "title": "edge-986cad43-c1e repair",
+              "content": "Preserve the login destination."
+            },
+            {
+              "title": "edge-986cad43-c1e regression",
+              "content": "Human criteria from Edge side panel."
+            }
+          ],
+          "checks": [
+            "first saved, second title preserved, missing body has zero writes",
+            "native original-page submit, official HTML readback, exactly two issues",
+            "finished session releases page input"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false
+        },
+        {
+          "mode": "manual",
+          "marker": "edge-a2d153a9-175",
+          "status": "passed",
+          "final_state": "COMPLETED",
+          "writes": [
+            {
+              "title": "edge-a2d153a9-175 repair",
+              "content": "Preserve the login destination."
+            },
+            {
+              "title": "edge-a2d153a9-175 regression",
+              "content": "Human criteria from Edge side panel."
+            }
+          ],
+          "checks": [
+            "first saved, second title preserved, missing body has zero writes",
+            "native original-page submit, official HTML readback, exactly two issues",
+            "finished session releases page input"
+          ],
+          "human": "scripted GUI",
+          "runtime_llm": false
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "stage": "first fixture panel click",
+      "business_writes": 0,
+      "reason": "Test clicked before layout settled; runtime never started.",
+      "fix": "Wait for fonts and layout; verify hit-tested button before dispatching mouse events."
+    },
+    {
+      "stage": "first real Gitea manual scenario",
+      "business_writes": 1,
+      "reason": "Test populated input before side-panel initialization; default example input replaced it. The task stopped at the first assertion and the created Issue was audited.",
+      "fix": "Explicit UI-ready marker; test waits before entering inputs. New markers used in the next run."
+    },
+    {
+      "stage": "standalone preview with relative output directory",
+      "business_writes": 0,
+      "reason": "Relative evidence directory produced an incorrect filesystem permission scope in the child process.",
+      "fix": "Normalize Edge launch and bridge directories before spawning Runtime; all three side-panel regression tests now use relative paths."
+    }
+  ],
+  "limitations": [
+    "Real application side-panel acceptance is Gitea; Docmost/Plane launchers use the shared path but their applications were offline this session.",
+    "Human edits/clicks are scripted. No new LLM or compiler/adaptation generation was involved.",
+    "Single tab and origin; no automatic reconnect, replay or crash recovery."
+  ]
+}

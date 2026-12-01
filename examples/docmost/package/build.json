@@ -1,0 +1,29 @@
+{
+  "schema": "mcp.graph-build/2",
+  "workflow_id": "docmost.two-spaces",
+  "bundle_revision": "7e397f14833eb771917a35c92eaaea8605f603080b13293070e1f30376f0390a",
+  "compiler_sha256": "178e5cc1f14bb21e61fbca36630325012f1f9b6774f2af20365d50a15eebadd5",
+  "nodes": [
+    {
+      "id": "context",
+      "type": "read",
+      "tool": "post_api_users_me_e8493c8c81_a8749524"
+    },
+    {
+      "id": "first",
+      "type": "form",
+      "tool": "post_api_spaces_create_d436c40ae0_8c134095"
+    },
+    {
+      "id": "second",
+      "type": "form",
+      "tool": "post_api_spaces_create_d436c40ae0_8c134095"
+    },
+    {
+      "id": "audit",
+      "type": "read",
+      "tool": "post_api_spaces_info_9f71ca7e23_6a7c9159"
+    }
+  ],
+  "validation": "requires_live_acceptance"
+}

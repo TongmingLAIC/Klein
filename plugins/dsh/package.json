@@ -1,0 +1,43 @@
+{
+  "name": "dsh-host-klein",
+  "version": "0.1.0",
+  "description": "Klein deterministic workflow runtime for DeepSeek Harness: chat tools (workflow_list / workflow_start / workflow_status), per-session Chrome + engine lifecycle, docked side panel, site-pack loader.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "bridge-runner.mjs",
+    "cordis.patch.yml",
+    "extension",
+    "sites.example",
+    "docs",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:*",
+    "@deepseek-ai/dsh-llm": "workspace:*",
+    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24",
+    "dsh": "0.2.3-alpha.2"
+  }
+}

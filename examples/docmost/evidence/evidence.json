@@ -1,0 +1,327 @@
+{
+  "schema": "mcp.graph-evidence/2",
+  "plan_sha256": "40639aef0f0b40cf35faedb00773fc1673361143ac2de10b54b2e0a908c70464",
+  "writes": 0,
+  "items": [
+    {
+      "id": "page-context",
+      "kind": "page",
+      "node_id": "context",
+      "path": "/settings/spaces",
+      "entrances": [],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": true
+          },
+          "fields": [
+            {
+              "selector": "#name",
+              "tag": "input",
+              "type": "text",
+              "label": "Space name *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#slug",
+              "tag": "input",
+              "type": "text",
+              "label": "Space slug *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#description",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "Space description",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-first",
+      "kind": "page",
+      "node_id": "first",
+      "path": "/settings/spaces",
+      "entrances": [
+        "button:has-text(\"Create space\")"
+      ],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": true
+          },
+          "fields": [
+            {
+              "selector": "#name",
+              "tag": "input",
+              "type": "text",
+              "label": "Space name *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#slug",
+              "tag": "input",
+              "type": "text",
+              "label": "Space slug *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#description",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "Space description",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-second",
+      "kind": "page",
+      "node_id": "second",
+      "path": "/settings/spaces",
+      "entrances": [
+        "button:has-text(\"Create space\")"
+      ],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": true
+          },
+          "fields": [
+            {
+              "selector": "#name",
+              "tag": "input",
+              "type": "text",
+              "label": "Space name *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#slug",
+              "tag": "input",
+              "type": "text",
+              "label": "Space slug *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#description",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "Space description",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-audit",
+      "kind": "page",
+      "node_id": "audit",
+      "path": "/settings/spaces",
+      "entrances": [],
+      "forms": [
+        {
+          "selector": "form",
+          "callbacks": {
+            "change": false,
+            "submit": true
+          },
+          "fields": [
+            {
+              "selector": "#name",
+              "tag": "input",
+              "type": "text",
+              "label": "Space name *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#slug",
+              "tag": "input",
+              "type": "text",
+              "label": "Space slug *",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            },
+            {
+              "selector": "#description",
+              "tag": "textarea",
+              "type": "textarea",
+              "label": "Space description",
+              "callbacks": {
+                "change": true,
+                "submit": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source-4",
+      "kind": "source",
+      "path": "apps/client/src/features/space/components/create-space-form.tsx",
+      "text": "import { Group, Box, Button, TextInput, Stack, Textarea, Text } from \"@mantine/core\";\nimport React, { useEffect } from \"react\";\nimport { useForm } from \"@mantine/form\";\nimport { zod4Resolver } from \"mantine-form-zod-resolver\";\nimport { z } from \"zod/v4\";\nimport { useNavigate } from \"react-router-dom\";\nimport { useCreateSpaceMutation } from \"@/features/space/queries/space-query.ts\";\nimport { computeSpaceSlug } from \"@/lib\";\nimport { getSpaceUrl } from \"@/lib/config.ts\";\nimport { useTranslation } from \"react-i18next\";\n\nconst formSchema = z.object({\n  name: z.string().trim().min(2).max(100),\n  slug: z\n    .string()\n    .trim()\n    .min(2)\n    .max(100)\n    .regex(\n      /^[a-zA-Z0-9][a-zA-Z0-9_-]*$/,\n      \"Space slug must start with a letter or number and may contain hyphens and underscores\",\n    ),\n  description: z.string().max(500),\n});\ntype FormValues = z.infer<typeof formSchema>;\n\nexport function CreateSpaceForm() {\n  const { t } = useTranslation();\n  const createSpaceMutation = useCreateSpaceMutation();\n  const navigate = useNavigate();\n\n  const form = useForm<FormValues>({\n    validate: zod4Resolver(formSchema),\n    validateInputOnChange: [\"slug\"],\n    initialValues: {\n      name: \"\",\n      slug: \"\",\n      description: \"\",\n    },\n  });\n\n  useEffect(() => {\n    const name = form.values.name;\n    const words = name.trim().split(/\\s+/);\n\n    // Check if the last character is a space or if the last word is a single character (indicating it's in progress)\n    const lastChar = name[name.length - 1];\n    const lastWordIsIncomplete =\n      words.length > 1 && words[words.length - 1].length === 1;\n\n    if (lastChar !== \" \" || lastWordIsIncomplete) {\n      const slug = computeSpaceSlug(name);\n      form.setFieldValue(\"slug\", slug);\n    }\n  }, [form.values.name]);\n\n  const handleSubmit = async (data: {\n    name?: string;\n    slug?: string;\n    description?: string;\n  }) => {\n    const spaceData = {\n      name: data.name,\n      slug: data.slug,\n      description: data.description,\n    };\n\n    const createdSpace = await createSpaceMutation.mutateAsync(spaceData);\n    navigate(getSpaceUrl(createdSpace.slug));\n  };\n\n  function handleValidationFailure(errors: Record<string, unknown>) {\n    const firstInvalidId = Object.keys(errors)[0];\n    if (firstInvalidId) {\n      document.getElementById(firstInvalidId)?.focus();\n    }\n  }\n\n  return (\n    <>\n      <Box maw=\"500\" mx=\"auto\">\n        <form\n          onSubmit={form.onSubmit(\n            (values) => handleSubmit(values),\n            handleValidationFailure,\n          )}\n        >\n          <Text size=\"sm\" c=\"dimmed\" mb=\"sm\">\n            {t(\"* indicates required fields\")}\n          </Text>\n          <Stack>\n            <TextInput\n              withAsterisk\n              id=\"name\"\n              label={t(\"Space name\")}\n              placeholder={t(\"e.g Product Team\")}\n              variant=\"filled\"\n              data-autofocus\n              errorProps={{ role: \"alert\" }}\n              {...form.getInputProps(\"name\")}\n            />\n\n            <TextInput\n              withAsterisk\n              id=\"slug\"\n              label={t(\"Space slug\")}\n              placeholder={t(\"e.g product\")}\n              variant=\"filled\"\n              errorProps={{ role: \"alert\" }}\n              {...form.getInputProps(\"slug\")}\n            />\n\n            <Textarea\n              id=\"description\"\n              label={t(\"Space description\")}\n              placeholder={t(\"e.g Space for product team\")}\n              variant=\"filled\"\n              autosize\n              minRows={2}\n              maxRows={8}\n              errorProps={{ role: \"alert\" }}\n              {...form.getInputProps(\"description\")}\n            />\n          </Stack>\n\n          <Group justify=\"flex-end\" mt=\"md\">\n            <Button type=\"submit\">{t(\"Create\")}</Button>\n          </Group>\n        </form>\n      </Box>\n    </>\n  );\n}\n",
+      "sha256": "328e322e30b5626f30c8ac58534b909d9aac1a9c64a4c84fff090eeebd247505"
+    },
+    {
+      "id": "source-5",
+      "kind": "source",
+      "path": "apps/client/src/features/space/components/create-space-modal.tsx",
+      "text": "import { Button, Divider, Modal } from \"@mantine/core\";\nimport { useDisclosure } from \"@mantine/hooks\";\nimport { CreateSpaceForm } from \"@/features/space/components/create-space-form.tsx\";\nimport { useTranslation } from \"react-i18next\";\n\nexport default function CreateSpaceModal() {\n  const { t } = useTranslation();\n  const [opened, { open, close }] = useDisclosure(false);\n\n  return (\n    <>\n      <Button onClick={open}>{t(\"Create space\")}</Button>\n\n      <Modal\n        opened={opened}\n        onClose={close}\n        title={t(\"Create space\")}\n        closeButtonProps={{ \"aria-label\": t(\"Close\") }}\n      >\n        <Divider size=\"xs\" mb=\"xs\" />\n        <CreateSpaceForm />\n      </Modal>\n    </>\n  );\n}\n",
+      "sha256": "69f7bf92ee59d9d857fb94f8bbe176f95e236462578c8edf4e85eec5c283440b"
+    },
+    {
+      "id": "source-6",
+      "kind": "source",
+      "path": "apps/client/src/features/space/services/space-service.ts",
+      "text": "import api from \"@/lib/api-client\";\nimport {\n  IAddSpaceMember,\n  IChangeSpaceMemberRole,\n  IExportSpaceParams,\n  IRemoveSpaceMember,\n  ISpace,\n  ISpaceMember,\n} from \"@/features/space/types/space.types\";\nimport { IPagination, QueryParams } from \"@/lib/types.ts\";\nimport { saveAs } from \"file-saver\";\n\nexport async function getSpaces(\n  params?: QueryParams,\n): Promise<IPagination<ISpace>> {\n  const req = await api.post(\"/spaces\", params);\n  return req.data;\n}\n\nexport async function getSpaceById(spaceId: string): Promise<ISpace> {\n  const req = await api.post<ISpace>(\"/spaces/info\", { spaceId });\n  return req.data;\n}\n\nexport async function createSpace(data: Partial<ISpace>): Promise<ISpace> {\n  const req = await api.post<ISpace>(\"/spaces/create\", data);\n  return req.data;\n}\n\nexport async function updateSpace(data: Partial<ISpace>): Promise<ISpace> {\n  const req = await api.post<ISpace>(\"/spaces/update\", data);\n  return req.data;\n}\n\nexport async function deleteSpace(spaceId: string): Promise<void> {\n  await api.post<void>(\"/spaces/delete\", { spaceId });\n}\n\nexport async function getSpaceMembers(\n  spaceId: string,\n  params?: QueryParams,\n): Promise<IPagination<ISpaceMember>> {\n  const req = await api.post<any>(\"/spaces/members\", { spaceId, ...params });\n  return req.data;\n}\n\nexport async function addSpaceMember(data: IAddSpaceMember): Promise<void> {\n  await api.post(\"/spaces/members/add\", data);\n}\n\nexport async function removeSpaceMember(\n  data: IRemoveSpaceMember,\n): Promise<void> {\n  await api.post(\"/spaces/members/remove\", data);\n}\n\nexport async function changeMemberRole(\n  data: IChangeSpaceMemberRole,\n): Promise<void> {\n  await api.post(\"/spaces/members/change-role\", data);\n}\n\nexport async function exportSpace(data: IExportSpaceParams): Promise<void> {\n  const req = await api.post(\"/spaces/export\", data, {\n    responseType: \"blob\",\n  });\n\n  const fileName = req?.headers[\"content-disposition\"]\n    .split(\"filename=\")[1]\n    .replace(/\"/g, \"\");\n\n  let decodedFileName = fileName;\n  try {\n    decodedFileName = decodeURIComponent(fileName);\n  } catch (err) {\n    // fallback to raw filename\n  }\n\n  saveAs(req.data, decodedFileName);\n}\n",
+      "sha256": "a3f5abe7c168868127539aabb3150b2c24b4e14687f758adce1127caa0ce804e"
+    },
+    {
+      "id": "source-7",
+      "kind": "source",
+      "path": "apps/client/src/features/user/services/user-service.ts",
+      "text": "import api from \"@/lib/api-client\";\nimport { ICurrentUser, IUser } from \"@/features/user/types/user.types\";\n\nexport async function getMyInfo(): Promise<ICurrentUser> {\n  const req = await api.post<ICurrentUser>(\"/users/me\");\n  return req.data as ICurrentUser;\n}\n\nexport async function updateUser(data: Partial<IUser>): Promise<IUser> {\n  const req = await api.post<IUser>(\"/users/update\", data);\n  return req.data as IUser;\n}\n",
+      "sha256": "05976ffea9cd5b4146b31c3185acf6e8640eb50b79572c9fba4ad989dd712b05"
+    },
+    {
+      "id": "network-post_api_users_me_e8493c8c81_a8749524",
+      "kind": "network",
+      "tool": "post_api_users_me_e8493c8c81_a8749524",
+      "method": "POST",
+      "path_template": "/api/users/me",
+      "response_shape": {
+        "data": {
+          "user": {
+            "id": "string",
+            "email": "string",
+            "name": "string",
+            "emailVerifiedAt": "string",
+            "avatarUrl": "null",
+            "role": "string",
+            "workspaceId": "string",
+            "locale": "string",
+            "timezone": "null",
+            "settings": "null",
+            "lastLoginAt": "string",
+            "deactivatedAt": "null",
+            "createdAt": "string",
+            "updatedAt": "string",
+            "deletedAt": "null",
+            "hasGeneratedPassword": "redacted"
+          },
+          "workspace": {
+            "id": "string",
+            "name": "string",
+            "description": "null",
+            "logo": "null",
+            "hostname": "null",
+            "customDomain": "null",
+            "settings": "null",
+            "defaultRole": "string",
+            "emailDomains": [],
+            "defaultSpaceId": "string",
+            "createdAt": "string",
+            "updatedAt": "string",
+            "deletedAt": "null",
+            "stripeCustomerId": "null",
+            "status": "null",
+            "plan": "null",
+            "billingEmail": "null",
+            "trialEndAt": "null",
+            "enforceSso": "boolean",
+            "enforceMfa": "boolean",
+            "auditRetentionDays": "null",
+            "trashRetentionDays": "null",
+            "isScimEnabled": "boolean",
+            "memberCount": "number"
+          }
+        },
+        "success": "boolean",
+        "status": "number"
+      }
+    },
+    {
+      "id": "network-post_api_spaces_info_9f71ca7e23_6a7c9159",
+      "kind": "network",
+      "tool": "post_api_spaces_info_9f71ca7e23_6a7c9159",
+      "method": "POST",
+      "path_template": "/api/spaces/info",
+      "response_shape": {
+        "data": {
+          "id": "string",
+          "name": "string",
+          "description": "string",
+          "slug": "string",
+          "logo": "null",
+          "visibility": "string",
+          "defaultRole": "string",
+          "creatorId": "string",
+          "workspaceId": "string",
+          "createdAt": "string",
+          "updatedAt": "string",
+          "deletedAt": "null",
+          "settings": "null",
+          "isPersonal": "boolean",
+          "memberCount": "number",
+          "isPublished": "boolean",
+          "membership": {
+            "userId": "string",
+            "role": "string",
+            "permissions": [
+              {
+                "action": "string",
+                "subject": "string"
+              }
+            ]
+          }
+        },
+        "success": "boolean",
+        "status": "number"
+      }
+    }
+  ]
+}

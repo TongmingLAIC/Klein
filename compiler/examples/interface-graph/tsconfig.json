@@ -1,0 +1,4 @@
+{
+  // The compiler reads this mapping without invoking TypeScript or the application.
+  "compilerOptions": {"paths": {"@/*": ["./src/*"]}}
+}

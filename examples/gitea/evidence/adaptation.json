@@ -1,0 +1,63 @@
+{
+  "schema": "mcp.graph-adaptation/2",
+  "status": "candidate_validated_requires_live_acceptance",
+  "started_at": "2026-11-18T08:39:59.425Z",
+  "model": {
+    "provider": "codex_exec",
+    "model": "gpt-6-astra",
+    "cli_version": "codex-cli 0.169.0-alpha.11.1",
+    "transport": "http",
+    "request_id": "00353a76-c520-462e-b12d-749a6c623a1b",
+    "started_at": "2026-11-18T08:39:59.584Z",
+    "session_id": "01a1edd0-179d-7410-b1c9-db574ac264a8",
+    "usage": {
+      "input_tokens": 17541,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 568,
+      "reasoning_output_tokens": 42
+    },
+    "exit_code": 0,
+    "elapsed_ms": 22896,
+    "timed_out": false,
+    "unexpected_tool": false,
+    "decision": {
+      "run_id": "8f840cfc-8e28-4d33-bf9e-c077a6705de3",
+      "resume_revision": 0,
+      "context_revision": 0,
+      "tool": "propose_bindings",
+      "arguments_json": "{\"bindings\":{\"schema\":\"mcp.bindings/2\",\"identity\":{\"tool\":\"gitea.identity\",\"arguments\":{},\"pointers\":[\"/username\"]},\"nodes\":{\"context\":{\"page\":{\"path\":\"/runtime-demo/runtime-handoff-evaluation/issues\"}},\"first\":{\"page\":{\"path\":\"/runtime-demo/runtime-handoff-evaluation/issues/new\"},\"driver\":\"native-form\",\"form\":\"#new-issue\",\"fields\":{\"title\":{\"selector\":\"#issue_title\",\"codec\":\"string\",\"change\":\"value\"},\"content\":{\"selector\":\"textarea[name=\\\"content\\\"]\",\"codec\":\"string\",\"change\":\"value\",\"widget\":{\"path\":[\"_giteaComboMarkdownEditor\"],\"read\":\"value\",\"write\":\"value\",\"container\":\".combo-markdown-editor\"}}},\"submitter\":\"button.ui.primary.button\",\"navigation\":\"document\"},\"second\":{\"page\":{\"path\":\"/runtime-demo/runtime-handoff-evaluation/issues/new\"},\"driver\":\"native-form\",\"form\":\"#new-issue\",\"fields\":{\"title\":{\"selector\":\"#issue_title\",\"codec\":\"string\",\"change\":\"value\"},\"content\":{\"selector\":\"textarea[name=\\\"content\\\"]\",\"codec\":\"string\",\"change\":\"value\",\"widget\":{\"path\":[\"_giteaComboMarkdownEditor\"],\"read\":\"value\",\"write\":\"value\",\"container\":\".combo-markdown-editor\"}}},\"submitter\":\"button.ui.primary.button\",\"navigation\":\"document\"},\"audit\":{\"page\":{\"path\":\"/runtime-demo/runtime-handoff-evaluation/issues/{index}\"}}}},\"evidence_refs\":{\"identity\":[\"page-context\",\"network-gitea.identity\",\"source-9\"],\"context\":[\"page-context\",\"network-gitea.identity\",\"source-9\"],\"first\":[\"page-first\",\"source-6\",\"source-10\",\"source-11\",\"source-12\",\"network-gitea.issue.read\",\"source-7\",\"source-8\"],\"second\":[\"page-second\",\"source-6\",\"source-10\",\"source-11\",\"source-12\",\"network-gitea.issue.read\",\"source-7\",\"source-8\"],\"audit\":[\"page-audit\",\"network-gitea.issue.read\",\"source-7\",\"source-8\"]}}"
+    }
+  },
+  "build": {
+    "schema": "mcp.graph-build/2",
+    "workflow_id": "gitea.issue-pair",
+    "bundle_revision": "fdcfd025f38b0fb80f118242f6ac0e24a6a487edaa2849432f4ae28572fdf2d4",
+    "compiler_sha256": "c300cdcd340357c064bceb6afbfab33c3633b7b322122063826a63ee21b7cdea",
+    "nodes": [
+      {
+        "id": "context",
+        "type": "read",
+        "tool": "gitea.identity"
+      },
+      {
+        "id": "first",
+        "type": "form",
+        "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180"
+      },
+      {
+        "id": "second",
+        "type": "form",
+        "tool": "post_runtime_demo_runtime_handoff_evaluati_1c90156_77023180"
+      },
+      {
+        "id": "audit",
+        "type": "read",
+        "tool": "gitea.issue.read"
+      }
+    ],
+    "validation": "requires_live_acceptance",
+    "bundle": "output\\gitea-adaptation-1\\package\\bundle.json"
+  },
+  "finished_at": "2026-11-18T08:40:22.508Z"
+}

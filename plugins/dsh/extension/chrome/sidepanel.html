@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klein Workflow</title>
+<style>
+:root {
+  --bg: #0b0f17; --bg2: #111826; --surface: #151c2b; --surface2: #1b2336; --border: #253047; --border2: #2f3b55;
+  --accent: #58a6ff; --accent2: #bc8cff; --ok: #3fb950; --warn: #d29922; --err: #f85149; --human: #39d2c0;
+  --text: #e6edf3; --text2: #b0b8c4; --text3: #8b949e; --radius: 12px;
+  --run: linear-gradient(135deg, #58a6ff, #79c0ff);
+  --okg: linear-gradient(135deg, #3fb950, #56d364);
+  --warng: linear-gradient(135deg, #d29922, #e3b341);
+  --humang: linear-gradient(135deg, #39d2c0, #58a6ff);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: radial-gradient(1200px 600px at 50% -10%, #16202f 0%, var(--bg) 60%); color: var(--text); font: 13px/1.5 -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+
+/* ---- header: compact, gradient brand ---- */
+header { display: flex; align-items: center; gap: 10px; padding: 12px 14px 10px; border-bottom: 1px solid var(--border); flex: none; }
+.logo { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; box-shadow: 0 2px 14px rgba(88,166,255,.35); }
+.brand { font-size: 14px; font-weight: 700; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: .2px; }
+.pill { font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border2); color: var(--text2); font-weight: 600; letter-spacing: .5px; }
+header .spacer, .spacer { flex: 1; }
+#open-sidebar { padding: 4px 10px; font-size: 11px; }
+
+/* ---- live status strip (replaces the big idle hero) ---- */
+.strip { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); flex: none; background: var(--bg2); }
+.strip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text3); flex: none; }
+.strip .dot.on { background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: blink 1.6s ease-in-out infinite; }
+.strip .dot.connecting { background: var(--warn); animation: blink .8s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+.strip .txt { font-size: 12px; color: var(--text2); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip .txt b { color: var(--text); font-weight: 600; }
+.strip .url { font-size: 10px; color: var(--text3); font-family: 'SF Mono', monospace; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: right; }
+
+.error-bar { margin: 8px 14px 0; padding: 9px 12px; background: rgba(248,81,73,.08); border: 1px solid rgba(248,81,73,.3); border-radius: 9px; font-size: 12px; color: var(--err); display: none; flex: none; }
+
+/* ---- main: the pipeline ---- */
+/* No top padding here: the pinned hero must sit flush against the top edge.
+   The 14px of breathing room the hero has before anything scrolls is its own
+   margin-top, which the sticky offset naturally consumes once it pins. */
+main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+main::-webkit-scrollbar { width: 6px; } main::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* status hero card */
+/* Sticky: the pipeline is long (11 steps + event trail) and the panel scrolls;
+   without this the title card scrolls out of view and a half-clipped hero sits
+   at the top edge. main has NO top padding (see above) precisely so that
+   top: 0 pins the card flush to the edge — with padding there, the card parked
+   14px down and the scrolling list showed through the band above it. Page
+   background behind it so the list does not show through; z-index above the
+   nodes' shadows. */
+.hero { position: sticky; top: 0; z-index: 5; overflow: hidden; border-radius: var(--radius); margin-top: 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 6px 16px -8px rgba(0,0,0,.5); }
+.hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(400px 120px at 100% 0%, rgba(88,166,255,.10), transparent 60%); pointer-events: none; }
+.hero.run::after { background: radial-gradient(400px 120px at 100% 0%, rgba(88,166,255,.18), transparent 60%); }
+.hero.wait::after { background: radial-gradient(400px 120px at 100% 0%, rgba(210,153,34,.18), transparent 60%); }
+.hero.human::after { background: radial-gradient(400px 120px at 100% 0%, rgba(57,210,192,.18), transparent 60%); }
+.hero.ok::after { background: radial-gradient(400px 120px at 100% 0%, rgba(63,185,80,.18), transparent 60%); }
+.hero.err::after { background: radial-gradient(400px 120px at 100% 0%, rgba(248,81,73,.18), transparent 60%); }
+.hero-top { display: flex; align-items: center; gap: 12px; position: relative; }
+.hero-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; flex: none; background: var(--surface2); border: 1px solid var(--border2); position: relative; }
+.hero.run .hero-icon { border-color: var(--accent); box-shadow: 0 0 18px rgba(88,166,255,.25); }
+.hero.run .hero-icon::after { content: ''; position: absolute; inset: -4px; border-radius: 14px; border: 2px solid var(--accent); opacity: .5; animation: ring 1.6s ease-out infinite; }
+@keyframes ring { 0%{transform:scale(.9);opacity:.6} 100%{transform:scale(1.25);opacity:0} }
+.hero.wait .hero-icon { border-color: var(--warn); box-shadow: 0 0 18px rgba(210,153,34,.25); animation: breathe 1.8s ease-in-out infinite; }
+.hero.human .hero-icon { border-color: var(--human); box-shadow: 0 0 18px rgba(57,210,192,.3); animation: breathe 1.3s ease-in-out infinite; }
+.hero.ok .hero-icon { border-color: var(--ok); box-shadow: 0 0 18px rgba(63,185,80,.25); }
+.hero.err .hero-icon { border-color: var(--err); box-shadow: 0 0 18px rgba(248,81,73,.25); }
+@keyframes breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+.hero-text { flex: 1; min-width: 0; }
+.hero-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-sub { font-size: 12px; color: var(--text2); margin-top: 2px; display: flex; gap: 8px; align-items: center; }
+.badge { font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600; background: var(--surface2); color: var(--text2); border: 1px solid var(--border2); }
+.badge.run { color: var(--accent); border-color: rgba(88,166,255,.4); background: rgba(88,166,255,.1); }
+.badge.wait { color: var(--warn); border-color: rgba(210,153,34,.4); background: rgba(210,153,34,.1); }
+.badge.human { color: var(--human); border-color: rgba(57,210,192,.4); background: rgba(57,210,192,.1); }
+.badge.ok { color: var(--ok); border-color: rgba(63,185,80,.4); background: rgba(63,185,80,.1); }
+.badge.err { color: var(--err); border-color: rgba(248,81,73,.4); background: rgba(248,81,73,.1); }
+.mono { font-family: 'SF Mono', 'Fira Code', Consolas, monospace; font-size: 11px; color: var(--text3); }
+
+/* progress bar (thin, replaces the ring) */
+.bar { height: 4px; border-radius: 2px; background: var(--surface2); margin-top: 12px; overflow: hidden; position: relative; }
+.bar .fill { height: 100%; width: 0; border-radius: 2px; background: var(--run); transition: width .6s cubic-bezier(.4,0,.2,1); position: relative; }
+.bar .fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: shimmer 1.8s linear infinite; }
+.bar .fill.done { background: var(--okg); } .bar .fill.done::after { display: none; }
+@keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+.bar-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text2); margin-top: 6px; }
+
+/* ---- node pipeline (the star) ---- */
+.pipe { display: flex; flex-direction: column; gap: 0; position: relative; }
+.node { display: grid; grid-template-columns: 34px 1fr; gap: 10px; position: relative; padding-bottom: 6px; }
+.node:last-child { padding-bottom: 0; }
+.node .rail { position: relative; display: flex; justify-content: center; }
+.node .rail::before { content: ''; position: absolute; top: 30px; bottom: -6px; width: 2px; background: var(--border); left: 50%; transform: translateX(-50%); }
+.node:last-child .rail::before { display: none; }
+.node.done .rail::before { background: var(--ok); }
+.node .icon { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 2px solid var(--border2); background: var(--surface); color: var(--text3); position: relative; z-index: 1; transition: all .3s; }
+.node.done .icon { background: var(--okg); border-color: transparent; color: #fff; box-shadow: 0 0 12px rgba(63,185,80,.3); }
+.node.active .icon { background: var(--run); border-color: transparent; color: #fff; box-shadow: 0 0 0 4px rgba(88,166,255,.18), 0 0 16px rgba(88,166,255,.4); animation: pulse 1.4s ease-in-out infinite; }
+.node.active.wait .icon { background: var(--warng); box-shadow: 0 0 0 4px rgba(210,153,34,.18), 0 0 16px rgba(210,153,34,.4); }
+.node.active.human .icon { background: var(--humang); box-shadow: 0 0 0 4px rgba(57,210,192,.18), 0 0 16px rgba(57,210,192,.4); }
+.node.error .icon { background: var(--err); border-color: transparent; color: #fff; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+.node .body { padding: 3px 0 10px; min-width: 0; }
+.node .name { font-size: 13px; font-weight: 600; color: var(--text3); display: flex; align-items: center; gap: 8px; transition: color .3s; }
+.node.done .name { color: var(--text2); }
+.node.active .name { color: var(--text); }
+.node.active.wait .name { color: var(--warn); } .node.active.human .name { color: var(--human); }
+.node .name .state { margin-left: auto; font-size: 10px; font-weight: 500; color: var(--text3); }
+.node.done .name .state { color: var(--ok); } .node.active .name .state { color: var(--accent); }
+.node.active.wait .name .state { color: var(--warn); } .node.active.human .name .state { color: var(--human); }
+.node .detail { font-size: 11px; color: var(--text3); margin-top: 3px; display: none; }
+.node.active .detail { display: block; color: var(--text2); }
+.node .events { margin-top: 6px; display: none; flex-direction: column; gap: 3px; }
+.node.active .events, .node.done .events { display: flex; }
+.ev { display: flex; gap: 6px; align-items: center; font-size: 11.5px; color: var(--text2); font-family: 'SF Mono', monospace; padding: 3px 9px; background: var(--surface); border-radius: 6px; border: 1px solid var(--border2); animation: slidein .25s ease-out; }
+.ev.new { color: var(--accent); border-color: rgba(88,166,255,.35); }
+.ev .t { color: var(--text3); margin-right: 2px; }
+@keyframes slidein { from{opacity:0;transform:translateX(-4px)} to{opacity:1;transform:none} }
+/* spinner inside active icon */
+.spin { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: rot .8s linear infinite; }
+@keyframes rot { to{transform:rotate(360deg)} }
+
+/* ---- call to action (human gate) ---- */
+.cta { border-radius: var(--radius); padding: 12px 14px; background: linear-gradient(135deg, rgba(57,210,192,.10), rgba(188,140,255,.08)); border: 1px solid rgba(57,210,192,.35); display: none; animation: slidein .3s ease-out; }
+.cta.show { display: block; }
+.cta-title { font-size: 12px; font-weight: 700; color: var(--human); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.cta-step { display: flex; gap: 8px; font-size: 12.5px; color: var(--text); line-height: 1.6; margin-bottom: 4px; }
+.cta-num { width: 18px; height: 18px; border-radius: 50%; background: var(--humang); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: 11px; padding: 3px 10px; border-radius: 999px; background: rgba(210,153,34,.12); border: 1px solid rgba(210,153,34,.4); color: var(--warn); font-weight: 600; }
+
+/* ---- input / output ---- */
+.card { border-radius: var(--radius); padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); display: none; }
+.card.show { display: block; }
+.card h3 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.card .sub { font-size: 11px; color: var(--text2); margin-bottom: 8px; }
+.json { width: 100%; min-height: 68px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--border2); border-radius: 8px; color: var(--ok); font: 11.5px 'SF Mono', monospace; outline: none; resize: vertical; }
+.json:focus { border-color: var(--accent); }
+.out-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; }
+.out-grid .k { color: var(--text2); } .out-grid .v { font-weight: 600; word-break: break-all; }
+.env { display: none; background: var(--bg2); }
+.env.show { display: block; }
+.env-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 11.5px; }
+.env-grid .k { color: var(--text2); }
+.env-grid .v { color: var(--text2); word-break: break-all; }
+
+/* ---- action bar ---- */
+/* The side panel is ~360px wide; four buttons do not fit on one line and the
+   last one used to be pushed past the right edge. Wrap instead, and let the
+   primary action (交还继续) take a whole row so it reads as THE thing to press;
+   the rest share the next row. */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid var(--border); background: var(--bg2); flex: none; }
+.btn { padding: 9px 14px; border: none; border-radius: 10px; font: 600 12.5px inherit; cursor: pointer; transition: all .15s; flex: 1 1 calc(50% - 4px); min-width: 0; white-space: nowrap; }
+.btn.success, .btn.human { flex: 1 1 100%; }
+.btn.primary { background: var(--run); color: #fff; box-shadow: 0 4px 14px rgba(88,166,255,.3); } .btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(88,166,255,.4); }
+.btn.success { background: var(--okg); color: #fff; box-shadow: 0 4px 14px rgba(63,185,80,.3); }
+.btn.human { background: var(--humang); color: #fff; box-shadow: 0 0 0 0 rgba(57,210,192,.4); animation: glow 1.6s ease-in-out infinite; }
+@keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(57,210,192,.35)} 50%{box-shadow:0 0 0 6px rgba(57,210,192,0)} }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.danger { background: transparent; color: var(--err); border: 1.5px solid var(--err); flex: 1 1 calc(50% - 4px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.btn.full { width: 100%; margin-top: 10px; flex: none; }
+.field { margin-bottom: 10px; } .field label { display: block; font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+.field input { width: 100%; padding: 9px 12px; background: var(--bg); border: 1px solid var(--border2); border-radius: 8px; color: var(--text); font: 12px 'SF Mono', monospace; outline: none; }
+.field input:focus { border-color: var(--accent); }
+
+footer { padding: 6px 14px 8px; font-size: 10px; color: var(--text3); text-align: center; flex: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">K</div>
+  <div class="brand">Klein Workflow</div>
+  <span class="pill">LIVE</span>
+  <div class="spacer"></div>
+</header>
+
+<div class="strip">
+  <span class="dot" id="conn-dot"></span>
+  <span class="txt" id="conn-txt"><b>未连接</b> · 等待工作流</span>
+  <span class="url" id="tab-url"></span>
+</div>
+
+<div class="error-bar" id="error"></div>
+
+<main id="main">
+  <!-- connect (manual fallback only) -->
+  <div class="card" id="setup">
+    <h3>连接当前网页</h3>
+    <div class="sub">选中已登录的目标标签页，输入配对码。</div>
+    <div class="field"><label>本地服务地址</label><input id="endpoint" value="ws://127.0.0.1:4319"></div>
+    <div class="field"><label>配对码</label><input id="token" type="password" placeholder="64 位十六进制"></div>
+    <button id="connect" class="btn primary full">连接当前标签页</button>
+  </div>
+
+  <!-- session -->
+  <div id="session" style="display:contents">
+    <div class="hero" id="hero">
+      <div class="hero-top">
+        <div class="hero-icon" id="hero-icon">🤖</div>
+        <div class="hero-text">
+          <div class="hero-title" id="workflow">—</div>
+          <div class="hero-sub"><span class="badge" id="status">—</span><span class="mono" id="wf-id"></span></div>
+        </div>
+      </div>
+      <div class="bar"><div class="fill" id="bar-fill"></div></div>
+      <div class="bar-meta"><span id="progress-txt">0 / 0 节点</span><span id="elapsed"></span></div>
+    </div>
+
+    <!-- the node pipeline -->
+    <div class="pipe" id="pipe"></div>
+
+    <!-- human gate -->
+    <div class="cta" id="cta">
+      <div class="cta-title" id="cta-title">✋ 需要你操作</div>
+      <div id="cta-steps"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <!-- input (PREFLIGHT) -->
+    <div class="card" id="input-card">
+      <h3>任务参数</h3>
+      <div class="sub" id="description"></div>
+      <textarea class="json" id="input" rows="3" spellcheck="false">{}</textarea>
+      <button id="start" class="btn primary full">开始执行</button>
+    </div>
+
+    <!-- runtime context (always visible once connected) -->
+    <div class="card env">
+      <h3 style="color:var(--text2);font-size:11px;letter-spacing:.5px;text-transform:uppercase">运行环境</h3>
+      <div class="env-grid">
+        <span class="k">目标网页</span><span class="v" id="env-url">—</span>
+        <span class="k">登录身份</span><span class="v" id="env-user">—</span>
+        <span class="k">配对状态</span><span class="v" id="env-pair">—</span>
+        <span class="k">工作流</span><span class="v mono" id="env-wf">—</span>
+      </div>
+    </div>
+
+    <!-- output (COMPLETED) -->
+    <div class="card" id="output">
+      <h3 style="color:var(--ok)">✅ 执行结果</h3>
+      <div class="out-grid" id="output-rows"></div>
+    </div>
+  </div>
+</main>
+
+<div class="actions" id="actions" style="display:none">
+  <button id="focus" class="btn ghost" hidden>🔍 聚焦网页</button>
+  <button id="takeover" class="btn human" hidden>✋ 我要接管</button>
+  <button id="back" class="btn success" hidden>✅ 交还继续</button>
+  <button id="confirm" class="btn ghost" hidden>确认并交还</button>
+  <button id="ask-agent" class="btn ghost" hidden>🩹 让 AI 看看</button>
+  <button id="disconnect" class="btn danger" hidden>结束</button>
+</div>
+
+<footer>Klein Workflow · Klein Runtime · 网页接力</footer>
+
+<script src="sidepanel.js" type="module"></script>
+</body>
+</html>

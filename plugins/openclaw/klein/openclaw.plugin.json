@@ -1,0 +1,41 @@
+{
+  "id": "klein",
+  "name": "Klein Runtime",
+  "description": "Dispatch installed Klein task graphs through the local A2A host: list the compiled field contract, prefill chat-collected fields into the browser sidebar, hand the original page to the user when input is missing, then block the dispatching turn (bounded by wait_seconds) until the terminal result arrives; workflow_task polls by task id as the manual fallback.",
+  "categories": [
+    "agent-runtimes"
+  ],
+  "contracts": {
+    "tools": [
+      "workflow_graphs",
+      "workflow_dispatch",
+      "workflow_task"
+    ]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "graphsDir": {
+        "type": "string",
+        "description": "可选覆盖：图包安装目录（每个子目录含 bundle.json 与 scenario.json）。默认使用插件包内 graphs/，由 Klein 仓库的 npm run graph:install 安装"
+      },
+      "a2aPort": {
+        "type": "integer",
+        "default": 4621,
+        "description": "A2A Host 端口（仅绑定 127.0.0.1；避开其它常用端口）"
+      },
+      "tokenFile": {
+        "type": "string",
+        "description": "Bearer token 文件路径，默认 <插件根目录>/output/a2a/token"
+      },
+      "nodePath": {
+        "type": "string",
+        "description": "用于拉起 A2A Host 的 Node 可执行文件，默认复用当前 Node 进程"
+      }
+    }
+  }
+}

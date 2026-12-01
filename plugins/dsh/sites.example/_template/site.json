@@ -1,0 +1,40 @@
+{
+  "_comment": "Copy this directory to plugins/dsh/sites/<your-site>/ and fill it in. plugins/dsh/sites/ is git-ignored: a site is PRIVATE to whoever has the target system's source. Only this template is public. Keys starting with _ are notes — delete them.",
+
+  "name": "Example System",
+  "description": "One line: what this system is and which workflows the site-pack ships.",
+
+  "targetUrl": "https://example.internal",
+  "_targetUrl": "Scheme + host (+ optional base path). Every bundle's page.path resolves against this; the login endpoint is called here for auto-login.",
+
+  "loginPage": "/login.html",
+  "loginPath": "/api/auth/login",
+  "tokenKey": "authToken",
+  "userKey": "user",
+  "_login": "The login contract; all four are optional and these are the defaults. The plugin opens loginPage, POSTs {email, password} to loginPath, expects {token, user} back, stores the token in localStorage[tokenKey] and the user in localStorage[userKey], then sends `Authorization: Bearer <token>` on its own GETs (autoPick). Override them when your system logs in differently.",
+
+  "adapter": "./adapter.js",
+  "_adapter": "Optional. Omit when every write already goes through a real <form>. Required when writes go through div/onclick modals, prompt(), or bare fetch — see adapter.js for the contract.",
+
+  "accounts": {
+    "employee": { "email": "user@example.internal", "password": "CHANGE_ME" },
+    "admin":    { "email": "admin@example.internal", "password": "CHANGE_ME" }
+  },
+  "_accounts": "One entry per role your workflows distinguish. Key = the `role` declared at the top level of a bundle's content.json. The plugin logs in as that account before launching the browser; a bundle without `role` uses `defaultRole`, else the first account. Demo/test accounts only.",
+  "_accounts_env": "Instead of an inline value, name an environment variable: { \"emailEnv\": \"KLEIN_ADMIN_EMAIL\", \"passwordEnv\": \"KLEIN_ADMIN_PASSWORD\" }. Mix freely with inline fields. Unset variable = plugin refuses to start. Hand this form to anyone who will run the site-pack somewhere you do not control; keep inline passwords for your own demo machine only.",
+
+  "autoPick": {
+    "record_id":  { "get": "/api/records/mine", "as": "employee", "filter": { "status": "active" }, "take": 0, "value": "id" },
+    "request_id": { "get": "/api/requests",     "as": "admin",    "filter": { "status": "pending" }, "sortBy": "created_at", "take": 0, "value": "id" }
+  },
+  "_autoPick": "Optional. How workflow_start fills an input field the user left out, so the chat never has to ask for ids. Key = input field name. The plugin logs in as `as`, GETs `get`, keeps items matching every key in `filter` ({ \"contains\": \"x\" } = substring; null matches a missing/empty value), orders by `sortBy`, takes the `take`-th and uses its `value` field. Two things that bite: (1) `get` must return the WHOLE candidate set — a list endpoint with a default page size silently hides older records, so pass its server-side filter and a large limit; (2) filter on whatever distinguishes the records this workflow is FOR (a ticket that already has an asset is not one the admin should pick a machine for). Without a rule the field is simply required from the chat. A bundle may override one field's rule via content.autopick.",
+
+  "defaults": { "priority": "normal" },
+  "_defaults": "Optional. Fixed values for schema fields the user will not name and the site cannot look up. Only fields declared in the bundle's input_schema are filled; a bundle may override via content.defaults. Never put free text here.",
+
+  "freeTextFields": ["reason", "note", "comment"],
+  "_freeTextFields": "Optional. Input fields that are never required before launch — they are what the human fills at the gate. Defaults: reason, note, notes, description, comment, remarks, message.",
+
+  "labels": { "node": { "submit": "提交申请" }, "workflow": { "demo.request": "提交申请" }, "field": { "reason": "理由" }, "output": { "id": "编号", "status": "状态" }, "statusValue": { "pending": "待处理" }, "outputByWorkflow": { "demo.request": ["id", "status"] } },
+  "_labels": "Optional (may also live in labels.json next to this file). Display names the side panel and the chat use instead of raw ids and values. `outputByWorkflow` picks which read-back fields the results card shows for one workflow; without it every field that has an `output` label is listed — and a form node's output is the WHOLE record read back, which may be more than the visitor wants to see."
+}
